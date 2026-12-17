@@ -888,14 +888,15 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .hubPast { margin: 10px 0 0; padding-left: 18px; color: #52647a; font-size: 13px; }
 @media (max-width: 420px) { .hubTask { flex-direction: column; align-items: stretch; } }
 
-/* SMP (Connect): bolder, more colourful home. White text on the hero is at least 4.6:1. */
+/* SMP and SMA: bold, colourful screens. White text on the hero is at least 4.6:1 (SMP) and 5:1 (SMA). */
 .smpTheme { --hero-from: #2b6cf0; --hero-to: #1d4ed8; }
-.smpTheme .studentHero { position: relative; background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; box-shadow: 0 18px 34px -22px #1d4ed8; }
-.smpTheme .studentHero::before { content: ''; position: absolute; left: -50px; bottom: -70px; width: 180px; height: 180px; border-radius: 50%; background: rgb(255 255 255 / .08); pointer-events: none; }
-.smpTheme .studentHero::after { content: ''; position: absolute; right: -40px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgb(255 255 255 / .07); pointer-events: none; }
-.smpTheme .studentHero h1, .smpTheme .studentHero h2 { position: relative; z-index: 1; color: #fff; font-weight: 800; }
-.smpTheme .studentHero p { position: relative; z-index: 1; color: rgb(255 255 255 / .94); }
-.smpTheme .studentHeroArt { position: relative; z-index: 1; background: radial-gradient(circle at 50% 78%, rgb(255 255 255 / .2) 0 42%, transparent 43%); }
+.smaTheme { --hero-from: #6f5ad8; --hero-to: #4a3aa3; }
+.studentStage .studentHero { position: relative; background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; box-shadow: 0 18px 34px -22px var(--hero-to); }
+.studentStage .studentHero::before { content: ''; position: absolute; left: -50px; bottom: -70px; width: 180px; height: 180px; border-radius: 50%; background: rgb(255 255 255 / .08); pointer-events: none; }
+.studentStage .studentHero::after { content: ''; position: absolute; right: -40px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgb(255 255 255 / .07); pointer-events: none; }
+.studentStage .studentHero h1, .studentStage .studentHero h2 { position: relative; z-index: 1; color: #fff; font-weight: 800; }
+.studentStage .studentHero p { position: relative; z-index: 1; color: rgb(255 255 255 / .94); }
+.studentStage .studentHeroArt { position: relative; z-index: 1; background: radial-gradient(circle at 50% 78%, rgb(255 255 255 / .2) 0 42%, transparent 43%); }
 
 /* Level card with progress ring */
 .levelCard { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 14px 16px; border: 1px solid #e3e9f4; border-radius: 20px; background: #fff; box-shadow: 0 10px 24px -20px var(--accent); }
@@ -932,5 +933,19 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
   .levelRing { width: 54px; height: 54px; }
   .levelRing > span { width: 42px; height: 42px; font-size: 10px; }
   .levelLink { padding: 0 8px; }
-  .levelLink svg:first-child { display: none; }
+  .levelStar { display: none; }
 }
+
+/* Bolder everywhere in SMP/SMA: headings, round icons, soft coloured shadows. */
+.studentStage .studentTitle h1 { font-size: 25px; font-weight: 800; letter-spacing: -.01em; }
+.studentStage .studentSection h2 { font-size: 18px; font-weight: 800; }
+.studentStage .studentTileIcon, .studentStage .studentRowIcon { border-radius: 50%; }
+.studentStage .studentRow, .studentStage .studentTile { box-shadow: 0 10px 24px -22px var(--accent); }
+.studentStage .studentRowBody strong { font-size: 15px; }
+.studentStage .studentButton { min-height: 50px; border-radius: 14px; font-weight: 800; box-shadow: 0 10px 20px -12px var(--accent); }
+.smaTheme .studentNotice { border-color: #ddd5fb; }
+.smaTheme .studentSafety { border-color: #f0d59a; }
+.smaTheme .noticeIcon { color: #5f4bc4; }
+.smaTheme .studentSafety .noticeIcon { color: #b45309; }
+.smaTheme .studentFlash .noticeIcon { color: currentColor; }
+.studentStage .levelCard .growthIcon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; }

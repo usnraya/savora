@@ -44,7 +44,7 @@ export default async function Home() {
             <small>{progress.total_xp} XP · Lihat progres dan tantangan</small>
             <span className={styles.levelBar} role="progressbar" aria-label="Menuju level berikutnya" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${pct}%` }} /></span>
           </div>
-          <Link href="/smp/app/progres" className={styles.levelLink}><Star size={16} aria-hidden="true" /> Detail <ChevronRight size={16} aria-hidden="true" /></Link>
+          <Link href="/smp/app/progres" className={styles.levelLink}><Star size={16} aria-hidden="true" className={styles.levelStar} /> Detail <ChevronRight size={16} aria-hidden="true" /></Link>
         </section>
       )}
       <StudentNotice>Ini prototipe untuk akun fiktif. Jangan masukkan nama asli, data pribadi, atau kejadian nyata.</StudentNotice>

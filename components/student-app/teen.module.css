@@ -250,3 +250,5 @@
 .lessonText .time { margin-top: 4px; }
 .lessonRow > .xp, .lessonRow > .done { flex: none; }
 @media (max-width: 560px) { .lessonGrid { grid-template-columns: 1fr; } }
+.section > h2, .sectionHead h2 { font-size: 18px; font-weight: 800; }
+.section > .kicker { font-size: 12px; }

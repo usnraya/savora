@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Check, Trophy, UsersRound } from 'lucide-react';
+import { ArrowRight, Check, Clock3, Trophy, UsersRound } from 'lucide-react';
 import { StudentTitle } from '@/components/student-app/student-ui';
 import { LessonIcon, lessonMeta, minutesFor } from '@/components/student-app/lesson-meta';
 import styles from '@/components/student-app/teen.module.css';
@@ -12,13 +12,14 @@ export const dynamic = 'force-dynamic';
 function LessonCard({ lesson, done }: { lesson: SmaLesson; done: boolean }) {
   return (
     <li>
-      <Link href={`/sma/app/belajar/${lesson.id}`} className={styles.lesson}>
+      <Link href={`/sma/app/belajar/${lesson.id}`} className={`${styles.lesson} ${styles.lessonRow}`}>
         <LessonIcon id={lesson.id} />
-        <span><strong>{lesson.subject}</strong><br /><small>{lesson.title}</small></span>
-        <span className={styles.lessonFoot}>
-          {done ? <span className={styles.done}><Check size={12} aria-hidden="true" /> Selesai</span> : <span className={styles.time}>Belum</span>}
+        <span className={styles.lessonText}>
+          <strong>{lesson.subject}</strong>
+          <small>{lesson.title}</small>
           <span className={styles.time}>{lesson.questions.length} soal · {minutesFor(lesson.questions.length)} mnt</span>
         </span>
+        {done && <span className={styles.done}><Check size={12} aria-hidden="true" /> Selesai</span>}
       </Link>
     </li>
   );
@@ -41,14 +42,17 @@ export default async function Learn() {
       </section>
 
       {next ? (
-        <section className={styles.spot} aria-labelledby="lanjut">
-          <LessonIcon id={next.id} large />
-          <div>
-            <small id="lanjut">{finished === 0 ? 'Mulai dari sini' : 'Lanjutkan'}</small>
-            <strong>{next.title}</strong>
-            <span className={styles.meta}>{next.subject} · {next.questions.length} soal · ±{minutesFor(next.questions.length)} menit</span>
+        <section className={styles.section} aria-labelledby="lanjut">
+          <h2 id="lanjut" className={styles.kicker}>{finished === 0 ? 'Mulai dari sini' : 'Lanjutkan belajar'}</h2>
+          <div className={styles.spot}>
+            <LessonIcon id={next.id} large />
+            <div>
+              <span className={`${styles.topic} ${styles[lessonMeta[next.id].tone]}`}>{next.subject}</span>
+              <strong>{next.title}</strong>
+              <span className={styles.meta}>{next.questions.length} soal · <Clock3 size={13} aria-hidden="true" className={styles.inlineIcon} /> ±{minutesFor(next.questions.length)} menit</span>
+            </div>
+            <Link href={`/sma/app/belajar/${next.id}`} className={styles.go} aria-label={`Mulai ${next.title}`}>Mulai <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
-          <Link href={`/sma/app/belajar/${next.id}`} className={styles.go} aria-label={`Mulai ${next.title}`}>Mulai <ArrowRight size={16} aria-hidden="true" /></Link>
         </section>
       ) : (
         <section className={styles.spot} aria-label="Semua selesai">
@@ -58,13 +62,13 @@ export default async function Learn() {
       )}
 
       <section className={styles.section} aria-labelledby="mapel">
-        <div className={styles.sectionHead}><h2 id="mapel">Mata pelajaran</h2><small>Kelas 10–12</small></div>
-        <ul className={styles.grid}>{mapel.map((l) => <LessonCard key={l.id} lesson={l} done={done.has(l.id)} />)}</ul>
+        <div className={styles.sectionHead}><h2 id="mapel">Mata pelajaran</h2><span className={styles.pill}>Kelas 10–12</span></div>
+        <ul className={`${styles.grid} ${styles.lessonGrid}`}>{mapel.map((l) => <LessonCard key={l.id} lesson={l} done={done.has(l.id)} />)}</ul>
       </section>
 
       <section className={styles.section} aria-labelledby="hidup">
-        <div className={styles.sectionHead}><h2 id="hidup">Hidup dan dunia digital</h2><small>Bekal sehari-hari</small></div>
-        <ul className={styles.grid}>{hidup.map((l) => <LessonCard key={l.id} lesson={l} done={done.has(l.id)} />)}</ul>
+        <div className={styles.sectionHead}><h2 id="hidup">Hidup dan dunia digital</h2><span className={styles.pill}>Bekal sehari-hari</span></div>
+        <ul className={`${styles.grid} ${styles.lessonGrid}`}>{hidup.map((l) => <LessonCard key={l.id} lesson={l} done={done.has(l.id)} />)}</ul>
       </section>
 
       <section className={styles.spot} aria-labelledby="circle">
