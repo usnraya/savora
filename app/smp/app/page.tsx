@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, HeartHandshake, LifeBuoy, School, Target, UsersRound } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronRight, Clock3, HeartHandshake, LifeBuoy, School, Star, UsersRound, Zap } from 'lucide-react';
 import { loadSmpProgress } from '@/lib/learning/smp-server';
-import { smpLessons, smpLevelTitle } from '@/lib/learning/smp-content';
+import { smpLessons, smpLevels, smpLevelTitle } from '@/lib/learning/smp-content';
 import { LessonIcon, minutesFor } from '@/components/student-app/lesson-meta';
 import teen from '@/components/student-app/teen.module.css';
 import { authedClient } from '@/lib/protection/rpc';
@@ -17,30 +17,49 @@ const features = [
   { href: '/smp/app/bantuan', title: 'Butuh bantuan?', text: 'Lapor kejadian atau cari orang tepercaya.', Icon: LifeBuoy },
 ];
 
+// Share of the way from this level's XP to the next one (100 at the top level).
+function levelProgress(xp: number, level: number) {
+  const here = smpLevels.find((l) => l.level === level) ?? smpLevels[0];
+  const next = smpLevels.find((l) => l.level === level + 1);
+  if (!next) return 100;
+  return Math.max(0, Math.min(100, Math.round(((xp - here.minXp) / (next.minXp - here.minXp)) * 100)));
+}
+
 export default async function Home() {
   const progress = await loadSmpProgress(await authedClient(false));
   const done = new Set(progress?.completed_quizzes ?? []);
   const next = smpLessons.find((l) => !done.has(l.id)) ?? null;
+  const pct = progress ? levelProgress(progress.total_xp, progress.level) : 0;
   return (
     <>
       <section className={styles.studentHero} aria-labelledby="halo">
-        <div><h1 id="halo">Halo, Sahabat Savora!</h1><p>Ruang untuk belajar, terhubung, dan bertumbuh bersama.</p></div>
+        <div><h1 id="halo">Halo, Sahabat Savora! <span aria-hidden="true">👋</span></h1><p>Ruang untuk belajar, terhubung, dan bertumbuh bersama.</p></div>
         <div className={styles.studentHeroArt}><TeenScene /></div>
       </section>
-      {progress && <Link href="/smp/app/progres" className={styles.studentRow} style={{ marginTop: 14 }}><span className={styles.studentRowIcon}><Target size={22} aria-hidden="true" /></span><span className={styles.studentRowBody}><strong>Level {progress.level} · {smpLevelTitle(progress.level)}</strong><small>{progress.total_xp} XP · lihat progres dan tantangan</small></span></Link>}
+      {progress && (
+        <section className={styles.levelCard} aria-label="Level dan XP">
+          <span className={styles.levelRing} style={{ '--pct': `${pct}%` } as React.CSSProperties} aria-hidden="true"><span>LV. {progress.level}</span></span>
+          <div className={styles.levelBody}>
+            <strong>Level {progress.level} · {smpLevelTitle(progress.level)}</strong>
+            <small>{progress.total_xp} XP · Lihat progres dan tantangan</small>
+            <span className={styles.levelBar} role="progressbar" aria-label="Menuju level berikutnya" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${pct}%` }} /></span>
+          </div>
+          <Link href="/smp/app/progres" className={styles.levelLink}><Star size={16} aria-hidden="true" /> Detail <ChevronRight size={16} aria-hidden="true" /></Link>
+        </section>
+      )}
       <StudentNotice>Ini prototipe untuk akun fiktif. Jangan masukkan nama asli, data pribadi, atau kejadian nyata.</StudentNotice>
       <section className={styles.studentSection} aria-labelledby="jelajah"><h2 id="jelajah">Jelajahi ruangmu</h2>
-        <div className={styles.studentGrid}>
+        <div className={`${styles.studentGrid} ${styles.featureGrid}`}>
           {features.map(({ href, title, text, Icon }) => <Link key={href} href={href} className={styles.studentTile}><span className={styles.studentTileIcon}><Icon size={22} aria-hidden="true" /></span><span><strong>{title}</strong><br /><small>{text}</small></span></Link>)}
         </div>
-        <Link href="/smp/app/sekolah" className={styles.studentRow} style={{ marginTop: 12 }}><span className={styles.studentRowIcon}><School size={22} aria-hidden="true" /></span><span className={styles.studentRowBody}><strong>Sekolahku</strong><small>Tugas guru, program sekolah, dan layanan BK</small></span></Link>
+        <Link href="/smp/app/sekolah" className={`${styles.studentRow} ${styles.schoolRow}`}><span className={styles.studentRowIcon}><School size={22} aria-hidden="true" /></span><span className={styles.studentRowBody}><strong>Sekolahku</strong><small>Tugas guru, program sekolah, dan layanan BK</small></span><ChevronRight size={20} aria-hidden="true" className={styles.studentRowArrow} /></Link>
       </section>
       <Activity type="smp" />
       {next && (
         <section className={styles.studentSection} aria-labelledby="lanjut"><h2 id="lanjut">{done.size === 0 ? 'Mulai dari sini' : 'Lanjutkan belajar'}</h2>
           <div className={teen.spot}>
-            <LessonIcon id={next.id} large />
-            <div><small>{next.subject}</small><strong>{next.title}</strong><span className={teen.meta}>{next.questions.length} soal · ±{minutesFor(next.questions.length)} menit · +10 XP</span></div>
+            <LessonIcon id={next.id} large solid />
+            <div><small className={teen.spotSubject}>{next.subject}</small><strong>{next.title}</strong><span className={teen.meta}>{next.questions.length} soal · <Clock3 size={13} aria-hidden="true" className={teen.inlineIcon} /> ±{minutesFor(next.questions.length)} menit · <Zap size={13} aria-hidden="true" className={teen.inlineIcon} /> +10 XP</span></div>
             <Link href={`/smp/app/belajar/${next.id}`} className={teen.go} aria-label={`Mulai ${next.title}`}>Mulai <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </section>

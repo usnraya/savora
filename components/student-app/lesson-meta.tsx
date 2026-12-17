@@ -24,9 +24,9 @@ export const lessonMeta: Record<LessonId, Meta> = {
   'sma-relasi-sehat': { Icon: UsersRound, tone: 't_pink', group: 'hidup' },
 };
 
-export function LessonIcon({ id, large = false }: { id: LessonId; large?: boolean }) {
+export function LessonIcon({ id, large = false, solid = false }: { id: LessonId; large?: boolean; solid?: boolean }) {
   const { Icon, tone } = lessonMeta[id];
-  return <span className={`${styles.icon} ${large ? styles.iconLg : ''} ${styles[tone]}`} aria-hidden="true"><Icon size={large ? 28 : 22} strokeWidth={2} /></span>;
+  return <span className={`${styles.icon} ${large ? styles.iconLg : ''} ${styles[tone]} ${solid ? styles.iconSolid : ''}`} aria-hidden="true"><Icon size={large ? 28 : 22} strokeWidth={2} /></span>;
 }
 
 // About 45 seconds a question, rounded up; shown as a rough guide only.

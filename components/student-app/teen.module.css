@@ -234,3 +234,19 @@
   .lesson, .qBar > span { transition: none; }
   .lesson:hover { transform: none; }
 }
+
+/* SMP refresh: solid lesson icon, coloured subject, pills, lesson rows. */
+.iconSolid { border-radius: 50%; background: linear-gradient(135deg, var(--hero-from, var(--accent)), var(--accent-ink)); color: #fff; box-shadow: 0 8px 16px -10px var(--accent); }
+.spot .spotSubject { color: var(--accent); font-weight: 700; }
+.inlineIcon { display: inline; vertical-align: -2px; }
+.section > .kicker { margin: 0 0 8px; color: #52647a; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.section > .spot { margin-top: 0; }
+.spot .topic { margin-bottom: 4px; }
+.sectionHead { align-items: center; }
+.pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: 1px solid #d5dfec; border-radius: 99px; background: #fff; color: #3d5068; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.lessonRow { flex-direction: row; align-items: flex-start; gap: 12px; padding: 16px; box-shadow: 0 8px 20px -20px var(--accent); }
+.lessonText { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.lessonText strong { font-size: 15px; }
+.lessonText .time { margin-top: 4px; }
+.lessonRow > .xp, .lessonRow > .done { flex: none; }
+@media (max-width: 560px) { .lessonGrid { grid-template-columns: 1fr; } }

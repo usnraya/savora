@@ -10,7 +10,7 @@ export function StudentShell({ children, type }: { children: React.ReactNode; ty
   const name = type === 'smp' ? 'Connect' : 'Rise';
   return (
     <UnreadProvider>
-    <div className={`${styles.stage} ${styles.studentStage} ${type === 'sma' ? styles.smaTheme : ''}`}>
+    <div className={`${styles.stage} ${styles.studentStage} ${type === 'sma' ? styles.smaTheme : styles.smpTheme}`}>
       <div className={`${styles.phone} ${styles.studentPhone}`}>
         <div className={styles.scroll}>
           <a className={styles.skip} href="#konten">Lewati ke konten</a>

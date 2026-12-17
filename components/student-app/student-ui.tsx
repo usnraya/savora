@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, CircleAlert, CircleCheck, ChevronRight, Info, TriangleAlert } from 'lucide-react';
 import { flashFor } from '@/lib/protection/messages';
 import styles from './app.module.css';
 
@@ -13,13 +13,16 @@ export function StudentTitle({ title, back, subtitle }: { title: string; back?: 
 }
 
 export function StudentNotice({ children, safety = false }: { children: React.ReactNode; safety?: boolean }) {
-  return <p className={`${styles.studentNotice} ${safety ? styles.studentSafety : ''}`}>{children}</p>;
+  // An icon makes notices stand out: info for reminders, a warning triangle for safety notes.
+  const Icon = safety ? TriangleAlert : Info;
+  return <p className={`${styles.studentNotice} ${safety ? styles.studentSafety : ''}`}><Icon size={18} aria-hidden="true" className={styles.noticeIcon} /><span>{children}</span></p>;
 }
 
 export function StudentFlash({ code }: { code?: string }) {
   const flash = flashFor(code);
   if (!flash) return null;
-  return <p role={flash.tone === 'error' ? 'alert' : 'status'} className={`${styles.studentFlash} ${flash.tone === 'error' ? styles.flashError : styles.flashOk}`}>{flash.text}</p>;
+  const Icon = flash.tone === 'error' ? CircleAlert : CircleCheck;
+  return <p role={flash.tone === 'error' ? 'alert' : 'status'} className={`${styles.studentFlash} ${flash.tone === 'error' ? styles.flashError : styles.flashOk}`}><Icon size={18} aria-hidden="true" className={styles.noticeIcon} /><span>{flash.text}</span></p>;
 }
 
 export function StudentEmpty({ children }: { children: React.ReactNode }) {
