@@ -117,11 +117,11 @@ export const experiences: Experience[] = [
 export const experienceBySlug = (slug: string) => experiences.find((item) => item.slug === slug);
 
 export const navLinks = [
-  { label: "Beranda", href: "/#beranda" },
-  { label: "Fitur", href: "/#fitur" },
-  { label: "Cara Kerja", href: "/#cara-kerja" },
-  { label: "Unduh", href: "/#unduh" },
-  { label: "Tentang", href: "/#tentang" },
+  { label: "Beranda", href: "/beranda#beranda" },
+  { label: "Fitur", href: "/beranda#fitur" },
+  { label: "Cara Kerja", href: "/beranda#cara-kerja" },
+  { label: "Unduh", href: "/beranda#unduh" },
+  { label: "Tentang", href: "/beranda#tentang" },
 ] as const;
 
 export const faqs = [

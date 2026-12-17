@@ -11,7 +11,7 @@ export default function NotFound() {
         <p>Mungkin alamatnya salah ketik atau halamannya sudah pindah.</p>
         <div className={styles.actions}>
           <Link className={styles.primary} href="/app">Buka SAVORA App</Link>
-          <Link className={styles.secondary} href="/">Kembali ke beranda</Link>
+          <Link className={styles.secondary} href="/beranda">Kembali ke beranda</Link>
         </div>
       </div>
     </main>

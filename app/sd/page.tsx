@@ -6,7 +6,7 @@ export default function SdPage() {
     <main className="min-h-screen bg-[#F8FAFC] px-4 py-6 text-[#172B4D] sm:py-10">
       <div className="mx-auto max-w-5xl space-y-8">
         <nav aria-label="Navigasi utama" className="flex flex-wrap items-center justify-between gap-4">
-          <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-bold text-[#245EA8] focus-visible:outline-2 focus-visible:outline-offset-4"><ShieldCheck aria-hidden="true" /> SAVORA <span className="font-normal">· Beranda</span></Link>
+          <Link href="/beranda" className="inline-flex min-h-11 items-center gap-2 font-bold text-[#245EA8] focus-visible:outline-2 focus-visible:outline-offset-4"><ShieldCheck aria-hidden="true" /> SAVORA <span className="font-normal">· Beranda</span></Link>
           <Link href="/sd/bantuan" className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#245EA8] underline focus-visible:outline-2 focus-visible:outline-offset-4"><HeartHandshake aria-hidden="true" size={20} /> Panduan bantuan</Link>
           <Link href="/sd/progres" className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#245EA8] underline focus-visible:outline-2 focus-visible:outline-offset-4">XP dan tantangan (akun SD)</Link>
         </nav>

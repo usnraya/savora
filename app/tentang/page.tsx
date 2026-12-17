@@ -1,6 +1,6 @@
 import { permanentRedirect } from "next/navigation";
 
-// The landing page moved to "/" (SAVORA Website). Old links keep working.
+// The landing page lives at /beranda (SAVORA Website). Old links keep working.
 export default function TentangPage() {
-  permanentRedirect("/");
+  permanentRedirect("/beranda");
 }

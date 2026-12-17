@@ -5,7 +5,7 @@ import styles from "./ecosystem-doors.module.css";
 
 // One ecosystem, three doors. Same backend and database; each door only shows what its users need.
 const doors = [
-  { Icon: Globe, name: "SAVORA Website", who: "Untuk masyarakat dan orang tua", text: "Kenali SAVORA, cara kerjanya, dan cara mencari bantuan.", href: "/#tentang", cta: "Kamu di sini", tone: "#e7f0fd" },
+  { Icon: Globe, name: "SAVORA Website", who: "Untuk masyarakat dan orang tua", text: "Kenali SAVORA, cara kerjanya, dan cara mencari bantuan.", href: "/beranda#tentang", cta: "Kamu di sini", tone: "#e7f0fd" },
   { Icon: Smartphone, name: "SAVORA App", who: "Untuk siswa SD, SMP, dan SMA", text: "Aplikasi yang bisa dipasang di HP: belajar, bermain, dan minta bantuan dengan aman.", href: "/app", cta: "Buka App", tone: "#fff3cf" },
   { Icon: LayoutDashboard, name: "SAVORA Portal", who: "Untuk sekolah, pemerintah, dan peninjau", text: "Dashboard kerja untuk menangani laporan dan memantau program, sesuai penugasan.", href: "/portal", cta: "Masuk Portal", tone: "#e3f6ee" },
 ];

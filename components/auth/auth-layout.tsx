@@ -31,7 +31,7 @@ export function AuthLayout({ children, pose = 'welcome', aside, topAction }: {
           <Link href="/bantuan">Bantuan</Link>
           <Link href="/privasi">Privasi</Link>
           <Link href="/ketentuan">Ketentuan</Link>
-          <Link href="/">Situs SAVORA</Link>
+          <Link href="/beranda">Situs SAVORA</Link>
         </nav>
         <p>Prototipe dengan data fiktif. Jangan masukkan data pribadi nyata.</p>
       </footer>

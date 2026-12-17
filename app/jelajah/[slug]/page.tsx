@@ -25,7 +25,7 @@ export default async function Experience({ params }: { params: Promise<{ slug: s
   return (
     <PageShell>
       <div className={styles.subMain}>
-        <Link href="/#eksplorasi" className={styles.backLink}><ArrowLeft size={18} aria-hidden="true" /> Semua pengalaman</Link>
+        <Link href="/beranda#eksplorasi" className={styles.backLink}><ArrowLeft size={18} aria-hidden="true" /> Semua pengalaman</Link>
         <div className={styles.previewHero} style={{ background: item.tone }}>
           <div>
             <p className={styles.label}>{item.audience.toUpperCase()}</p>

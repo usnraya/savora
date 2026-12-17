@@ -16,7 +16,7 @@ export function Mark({ size = 40 }: { size?: number }) {
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className={`${styles.logo} ${light ? styles.logoLight : ""}`} aria-label="SAVORA, beranda">
+    <Link href="/beranda" className={`${styles.logo} ${light ? styles.logoLight : ""}`} aria-label="SAVORA, beranda">
       <Mark size={40} />
       <span className={styles.wordmark}>savora</span>
     </Link>

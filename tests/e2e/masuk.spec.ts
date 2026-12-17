@@ -142,7 +142,7 @@ test('beranda jenjang tanpa sesi tidak membuka data dan kembali ke masuk', async
 });
 
 test('halaman pendukung masuk tersedia', async ({ page }) => {
-  for (const [path, heading] of [['/aktivasi', 'Aktifkan akunmu'], ['/pulihkan', 'Lupa akses?'], ['/masuk/kartu', 'Pindai kartu siswa'], ['/pasang', 'Pasang SAVORA'], ['/', 'Kamu boleh belajar.'], ['/tentang', 'Kamu boleh belajar.'], ['/aktivasi/nama-pengguna', 'Aktifkan dengan nama pengguna'], ['/aktivasi/sd', 'Aktifkan akun SD'], ['/aktivasi/perangkat', 'Daftarkan HP baru'], ['/pulihkan/kode', 'Pakai kode reset']]) {
+  for (const [path, heading] of [['/aktivasi', 'Aktifkan akunmu'], ['/pulihkan', 'Lupa akses?'], ['/masuk/kartu', 'Pindai kartu siswa'], ['/pasang', 'Pasang SAVORA'], ['/beranda', 'Kamu boleh belajar.'], ['/tentang', 'Kamu boleh belajar.'], ['/aktivasi/nama-pengguna', 'Aktifkan dengan nama pengguna'], ['/aktivasi/sd', 'Aktifkan akun SD'], ['/aktivasi/perangkat', 'Daftarkan HP baru'], ['/pulihkan/kode', 'Pakai kode reset']]) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(heading);
   }
@@ -209,7 +209,7 @@ test('keluar lalu tekan kembali tidak menampilkan data siswa sebelumnya', async 
 });
 
 test('SAVORA Portal: pintu terpisah untuk institusi, tanpa Google atau kartu', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/beranda');
   await page.getByRole('navigation', { name: 'Navigasi utama' }).locator('..').getByRole('link', { name: 'Portal institusi' }).click();
   await expect(page).toHaveURL('/portal');
   await expect(page.getByRole('heading', { level: 1, name: 'Masuk ke Portal' })).toBeVisible();
@@ -226,4 +226,13 @@ test('SAVORA Portal: pintu terpisah untuk institusi, tanpa Google atau kartu', a
   await page.getByRole('button', { name: 'Masuk', exact: true }).click();
   await expect(page).toHaveURL('/portal?galat=masuk');
   await expect(page.getByRole('alert').filter({ hasText: 'email' })).toBeVisible();
+});
+
+test('alamat utama langsung membuka Aplikasi; situs ada di /beranda', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL('/app');
+  await page.goto('/beranda');
+  await expect(page.getByRole('heading', { level: 1, name: /Kamu boleh belajar/ })).toBeVisible();
+  await page.getByRole('link', { name: 'SAVORA, beranda' }).first().click();
+  await expect(page).toHaveURL('/beranda');
 });

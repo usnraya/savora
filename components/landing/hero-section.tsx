@@ -17,7 +17,7 @@ export function HeroSection() {
           <p className={styles.lead}>Pelan-pelan juga tidak apa-apa. SAVORA ingin menemanimu belajar, menemukan teman, dan mencari dukungan saat kamu membutuhkannya.</p>
           <div className={styles.heroActions}>
             <Link href="/persiapan" className={styles.btnPrimaryLg}>Kenali ruangmu <ArrowRight size={18} aria-hidden="true" /></Link>
-            <Link href="/#eksplorasi" className={styles.btnGhostLg}>Lihat perjalanan</Link>
+            <Link href="/beranda#eksplorasi" className={styles.btnGhostLg}>Lihat perjalanan</Link>
           </div>
           <p className={styles.trust}><ShieldCheck size={18} aria-hidden="true" /> Sebuah prototipe yang dirancang untuk mendampingi dengan hangat.</p>
         </div>

@@ -8,5 +8,5 @@ test('panduan bantuan menjelaskan batasan prototipe', async ({ page }) => {
   await expect(page.getByText(/SAVORA belum menerima laporan/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('link', { name: 'Kembali ke beranda' }).click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/beranda');
 });

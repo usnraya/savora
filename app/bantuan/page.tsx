@@ -36,7 +36,7 @@ export default function BantuanPage() {
   return (
     <div className="min-h-dvh bg-[#EEF4FA] text-[#0F2342]">
       <main className="mx-auto max-w-3xl px-4 pb-12 pt-5 sm:px-6 sm:pt-8">
-        <Link href="/" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DCE5F0] bg-white px-4 text-sm font-semibold text-[#1D57A5] shadow-[0_2px_8px_rgba(15,35,66,0.05)] hover:border-[#B8C7D8] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D57A5]">
+        <Link href="/beranda" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DCE5F0] bg-white px-4 text-sm font-semibold text-[#1D57A5] shadow-[0_2px_8px_rgba(15,35,66,0.05)] hover:border-[#B8C7D8] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D57A5]">
           <ArrowLeft size={16} aria-hidden="true" /> Kembali ke beranda
         </Link>
 

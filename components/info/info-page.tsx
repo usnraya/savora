@@ -8,7 +8,7 @@ import { Asha, type AshaPose } from '@/components/landing/art';
 
 const focus = 'focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D57A5]';
 
-export function InfoPage({ eyebrow, title, lede, pose = 'welcome', back = { href: '/', label: 'Kembali ke beranda' }, children }: {
+export function InfoPage({ eyebrow, title, lede, pose = 'welcome', back = { href: '/beranda', label: 'Kembali ke beranda' }, children }: {
   eyebrow: string; title: string; lede: string; pose?: AshaPose;
   back?: { href: string; label: string }; children: React.ReactNode;
 }) {

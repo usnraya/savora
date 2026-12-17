@@ -19,7 +19,7 @@ export function LandingFooter() {
         <nav aria-label="Informasi">
           <h2>Informasi</h2>
           <ul>
-            <li><Link href="/#tentang">Tentang</Link></li>
+            <li><Link href="/beranda#tentang">Tentang</Link></li>
             <li><Link href="/persiapan">Yang perlu disiapkan</Link></li>
             <li><Link href="/orang-tua">Untuk orang tua</Link></li>
             <li><Link href="/privasi">Privasi</Link></li>

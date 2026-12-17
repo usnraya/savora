@@ -25,11 +25,11 @@ export function LandingNavbar() {
       <div className={`${styles.wrap} ${styles.navInner}`}>
         <Logo />
         <nav aria-label="Navigasi utama" className={styles.navLinks}>
-          <Link href="/#beranda">Beranda</Link>
+          <Link href="/beranda#beranda">Beranda</Link>
           <ExploreMenu />
-          <Link href="/#safe-space">Ruang Aman</Link>
-          <Link href="/#cara-kerja">Cara Kerja</Link>
-          <Link href="/#tentang">Tentang</Link>
+          <Link href="/beranda#safe-space">Ruang Aman</Link>
+          <Link href="/beranda#cara-kerja">Cara Kerja</Link>
+          <Link href="/beranda#tentang">Tentang</Link>
         </nav>
         <div className={styles.navActions}>
           <Link href="/portal" className={styles.navLogin}>Portal institusi</Link>
@@ -49,7 +49,7 @@ export function LandingNavbar() {
                 {experiences.map((item) => <li key={item.slug}><Link href={`/jelajah/${item.slug}`} onClick={close}>{item.name} <small>{item.short}</small></Link></li>)}
               </ul>
             </li>
-            {[{label:"Ruang Aman",href:"/#safe-space"},{label:"Cara Kerja",href:"/#cara-kerja"},{label:"Unduh",href:"/#unduh"}].map((item) => <li key={item.href}><Link href={item.href} onClick={close}>{item.label}</Link></li>)}
+            {[{label:"Ruang Aman",href:"/beranda#safe-space"},{label:"Cara Kerja",href:"/beranda#cara-kerja"},{label:"Unduh",href:"/beranda#unduh"}].map((item) => <li key={item.href}><Link href={item.href} onClick={close}>{item.label}</Link></li>)}
           </ul>
           <div className={styles.drawerActions}>
             <Link href="/portal" className={styles.btnGhost} onClick={close}>Portal institusi</Link>

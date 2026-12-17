@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import Home from '../app/page';
+import Home from '../app/beranda/page';
 import { experiences, faqs } from '../lib/landing/content';
 
 vi.mock('@/app/login/actions', () => ({ logout: async () => {} }));
@@ -52,7 +52,7 @@ describe('landing SAVORA', () => {
       else if (href.startsWith('/')) {
         const [path, hash] = href.split('#');
         expect(routeExists(path.split('?')[0] || '/'), `rute ${href}`).toBe(true);
-        if (path === '/' && hash) expect(html, href).toContain(`id="${hash}"`);
+        if (path === '/beranda' && hash) expect(html, href).toContain(`id="${hash}"`);
       }
     }
   });
