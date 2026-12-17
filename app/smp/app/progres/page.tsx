@@ -4,7 +4,7 @@ import styles from '@/components/student-app/app.module.css';
 import { loadSmpProgress } from '@/lib/learning/smp-server';
 import { smpBadges, smpChallenges, smpLevelTitle, smpLevels, smpLessons, type SmpChallengeId } from '@/lib/learning/smp-content';
 import { authedClient, call } from '@/lib/protection/rpc';
-import { RankList, type RankData } from '@/components/student-app/rank-list';
+import { RankList, scopeIds, type RankData } from '@/components/student-app/rank-list';
 import { pick } from '@/components/student-app/ui';
 import { claimSmpChallenge } from './actions';
 
@@ -14,7 +14,7 @@ export default async function Progress({ searchParams }: { searchParams: Promise
   const { pesan, wilayah, lihat } = await searchParams;
   const client = await authedClient(false);
   const progress = await loadSmpProgress(client);
-  const ranked = await call<RankData>(client, 'learning_rank', { p_scope: pick(wilayah, ['kota', 'provinsi', 'nasional'] as const) });
+  const ranked = await call<RankData>(client, 'learning_rank', { p_scope: pick(wilayah, scopeIds) });
   const earned = new Set([...(progress?.completed_quizzes ?? []), ...(progress?.claimed_challenges ?? [])]);
   const span = progress && progress.next_level_xp !== null ? progress.next_level_xp - progress.level_min_xp : 1;
   const done = progress ? (progress.next_level_xp === null ? 1 : progress.total_xp - progress.level_min_xp) : 0;

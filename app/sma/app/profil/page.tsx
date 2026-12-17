@@ -6,6 +6,7 @@ import type { RankName } from '@/lib/learning/rank-names';
 import { cookies } from 'next/headers';
 import { AccountSettings } from '@/components/student-app/account-settings';
 import { PushToggle } from '@/components/student-app/push-toggle';
+import { SchoolLinkCard } from '@/components/student-app/school-link-card';
 import { pushCookie } from '@/lib/push/subscription';
 import { StudentFlash, StudentTitle } from '@/components/student-app/student-ui';
 import styles from '@/components/student-app/app.module.css';
@@ -49,6 +50,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
           <RankNameForm name={me} rank={null} back="/sma/app/profil" inline ranked={false} />
         </details>
       )}
+      <SchoolLinkCard client={client} level="sma" />
       <PushToggle serverOn={Boolean((await cookies()).get(pushCookie)?.value)} />
       <AccountSettings />
     </>

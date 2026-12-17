@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, HeartHandshake, LifeBuoy, Target, UsersRound } from 'lucide-react';
+import { ArrowRight, BookOpen, HeartHandshake, LifeBuoy, School, Target, UsersRound } from 'lucide-react';
 import { loadSmpProgress } from '@/lib/learning/smp-server';
 import { smpLessons, smpLevelTitle } from '@/lib/learning/smp-content';
 import { LessonIcon, minutesFor } from '@/components/student-app/lesson-meta';
@@ -33,6 +33,7 @@ export default async function Home() {
         <div className={styles.studentGrid}>
           {features.map(({ href, title, text, Icon }) => <Link key={href} href={href} className={styles.studentTile}><span className={styles.studentTileIcon}><Icon size={22} aria-hidden="true" /></span><span><strong>{title}</strong><br /><small>{text}</small></span></Link>)}
         </div>
+        <Link href="/smp/app/sekolah" className={styles.studentRow} style={{ marginTop: 12 }}><span className={styles.studentRowIcon}><School size={22} aria-hidden="true" /></span><span className={styles.studentRowBody}><strong>Sekolahku</strong><small>Tugas guru, program sekolah, dan layanan BK</small></span></Link>
       </section>
       <Activity type="smp" />
       {next && (

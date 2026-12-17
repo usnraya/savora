@@ -16,6 +16,9 @@ export const failureMessages = {
   "nama-ditolak": "Nama itu tidak boleh dipakai. Pilih nama yang sopan, bukan kontak atau media sosial.",
   kasar: "Ada kata yang kasar atau bisa menyakiti orang lain. Ganti dengan kata yang lebih baik, ya.",
   kontak: "Jangan tulis nomor HP, akun media sosial, tautan, atau ajakan chat pribadi. Hapus dulu, lalu kirim lagi.",
+  "bk-terbuka": "Kamu masih punya permintaan BK yang belum selesai. Tunggu jadwalnya, atau batalkan dulu.",
+  "bk-belum-ada": "Sekolahmu belum punya guru BK di SAVORA. Untuk hal yang mendesak, pakai Lapor atau Bantuan.",
+  "belum-terhubung": "Hubungkan sekolahmu dulu untuk memakai fitur ini.",
 } as const;
 
 export const successMessages = {
@@ -28,6 +31,10 @@ export const successMessages = {
   "jawaban-terkirim": "Jawabanmu terkirim dan akan terbit setelah dibaca moderator. Terima kasih sudah membantu!",
   terbaik: "Jawaban itu sekarang ditandai paling membantu. Penjawabnya akan mendapat kabar.",
   "terbaik-dihapus": "Tanda jawaban terbaik sudah dihapus.",
+  "tugas-selesai": "Tugas ditandai selesai. Hebat!",
+  "tugas-dibuka": "Tanda selesai dihapus.",
+  "bk-terkirim": "Permintaanmu terkirim ke guru BK. Jadwalnya akan muncul di sini.",
+  "bk-dibatalkan": "Permintaan BK dibatalkan.",
 } as const;
 
 export type Reason = keyof typeof failureMessages;

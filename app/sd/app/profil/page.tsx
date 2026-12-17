@@ -1,6 +1,7 @@
 import { EyeOff, GraduationCap, KeyRound, LogOut, MessageCircleHeart, School, ShieldCheck, Trophy, UserRoundX, type LucideIcon } from 'lucide-react';
 import { cookies } from 'next/headers';
 import { PushToggle } from '@/components/student-app/push-toggle';
+import { SchoolLinkCard } from '@/components/student-app/school-link-card';
 import { pushCookie } from '@/lib/push/subscription';
 import { FaceAvatar } from '@/components/student-app/kids';
 import { logout } from '@/app/login/actions';
@@ -65,6 +66,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
       <XpCard progress={progress} />
       <RankNameForm name={name.ok ? name.data : null} rank={ranked.ok && !ranked.data.hidden ? ranked.data.me?.rank ?? null : null} back="/sd/app/profil" />
 
+      <SchoolLinkCard client={client} level="sd" kid />
       <PushToggle kid serverOn={Boolean((await cookies()).get(pushCookie)?.value)}
         text="Beri tahu aku di HP ini kalau ada kabar tentang laporanku. Isinya tidak ditampilkan. Tanya orang tuamu dulu sebelum menyalakan, ya." />
 

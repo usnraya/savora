@@ -33,10 +33,10 @@ test('dengan akun Google terpilih: cukup pilih kelas dan kota, lalu Mulai', asyn
   await expect(page).toHaveURL('/daftar/smp');
   await page.getByRole('radio', { name: 'Kelas 8' }).check();
   await expect(page.getByRole('radio', { name: 'Kelas 8' })).toBeChecked();
-  await page.getByLabel('Kamu tinggal di mana?').selectOption('3273');
+  await page.getByLabel('Tinggal di mana?').selectOption('3273');
   // Short screen: no agreement checkbox to tick; the terms are stated next to the button.
   await expect(page.getByRole('checkbox')).toHaveCount(0);
   await expect(page.getByText('Dengan menekan Mulai')).toBeVisible();
-  await expect(page.getByRole('link', { name: /^Punya kode dari sekolah\?/ })).toHaveAttribute('href', '/aktivasi/google');
+  await expect(page.getByRole('link', { name: /^Akunmu sudah dibuat sekolah\?/ })).toHaveAttribute('href', '/aktivasi/google');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

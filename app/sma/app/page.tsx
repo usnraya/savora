@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Compass, HeartHandshake, LifeBuoy, UsersRound } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, HeartHandshake, LifeBuoy, School, UsersRound } from 'lucide-react';
 import { TeenScene } from '@/components/student-app/teen-art';
 import { StudentNotice } from '@/components/student-app/student-ui';
 import { LessonIcon, minutesFor } from '@/components/student-app/lesson-meta';
@@ -44,6 +44,7 @@ export default async function Home() {
       <StudentNotice>Ini prototipe untuk akun fiktif. Jangan masukkan nama asli, data pribadi, atau kejadian nyata.</StudentNotice>
       <section className={styles.studentSection} aria-labelledby="jelajah"><h2 id="jelajah">Ruang untukmu</h2>
         <div className={styles.studentGrid}>{features.map(({ href, title, text, Icon }) => <Link key={href} href={href} className={styles.studentTile}><span className={styles.studentTileIcon}><Icon size={22} aria-hidden="true" /></span><span><strong>{title}</strong><br /><small>{text}</small></span></Link>)}</div>
+        <Link href="/sma/app/sekolah" className={styles.studentRow} style={{ marginTop: 12 }}><span className={styles.studentRowIcon}><School size={22} aria-hidden="true" /></span><span className={styles.studentRowBody}><strong>Sekolahku</strong><small>Tugas guru, program sekolah, dan layanan BK</small></span></Link>
       </section>
       <Activity type="sma" />
       {next && (

@@ -22,7 +22,11 @@ export function IssueCodeForm({ school, account, purposes }: { school: string; a
       {state.kind === 'issued' && (
         <p className={styles.codeShown} role="status">
           Kode {names[state.purpose]}: <code>{state.code}</code>
-          <small>Hanya ditampilkan sekali. Berikan secara pribadi, jangan lewat grup kelas. Berlaku sampai {new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date(state.expires))}.</small>
+          {state.qr && (
+            // eslint-disable-next-line @next/next/no-img-element -- one-time data URL, never cached or stored
+            <img src={state.qr} alt={`QR untuk menghubungkan akun dengan kode ${state.code}`} width={160} height={160} className={styles.codeQr} />
+          )}
+          <small>Siswa bisa memindai QR ini dengan kamera HP, atau mengetik kodenya di Profil, Hubungkan sekolah. Hanya ditampilkan sekali. Berikan secara pribadi, jangan lewat grup kelas. Berlaku sampai {new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date(state.expires))}.</small>
         </p>
       )}
       {state.kind === 'error' && <p className={styles.formError} role="alert">{state.message}</p>}

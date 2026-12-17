@@ -8,6 +8,7 @@ import { AnimalAvatar } from '@/components/student-app/animal-avatar';
 import { cookies } from 'next/headers';
 import { AccountSettings } from '@/components/student-app/account-settings';
 import { PushToggle } from '@/components/student-app/push-toggle';
+import { SchoolLinkCard } from '@/components/student-app/school-link-card';
 import { pushCookie } from '@/lib/push/subscription';
 import type { RankName } from '@/lib/learning/rank-names';
 import { StudentFlash, StudentTitle } from '@/components/student-app/student-ui';
@@ -40,6 +41,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
         </summary>
         <RankNameForm name={me} rank={ranked.ok && !ranked.data.hidden ? ranked.data.me?.rank ?? null : null} back="/smp/app/profil" inline />
       </details>
+      <SchoolLinkCard client={client} level="smp" />
       <PushToggle serverOn={Boolean((await cookies()).get(pushCookie)?.value)} />
       <AccountSettings />
     </>

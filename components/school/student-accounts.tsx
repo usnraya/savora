@@ -8,8 +8,9 @@ const tabs = [
   { href: '/sekolah/akun-siswa/impor', label: 'Impor siswa', admin: true },
   { href: '/sekolah/akun-siswa/kebijakan', label: 'Kebijakan login', admin: true },
   { href: '/sekolah/akun-siswa/staf', label: 'Staf', admin: true },
+  { href: '/sekolah/akun-siswa/fitur', label: 'Program, tugas, BK', admin: false },
 ];
-export const roleText: Record<string, string> = { school_admin: 'Admin sekolah', recovery_officer: 'Petugas pemulihan', homeroom: 'Wali kelas' };
+export const roleText: Record<string, string> = { school_admin: 'Admin sekolah', recovery_officer: 'Petugas pemulihan', homeroom: 'Wali kelas', counselor: 'Guru BK' };
 
 export function AccountsHeader({ current, schools, school }: { current: string; schools: AdminSchool[]; school: AdminSchool }) {
   return (
@@ -82,6 +83,11 @@ const flashes: Record<string, string> = {
   disetujui: 'Sesi komputer kelas disetujui.',
   ditolak: 'Permintaan sesi ditolak.',
   diakhiri: 'Sesi komputer kelas diakhiri.',
+  'program-terbit': 'Program terbit dan tampil di Sekolahku siswa.',
+  'program-diarsipkan': 'Program diarsipkan dan tidak tampil lagi.',
+  'tugas-terbit': 'Tugas terkirim ke Sekolahku siswa di kelas itu.',
+  'tugas-diarsipkan': 'Tugas diarsipkan.',
+  'bk-diperbarui': 'Permintaan BK diperbarui. Siswa melihat status dan jadwalnya di Sekolahku.',
 };
 const failures: Record<string, string> = {
   ditolak: 'Permintaan ditolak: data ini bukan milik sekolah yang kamu kelola. Kejadian dicatat.',
@@ -91,6 +97,8 @@ const failures: Record<string, string> = {
   no_method: 'Sisakan minimal satu cara masuk.',
   mfa_required: 'Selesaikan verifikasi dua langkah dulu.',
   self: 'Kamu tidak bisa mengakhiri penugasanmu sendiri.',
+  invalid: 'Isian belum lengkap atau belum sesuai. Periksa judul (3–80 karakter) dan tanggal.',
+  not_found: 'Data itu sudah berubah. Muat ulang halaman.',
 };
 
 export function Flash({ info, galat }: { info?: string; galat?: string }) {

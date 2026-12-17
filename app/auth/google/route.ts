@@ -9,12 +9,14 @@ export const dynamic = 'force-dynamic';
 const transactionCookie = 'savora_oidc';
 
 // Purpose of a Google round trip. Only "masuk" can open a session; the profile purposes are bound
-// to the signed-in account and are decided again in the callback.
-type Purpose = 'masuk' | 'tautkan' | 'verifikasi';
+// to the signed-in account and are decided again in the callback. "wali" is a parent or guardian
+// (SD sign-up or managing a child's device and PIN): it only ever yields a short guardian cookie.
+type Purpose = 'masuk' | 'tautkan' | 'verifikasi' | 'wali';
 
-async function purposeFor(request: NextRequest): Promise<{ purpose: Purpose; account?: string; level?: 'smp' | 'sma' } | null> {
+async function purposeFor(request: NextRequest): Promise<{ purpose: Purpose; account?: string; level?: 'smp' | 'sma'; next?: 'daftar' | 'kelola' } | null> {
   const form = await request.formData().catch(() => null);
   const wanted = form?.get('tujuan');
+  if (wanted === 'wali') return { purpose: 'wali', next: form?.get('lanjut') === 'kelola' ? 'kelola' : 'daftar' };
   if (wanted !== 'tautkan' && wanted !== 'verifikasi') {
     // The level page the student came from only picks the next screen; it grants nothing.
     const level = form?.get('jenjang');

@@ -16,7 +16,7 @@ for (const width of [360, 768, 1440]) {
     await expect(page.getByRole('list', { name: 'Pilih jenjang' })).not.toContainText('Kelas');
     // Short start screen: purpose of each level, one help link, the demo reminder. No website links.
     await expect(page.getByRole('list', { name: 'Pilih jenjang' })).toContainText('Belajar dan bermain');
-    await expect(page.getByRole('link', { name: 'Butuh bantuan?' })).toHaveAttribute('href', '/bantuan');
+    await expect(page.getByRole('link', { name: 'Butuh bantuan?' })).toHaveAttribute('href', '/bantuan?dari=app');
     await expect(page.getByText('Data contoh, bukan data nyata.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Pasang aplikasi' })).toBeVisible();
     for (const name of [/Kenali SAVORA/, /Akun baru dari sekolah/, /^Orang tua$/, /^Ketentuan$/, /^Tentang SAVORA$/]) {
@@ -40,7 +40,10 @@ test('tiap jenjang hanya menampilkan cara masuk yang sesuai, dan bisa ganti jenj
   await expect(page.getByLabel('PIN', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Pindai kartu siswa' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Google/ })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /^Belum punya akun\? Aktifkan dengan kode dari guru/ })).toHaveAttribute('href', '/aktivasi/sd');
+  await expect(page.getByRole('link', { name: /^Punya kode dari guru\? Aktifkan akun yang dibuat sekolah/ })).toHaveAttribute('href', '/aktivasi/sd');
+  // Hybrid sign-up: no school code needed; a parent helps.
+  await expect(page.getByRole('link', { name: 'Daftar bersama orang tua' })).toHaveAttribute('href', '/daftar/sd');
+  await expect(page.getByRole('link', { name: /^Untuk orang tua/ })).toHaveAttribute('href', '/wali');
 
   await page.getByRole('link', { name: 'Ganti jenjang' }).click();
   await expect(page).toHaveURL('/app');
@@ -52,7 +55,7 @@ test('tiap jenjang hanya menampilkan cara masuk yang sesuai, dan bisa ganti jenj
 
   await page.goto('/masuk?jenjang=sma');
   await expect(page.getByRole('heading', { level: 1, name: 'Masuk SAVORA Rise' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Masuk dengan Google' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Masuk atau daftar dengan Google' })).toBeVisible();
   // A wrong password stays on the chosen level.
   await page.getByLabel('Nama pengguna').fill('awan274');
   await page.getByLabel('Kata sandi', { exact: true }).fill('salah-sekali-123');
@@ -112,7 +115,7 @@ test('aktivasi menampilkan SD, SMP, dan SMA dengan pilihan yang jelas', async ({
 
 test('aktivasi dari halaman jenjang hanya menampilkan cara jenjang itu', async ({ page }) => {
   await page.goto('/masuk?jenjang=sd');
-  await page.getByRole('link', { name: /^Belum punya akun/ }).click();
+  await page.getByRole('link', { name: /^Punya kode dari guru/ }).click();
   await expect(page).toHaveURL('/aktivasi/sd');
   await page.goto('/aktivasi?jenjang=sma');
   await expect(page.getByRole('button', { name: 'Aktifkan dengan Google' })).toBeVisible();

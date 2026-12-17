@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { cookies } from 'next/headers';
 import { appOrigin, exchangeCode, googleConfig, verifyIdToken } from '@/lib/auth/google';
 import { authSecret, cookieBase, unseal } from '@/lib/auth/signed-cookie';
+import { writeGuardian } from '@/lib/auth/guardian';
 import { startStudentSession, writeActivation } from '@/lib/auth/student-session';
 import { isReverified, reverifyCookie, reverifyTtl, reverifyValue } from '@/lib/auth/reverify';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -25,7 +26,7 @@ function go(request: NextRequest, path: string) {
   return response;
 }
 
-type Transaction = { state: string; nonce: string; verifier: string; purpose?: string; account?: string; level?: 'smp' | 'sma' };
+type Transaction = { state: string; nonce: string; verifier: string; purpose?: string; account?: string; level?: 'smp' | 'sma'; next?: 'daftar' | 'kelola' };
 const linkReasons = new Set(['personal_google_not_allowed', 'domain_not_allowed', 'email_mismatch', 'method_not_allowed',
   'consent_pending', 'membership_unavailable', 'identity_already_linked']);
 
@@ -69,7 +70,8 @@ export async function GET(request: NextRequest) {
   const tx = unseal<Transaction>((await cookies()).get('savora_oidc')?.value, secret);
   const fromProfile = tx?.purpose === 'tautkan' || tx?.purpose === 'verifikasi';
   const level = tx?.level === 'smp' || tx?.level === 'sma' ? tx.level : null;
-  const back = fromProfile ? '/profil/masuk?' : level ? `/masuk?jenjang=${level}&` : '/masuk?';
+  const guardianNext = tx?.purpose === 'wali' ? (tx.next === 'kelola' ? '/wali' : '/daftar/sd') : null;
+  const back = guardianNext ? `${guardianNext}?` : fromProfile ? '/profil/masuk?' : level ? `/masuk?jenjang=${level}&` : '/masuk?';
   if (params.get('error')) return go(request, `${back}galat=google-batal`);
   const state = params.get('state');
   const code = params.get('code');
@@ -85,6 +87,11 @@ export async function GET(request: NextRequest) {
     return go(request, `${back}galat=google-gagal`);
   }
   if (fromProfile) return profileStep(request, tx, identity);
+  // Parent or guardian: a short guardian cookie only. Never a student session, never an activation.
+  if (guardianNext) {
+    if (!identity.emailVerified) return go(request, `${back}galat=email_unverified`);
+    return go(request, (await writeGuardian(identity)) ? guardianNext : `${back}galat=gagal`);
+  }
   const backTo = (galat: string) => go(request, `${back}galat=${galat}`);
 
   const resolved = await admin.rpc('svc_resolve_google_identity', { p_issuer: identity.issuer, p_subject: identity.subject });
@@ -99,6 +106,6 @@ export async function GET(request: NextRequest) {
 
   // Not linked: only a short activation session. No account is created here.
   await writeActivation({ ...identity, id: randomUUID() });
-  // From the SMP page: straight to the short self sign-up (grade and city), no code screen.
-  return go(request, level === 'smp' ? '/daftar/smp' : '/aktivasi/google');
+  // From the SMP or SMA page: straight to the short self sign-up (grade and city), no code screen.
+  return go(request, level ? `/daftar/${level}` : '/aktivasi/google');
 }

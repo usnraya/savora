@@ -332,3 +332,30 @@
 
 .consent { margin: 0; color: #5b6b7f; font-size: 13px; line-height: 1.55; text-align: center; }
 .consent strong { color: #172b4d; word-break: break-all; }
+
+/* Short numbered steps with an icon each (sign-up with a parent). */
+.iconSteps { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.iconSteps li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+.iconSteps svg { flex: none; margin-top: 2px; color: #245ea8; }
+
+/* Link a school (optional step). */
+.skip { margin-top: 14px; display: grid; justify-items: center; gap: 2px; text-align: center; }
+.skip p { margin: 0; color: #52647a; font-size: 14px; }
+.skipLink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; color: #1d4f8f; font-weight: 800; text-decoration: none; }
+.skipLink:hover { background: #eef4fb; text-decoration: underline; }
+.skipLink:focus-visible { outline: 3px solid #245ea8; outline-offset: 2px; }
+.perkList { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.perkList li { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid #e2eaf4; border-radius: 16px; background: #fff; }
+.perkList li > span { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: #eef5ff; color: #1d4f8f; }
+.perkList strong { display: block; font-size: 15px; }
+.perkList small { display: block; margin-top: 2px; color: #52647a; font-size: 13.5px; line-height: 1.45; }
+.perks { margin: 12px 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.perks li { display: flex; gap: 8px; align-items: center; font-weight: 700; }
+.perks svg { color: #1d6f4f; }
+.usernameBox { display: grid; gap: 2px; justify-items: center; margin: 0 0 16px; padding: 16px; border: 2px dashed #9fc3ef; border-radius: 18px; background: #f3f8ff; text-align: center; }
+.usernameBox span { color: #3d5470; font-size: 14px; font-weight: 700; }
+.usernameBox strong { font-size: 26px; letter-spacing: .04em; color: #123e7a; }
+.usernameBox small { color: #52647a; font-size: 13px; }
+.details { margin-top: 12px; border-top: 1px solid #e2eaf4; padding-top: 10px; }
+.details summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; color: #1d4f8f; font-weight: 800; }
+.details summary:focus-visible { outline: 3px solid #245ea8; outline-offset: 2px; border-radius: 8px; }

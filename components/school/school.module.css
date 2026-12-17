@@ -90,3 +90,12 @@
 .cardShown img { width: 120px; height: 120px; border-radius: 6px; background: #fff; }
 .cardShown small { color: #4b5d73; line-height: 1.5; }
 .miniButton { display: inline-flex; align-items: center; gap: 5px; }
+.codeQr { display: block; margin: 8px 0; border: 1px solid #dfe7f1; border-radius: 10px; background: #fff; }
+.featureRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.featureList { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.featureList li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 12px; }
+.featureList strong { display: block; font-size: 14px; }
+.featureList small { display: block; margin-top: 2px; color: #52647a; font-size: 12.5px; }
+.featureList p { margin: 6px 0 0; }
+.featureActions { display: grid; gap: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

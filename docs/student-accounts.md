@@ -402,3 +402,21 @@ Perubahan aturan produk 16 Des 2026 oleh pemilik proyek: siswa SMP boleh daftar 
 - Dibatasi 10 pendaftaran per alamat jaringan per jam. Email Google harus terverifikasi.
 - Risiko yang diterima: umur dan status siswa tidak terbukti, sehingga orang dewasa bisa menyamar di Safe Space dan Lingkar Belajar. Moderasi manusia tetap wajib; tidak ada pesan langsung.
 - Tes: `supabase/tests/smp_self_signup.sql` (lulus uji rollback di demo), `tests/google.test.ts`, `tests/e2e/daftar-smp.spec.ts`. Alur dengan Google sungguhan belum diuji otomatis.
+
+## Pendaftaran hybrid (migrasi 32 dan 33, diterapkan ke demo 17 Des 2026)
+
+Siswa bisa memakai SAVORA tanpa kode sekolah. Menghubungkan sekolah bersifat opsional dan bisa dilakukan nanti dari Profil.
+
+- **SD** (`/daftar/sd`): orang tua masuk dengan Google miliknya (cookie `savora_wali`, 15 menit, bukan sesi siswa). Kemudian orang tua memilih kelas 1–6 dan daerah, anak membuat PIN, dan orang tua menyetujui. Nama pengguna dibuat otomatis (hewan + 4 angka). Perangkat ini didaftarkan. Satu akun orang tua bisa mendaftarkan paling banyak 5 anak. Akun Google yang sudah dipakai siswa ditolak sebagai orang tua.
+- **Orang tua** (`/wali`): mendaftarkan perangkat baru atau membuat PIN baru untuk anak yang didaftarkannya sendiri. Orang tua tidak bisa melihat isi aplikasi anak.
+- **SMP/SMA** (`/daftar/smp`, `/daftar/sma`): Google milik siswa, lalu kelas dan daerah.
+- **Hubungkan sekolah** (`/hubungkan-sekolah`): pakai kode aktivasi pribadi atau QR dari guru. Guru membuat QR di portal "Akun siswa"; isinya `/hubungkan-sekolah#kode=…`. Sebelum menyambung, siswa melihat pratinjau sekolah dan menekan konfirmasi. Halaman ini juga bisa dilewati.
+- **Akun mandiri** ditempatkan di sekolah tiruan "Pendaftaran Mandiri <kota>" (`self_signup`). Laporan dari akun ini diteruskan ke peninjau independen, jadi Lapor dan Bantuan tetap berjalan tanpa sekolah.
+- **Setelah terhubung** (migrasi 33): siswa mendapat papan peringkat "Sekolah", halaman Sekolahku (program sekolah, tugas dari wali kelas, dan permintaan jadwal BK dengan pilihan tetap, tanpa teks bebas), serta peran staf baru `counselor` (Guru BK). Di portal ada tab "Program, tugas, BK". Semua fungsi staf memerlukan MFA.
+
+Uji lokal: Vitest (`tests/hybrid.test.ts`, `tests/google.test.ts`) dan E2E (`tests/e2e/daftar-hybrid.spec.ts`). Uji coba migrasi dilakukan dengan rollback dan peran yang ditiru.
+
+Belum diuji:
+- Google sungguhan untuk orang tua dan siswa SMA.
+- Pemindaian QR dengan kamera sungguhan.
+- Alur portal untuk program, tugas, dan BK dengan staf ber-MFA di peramban.

@@ -73,6 +73,8 @@ describe('aksi admin sekolah', async () => {
     expect(args.p_code_hash).toMatch(/^[0-9a-f]{64}$/);
     expect(JSON.stringify(args)).not.toContain(state.code.replace(/-/g, ''));
     expect(args.p_days).toBe(14);
+    // Activation codes also come as a QR that opens "Hubungkan sekolah".
+    expect(state.qr).toMatch(/^data:image\/png;base64,/);
   });
 
   it('tujuan kode tidak dikenal ditolak sebelum ke database', async () => {

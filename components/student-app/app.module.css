@@ -842,3 +842,48 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .pushKid { margin-top: 18px; border: 2px solid #e3eefb; border-radius: 26px; box-shadow: 0 5px 0 #e3eefb; }
 .pushKid .studentRowBody strong { font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600; }
 .pushKid .studentRowBody small { font-size: 14px; }
+
+/* School leaderboard before a school is linked. */
+.rankLocked { display: grid; justify-items: center; gap: 6px; margin: 12px 0; padding: 20px 16px; border: 1.5px dashed #b9c9dc; border-radius: 20px; background: #f6f9fd; text-align: center; color: #3d5470; }
+.rankLocked strong { color: #172b4d; font-size: 17px; }
+.rankLocked span { max-width: 36ch; font-size: 14.5px; line-height: 1.5; }
+
+/* Profil: school link card. */
+.schoolCard { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin: 16px 0; padding: 14px 16px; border: 1px solid #dfe8f2; border-radius: 18px; background: #fff; }
+.schoolCard h2 { margin: 0; font-size: 16px; }
+.schoolCard p { margin: 2px 0 0; color: #52647a; font-size: 14px; line-height: 1.45; }
+.schoolCard p strong { color: #172b4d; }
+.schoolIcon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #eef5ff; color: #1d4f8f; }
+.schoolBtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #245ea8; color: #fff; font-weight: 800; text-decoration: none; }
+.schoolBtn:hover { background: #1d4f8f; }
+.schoolBtn:focus-visible { outline: 3px solid #245ea8; outline-offset: 2px; }
+.smaTheme .schoolBtn { background: #5f4bc4; }
+.schoolKid { border-width: 2px; border-radius: 22px; }
+@media (max-width: 420px) { .schoolCard { grid-template-columns: auto 1fr; } .schoolBtn { grid-column: 1 / -1; justify-content: center; } }
+
+/* Sekolahku (school programs, teacher tasks, BK). */
+.hubLocked { display: grid; justify-items: center; gap: 8px; margin-top: 16px; padding: 24px 18px; border: 1.5px dashed #b9c9dc; border-radius: 22px; background: #f6f9fd; text-align: center; }
+.hubLocked h2 { margin: 4px 0 0; font-size: 18px; }
+.hubLocked p { margin: 0; max-width: 40ch; color: #3d5470; font-size: 14.5px; line-height: 1.55; }
+.hubLockIcon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #e6eef9; color: #1d4f8f; }
+.hubPerks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0 6px; padding: 0; list-style: none; width: 100%; max-width: 360px; }
+.hubPerks li { display: flex; align-items: center; gap: 6px; padding: 10px; border-radius: 12px; background: #fff; border: 1px solid #e3e9f4; font-size: 13.5px; font-weight: 700; color: #3d5470; }
+.hubHeadIcon { display: inline; vertical-align: -3px; margin-right: 4px; color: #245ea8; }
+.hubTask { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 14px; border: 1px solid #e3e9f4; border-radius: 18px; background: #fff; }
+.hubTask strong { display: block; font-size: 15px; }
+.hubTask p { margin: 4px 0 0; color: #3d5470; font-size: 14px; line-height: 1.5; }
+.hubTask small { display: block; margin-top: 4px; color: #52647a; font-size: 12.5px; font-weight: 700; }
+.hubDone { background: #f3fbf6; border-color: #cbe9d6; }
+.hubDone strong { color: #1d5e36; }
+.hubUrgent { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: #fff4e5; color: #6b4300; font-size: 13.5px; line-height: 1.55; }
+.hubUrgent a { color: #6b4300; font-weight: 800; }
+.hubWhen { padding: 10px 12px; border-radius: 12px; background: #eaf4ff; color: #194d8d; }
+.hubChoices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; border: 0; }
+.hubChoices legend { width: 100%; margin-bottom: 8px; font-weight: 800; font-size: 14.5px; }
+.hubChoices label { position: relative; }
+.hubChoices input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.hubChoices span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid #d3dfec; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 700; }
+.hubChoices input:checked + span { border-color: #245ea8; background: #eaf4ff; color: #194d8d; }
+.hubChoices input:focus-visible + span { outline: 3px solid #245ea8; outline-offset: 2px; }
+.hubPast { margin: 10px 0 0; padding-left: 18px; color: #52647a; font-size: 13px; }
+@media (max-width: 420px) { .hubTask { flex-direction: column; align-items: stretch; } }

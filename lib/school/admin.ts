@@ -2,7 +2,7 @@ import 'server-only';
 
 import { createSupabaseClient } from '../supabase/server';
 
-export type StaffRole = 'school_admin' | 'recovery_officer' | 'homeroom';
+export type StaffRole = 'school_admin' | 'recovery_officer' | 'homeroom' | 'counselor';
 export type AdminSchool = { id: string; name: string; role?: StaffRole; mfa?: boolean };
 export type StudentRow = {
   account_id: string; local_code: string; nickname: string; username: string | null; status: string;

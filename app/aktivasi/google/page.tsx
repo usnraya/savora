@@ -100,6 +100,7 @@ export default async function GoogleActivationPage({ searchParams }: { searchPar
       </div>
       <EntryRows label="Pilihan lain" rows={[
         { href: '/daftar/smp', icon: <UserPlus size={20} />, title: 'Siswa SMP tanpa kode?', note: 'Daftar sendiri, cukup pilih kelas dan kota' },
+        { href: '/daftar/sma', icon: <UserPlus size={20} />, title: 'Siswa SMA tanpa kode?', note: 'Daftar sendiri, cukup pilih kelas dan kota' },
       ]} />
     </AppEntry>
   );

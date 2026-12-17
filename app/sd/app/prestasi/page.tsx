@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { AchieveScene } from '@/components/student-app/kids';
 import { SdIcon } from '@/components/student-app/sd-icon';
 import { AppHeader, Flash, Tabs, XpCard, pick } from '@/components/student-app/ui';
-import { RankList, type RankData } from '@/components/student-app/rank-list';
+import { RankList, scopeIds, type RankData } from '@/components/student-app/rank-list';
 
 import styles from '@/components/student-app/app.module.css';
 import { badges, earnedBadges } from '@/lib/learning/content';
@@ -14,7 +14,7 @@ const tabs = [{ id: 'pencapaian', label: 'Pencapaian' }, { id: 'badge', label: '
 export default async function Achievements({ searchParams }: { searchParams: Promise<{ tab?: string; wilayah?: string; pesan?: string; lihat?: string }> }) {
   const sp = await searchParams;
   const tab = pick(sp.tab === 'level' ? 'rank' : sp.tab, ['pencapaian', 'badge', 'rank'] as const);
-  const scope = pick(sp.wilayah, ['kota', 'provinsi', 'nasional'] as const);
+  const scope = pick(sp.wilayah, scopeIds);
   const client = await authedClient(false);
   const [progress, plan] = await Promise.all([loadProgress(client), loadPlan()]);
   const ranked = tab === 'rank' ? await call<RankData>(client, 'learning_rank', { p_scope: scope }) : null;

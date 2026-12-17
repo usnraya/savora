@@ -27,7 +27,7 @@ export async function inviteStaff(_prev: StaffCodeState, form: FormData): Promis
   const school = text(form, 'sekolah');
   const role = text(form, 'peran');
   const klass = text(form, 'kelas');
-  if (!uuid.test(school) || !['homeroom', 'recovery_officer'].includes(role)) return { kind: 'error', message: 'Permintaan tidak valid.' };
+  if (!uuid.test(school) || !['homeroom', 'recovery_officer', 'counselor'].includes(role)) return { kind: 'error', message: 'Permintaan tidak valid.' };
   if (role === 'homeroom' && !uuid.test(klass)) return { kind: 'error', message: 'Pilih kelas untuk wali kelas.' };
   const code = generateCode();
   const result = await call('admin_invite_staff', {

@@ -2,7 +2,9 @@
 
 import { randomBytes } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { appOrigin } from '@/lib/auth/google';
 import { generateCode, sha256Hex } from '@/lib/auth/secrets';
 import { parseStudentCsv } from '@/lib/school/csv';
 import { createSupabaseClient } from '@/lib/supabase/server';
@@ -70,7 +72,7 @@ export async function commitImport(_prev: ImportState, form: FormData) {
 // ---------------------------------------------------------------------------------------------
 // Individual codes (shown once, stored as hash)
 // ---------------------------------------------------------------------------------------------
-export type CodeState = { kind: 'idle' } | { kind: 'error'; message: string } | { kind: 'issued'; code: string; purpose: string; expires: string };
+export type CodeState = { kind: 'idle' } | { kind: 'error'; message: string } | { kind: 'issued'; code: string; purpose: string; expires: string; qr?: string };
 const purposes = { activation: 14, reset: 3, device: 3 } as const;
 const codeErrors: Record<string, string> = {
   forbidden: 'Siswa ini bukan bagian dari sekolahmu. Permintaan ditolak dan dicatat.',
@@ -88,7 +90,17 @@ export async function issueCode(_prev: CodeState, form: FormData): Promise<CodeS
   const result = await call('admin_issue_code', { p_school: school, p_account: account, p_purpose: purpose, p_code_hash: sha256Hex(code), p_days: purposes[purpose] });
   if (!result.ok) return { kind: 'error', message: codeErrors[result.reason ?? ''] ?? 'Kode belum bisa diterbitkan.' };
   revalidatePath(base);
-  return { kind: 'issued', code: code.match(/.{4}/g)!.join('-'), purpose, expires: String(result.expires_at) };
+  const shown = code.match(/.{4}/g)!.join('-');
+  // Activation codes also come as a QR: a link to "Hubungkan sekolah" with the code in the fragment
+  // (never sent to the server). Works for a student who signed up alone and for a new account.
+  let qr: string | undefined;
+  if (purpose === 'activation') {
+    let request: Headers | null = null;
+    try { request = await headers(); } catch { request = null; }
+    const origin = appOrigin(request?.get('origin') ?? (request?.get('host') ? `https://${request.get('host')}` : 'http://localhost:3000'));
+    qr = await QRCode.toDataURL(`${origin}/hubungkan-sekolah#kode=${shown}`, { errorCorrectionLevel: 'M', margin: 1, width: 320 });
+  }
+  return { kind: 'issued', code: shown, purpose, expires: String(result.expires_at), qr };
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { KeyRound, LifeBuoy, ScanLine, Smartphone } from 'lucide-react';
+import { HeartHandshake, KeyRound, LifeBuoy, ScanLine, Smartphone, UserPlus } from 'lucide-react';
 import { apps, type AppId } from '@/lib/landing/apps';
 import { login } from '@/app/login/actions';
 import { AppEntry, EntryRows, entryStyles as e } from './app-entry';
@@ -41,9 +41,9 @@ export function LoginScreen({ error, next, info, level }: { error?: string; next
 const copy: Record<AppId, { lede: string; google?: { label: string; hint: string }; secret: string; secretHint: string; activate: { href: string; title: string; note: string }; tip: string }> = {
   sd: {
     lede: 'Pakai nama pengguna dan PIN, atau pindai kartu siswamu.',
-    secret: 'PIN', secretHint: 'PIN berisi 6 angka dari gurumu.',
-    activate: { href: '/aktivasi/sd', title: 'Belum punya akun?', note: 'Aktifkan dengan kode dari guru' },
-    tip: 'Jangan beri tahu PIN-mu ke siapa pun, termasuk teman. Kalau lupa, minta bantuan gurumu.',
+    secret: 'PIN', secretHint: 'PIN berisi 6 angka yang kamu buat.',
+    activate: { href: '/aktivasi/sd', title: 'Punya kode dari guru?', note: 'Aktifkan akun yang dibuat sekolah' },
+    tip: 'Jangan beri tahu PIN-mu ke siapa pun, termasuk teman. Kalau lupa, minta bantuan orang tua atau gurumu.',
   },
   smp: {
     lede: 'Masuk atau daftar sendiri dengan Google.',
@@ -53,10 +53,10 @@ const copy: Record<AppId, { lede: string; google?: { label: string; hint: string
     tip: 'Pakai akun Google milikmu sendiri. SAVORA tidak pernah melihat kata sandi Google-mu.',
   },
   sma: {
-    lede: 'Pakai akun Google atau nama penggunamu.',
-    google: { label: 'Masuk dengan Google', hint: 'Pakai akun Google yang sudah terhubung, biasanya akun sekolahmu.' },
+    lede: 'Masuk atau daftar sendiri dengan Google.',
+    google: { label: 'Masuk atau daftar dengan Google', hint: 'Belum punya akun? Pakai Google untuk daftar sendiri, tanpa kode sekolah.' },
     secret: 'Kata sandi', secretHint: 'Kalau akunmu dibuat sekolah dengan nama pengguna.',
-    activate: { href: '/aktivasi?jenjang=sma', title: 'Akun baru dari sekolah?', note: 'Aktifkan dengan kode dari sekolah' },
+    activate: { href: '/aktivasi?jenjang=sma', title: 'Punya kode dari sekolah?', note: 'Aktifkan akun yang dibuat sekolah' },
     tip: 'Pakai komputer bersama? Tekan Keluar setelah selesai supaya akunmu tetap aman.',
   },
 };
@@ -100,6 +100,8 @@ function LevelLogin({ level, message, notice, next }: { level: AppId; message: s
             <>
               {form}
               <Link href="/masuk/kartu" className={`${styles.secondary} ${styles.outlined}`}><ScanLine size={18} aria-hidden="true" /> Pindai kartu siswa</Link>
+              <p className={styles.divider}><span>belum punya akun?</span></p>
+              <Link href="/daftar/sd" className={`${styles.secondary} ${styles.outlined}`}><UserPlus size={18} aria-hidden="true" /> Daftar bersama orang tua</Link>
             </>
           )}
         </section>
@@ -107,7 +109,10 @@ function LevelLogin({ level, message, notice, next }: { level: AppId; message: s
           <h2 className={e.sideTitle}>Butuh bantuan?</h2>
           <EntryRows label="Bantuan masuk" rows={[
             { href: c.activate.href, icon: <KeyRound size={20} />, title: c.activate.title, note: c.activate.note },
-            ...(level === 'sd' ? [{ href: '/aktivasi/perangkat', icon: <Smartphone size={20} />, title: 'Pakai HP baru?', note: 'Daftarkan HP ini bersama orang tua' }] : []),
+            ...(level === 'sd' ? [
+              { href: '/aktivasi/perangkat', icon: <Smartphone size={20} />, title: 'Pakai HP baru?', note: 'Pakai kode perangkat dari sekolah' },
+              { href: '/wali', icon: <HeartHandshake size={20} />, title: 'Untuk orang tua', note: 'Akun didaftarkan orang tua: HP baru atau lupa PIN' },
+            ] : []),
             { href: `/pulihkan?jenjang=${level}`, icon: <LifeBuoy size={20} />, title: 'Lupa akses?', note: 'Lupa nama pengguna, PIN, atau kata sandi' },
           ]} />
           <p className={e.tip}>{c.tip}</p>

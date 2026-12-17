@@ -15,6 +15,7 @@ export function StaffInviteForm({ school, classes }: { school: string; classes: 
         <select name="peran" className={styles.select} value={role} onChange={(e) => setRole(e.target.value)}>
           <option value="homeroom">Wali kelas (satu kelas)</option>
           <option value="recovery_officer">Petugas pemulihan (kode reset dan perangkat)</option>
+          <option value="counselor">Guru BK (permintaan konseling siswa)</option>
         </select>
       </label>
       {role === 'homeroom' && (

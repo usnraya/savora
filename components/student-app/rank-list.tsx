@@ -1,17 +1,19 @@
 import Link from 'next/link';
-import { ChevronDown, ChevronUp, Crown } from 'lucide-react';
+import { ChevronDown, ChevronUp, Crown, Lock } from 'lucide-react';
 import { setRankVisibility } from '@/app/rank/actions';
 import { AnimalAvatar, type Avatar } from './animal-avatar';
 import styles from './app.module.css';
 
-export type Scope = 'kota' | 'provinsi' | 'nasional';
+export type Scope = 'sekolah' | 'kota' | 'provinsi' | 'nasional';
+// Default first: the regional board works for everyone; the school board needs a linked school.
+export const scopeIds = ['kota', 'provinsi', 'nasional', 'sekolah'] as const;
 type Row = { rank: number; pseudonym: string; avatar: Avatar; xp: number; me: boolean };
 export type RankData = {
   scope: Scope; level: 'sd' | 'smp' | 'sma'; grade: number; region: string | null; hidden: boolean; my_name: string | null; total: number;
-  rows: Row[]; me: { rank: number; xp: number } | null;
+  rows: Row[]; me: { rank: number; xp: number } | null; locked?: boolean;
 };
 
-export const scopes: { id: Scope; label: string }[] = [{ id: 'kota', label: 'Kota' }, { id: 'provinsi', label: 'Provinsi' }, { id: 'nasional', label: 'Nasional' }];
+export const scopes: { id: Scope; label: string }[] = [{ id: 'sekolah', label: 'Sekolah' }, { id: 'kota', label: 'Kota' }, { id: 'provinsi', label: 'Provinsi' }, { id: 'nasional', label: 'Nasional' }];
 
 // Class rank from learning XP: same level and grade only, pseudonyms only.
 const LIMIT = 10;
@@ -35,6 +37,15 @@ export function RankList({ data, base, back, expanded = false }: { data: RankDat
         {scopes.map((s) => <Link key={s.id} href={`${base}${sep}wilayah=${s.id}`} aria-current={s.id === data.scope ? 'page' : undefined}>{s.label}</Link>)}
       </nav>
 
+      {data.locked ? (
+        // Not linked to a school yet: the school board stays closed. Other boards still work.
+        <div className={styles.rankLocked} role="status">
+          <Lock size={26} aria-hidden="true" />
+          <strong>Peringkat sekolah masih terkunci</strong>
+          <span>Hubungkan sekolahmu dengan kode atau QR dari guru untuk bersaing dengan teman satu sekolah.</span>
+          <Link href={`/hubungkan-sekolah?dari=profil`} className={styles.linkBtn}>Hubungkan sekolah</Link>
+        </div>
+      ) : (<>
       <div className={styles.rankHero} aria-live="polite">
         {data.me && !data.hidden ? (
           <>
@@ -54,7 +65,7 @@ export function RankList({ data, base, back, expanded = false }: { data: RankDat
       </div>
 
       {data.rows.length === 0 ? (
-        <p className={styles.empty}>{data.region ? 'Belum ada pemain di sini.' : 'Wilayah sekolahmu belum terdaftar. Coba Nasional.'}</p>
+        <p className={styles.empty}>{data.region ? 'Belum ada pemain di sini.' : 'Wilayahmu belum terdaftar. Coba Nasional.'}</p>
       ) : (
         <>
           <ol className={styles.podium} aria-label="Tiga besar">
@@ -97,6 +108,8 @@ export function RankList({ data, base, back, expanded = false }: { data: RankDat
           )}
         </>
       )}
+
+      </>)}
 
       <p className={styles.rankHide}>Hanya nama samaran yang tampil. Pemain lain di prototipe ini adalah akun contoh fiktif.</p>
       {data.hidden && (
