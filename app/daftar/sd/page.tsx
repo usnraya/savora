@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import { HeartHandshake, KeyRound, ShieldCheck, Smartphone } from 'lucide-react';
 import { AppEntry, EntryRows, entryStyles as e } from '@/components/auth/app-entry';
 import { GoogleMark } from '@/components/auth/google-mark';
-import { SdSignupForm, type CityOption } from '@/components/auth/sd-signup-form';
-import sd from '@/components/auth/sd-signup.module.css';
+import { SignupForm } from '@/components/auth/signup-form';
+import { cityOptions } from '@/lib/regions';
+import sd from '@/components/auth/signup.module.css';
 import styles from '@/components/auth/auth.module.css';
 import { readGuardian } from '@/lib/auth/guardian';
-import { citiesByProvince } from '@/lib/regions';
 import { leaveGuardian, registerSd } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -24,8 +24,6 @@ const messages: Record<string, string> = {
   'terlalu-sering': 'Terlalu banyak pendaftaran dari jaringan ini. Coba lagi satu jam lagi.',
   gagal: 'Layanan sedang bermasalah. Coba lagi sebentar lagi.',
 };
-
-const cityOptions = (): CityOption[] => citiesByProvince().flatMap((g) => g.cities.map((c) => ({ code: c.code, name: c.name, province: g.name })));
 
 // SD sign-up without a school code. Children under 13 cannot have their own Google account and need
 // a parent's consent, so a parent or guardian signs in with their own Google and sets it up together.
@@ -63,7 +61,10 @@ export default async function SdSignupPage({ searchParams }: { searchParams: Pro
       title="Sedikit lagi!" lede="Isi bersama anak. Nama dibuat otomatis, tanpa nama asli.">
       <div className={`${e.card} ${sd.card}`}>
         {message && <p className={`${styles.error} ${sd.serverError}`} role="alert">{message}</p>}
-        <SdSignupForm action={registerSd} cities={cityOptions()} guardian={guardian.email ?? 'akun Google'} />
+        <SignupForm action={registerSd} cities={cityOptions()} grades={['1', '2', '3', '4', '5', '6']} withPin
+          consent="Saya orang tua atau wali anak ini, dan saya setuju anak memakai SAVORA (prototipe dengan data fiktif)."
+          submit="Buat akun" pending="Menyiapkan akun…"
+          footnote={<>Masuk sebagai orang tua: <strong>{guardian.email ?? 'akun Google'}</strong>. Jangan tulis nama asli, alamat, atau cerita nyata.</>} />
         <form action={leaveGuardian} className={styles.links}><button type="submit" className={styles.linkButton}>Bukan akun orang tua? Batal</button></form>
       </div>
     </AppEntry>

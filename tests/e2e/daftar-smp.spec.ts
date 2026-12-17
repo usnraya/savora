@@ -33,7 +33,9 @@ test('dengan akun Google terpilih: cukup pilih kelas dan kota, lalu Mulai', asyn
   await expect(page).toHaveURL('/daftar/smp');
   await page.getByRole('radio', { name: 'Kelas 8' }).check();
   await expect(page.getByRole('radio', { name: 'Kelas 8' })).toBeChecked();
-  await page.getByLabel('Tinggal di mana?').selectOption('3273');
+  await page.getByRole('combobox', { name: 'Kota / Kabupaten' }).fill('kota bandung');
+  await page.getByRole('option', { name: /Kota Bandung/ }).click();
+  await expect(page.getByText('Dipilih')).toBeVisible();
   // Short screen: no agreement checkbox to tick; the terms are stated next to the button.
   await expect(page.getByRole('checkbox')).toHaveCount(0);
   await expect(page.getByText('Dengan menekan Mulai')).toBeVisible();

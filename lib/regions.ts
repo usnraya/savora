@@ -101,3 +101,8 @@ export function citiesByProvince() {
     .map(([code, name]) => ({ code, name, cities: cities.filter((c) => c.province === code) }))
     .filter((group) => group.cities.length > 0);
 }
+
+// Flat list for the searchable city field (name plus province).
+export function cityOptions() {
+  return citiesByProvince().flatMap((g) => g.cities.map((c) => ({ code: c.code, name: c.name, province: g.name })));
+}
