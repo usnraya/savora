@@ -1,11 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, LockKeyhole } from 'lucide-react';
 import styles from './auth.module.css';
 
-export function PasswordField({ id, name, label, autoComplete = 'current-password', hint, iconOnly }: {
+export function PasswordField({ id, name, label, autoComplete = 'current-password', hint, iconOnly, lockIcon, placeholder }: {
   id: string; name: string; label: string; autoComplete?: string; hint?: string;
+  /** Lock icon inside the field, on the left. */
+  lockIcon?: boolean; placeholder?: string;
   /** Show only the eye icon; the text stays for screen readers. */
   iconOnly?: boolean;
 }) {
@@ -13,8 +15,9 @@ export function PasswordField({ id, name, label, autoComplete = 'current-passwor
   return (
     <div className={styles.field}>
       <label htmlFor={id}>{label}</label>
-      <div className={`${styles.secretWrap} ${iconOnly ? styles.eyeOnly : ''}`}>
-        <input className={styles.input} id={id} name={name} type={visible ? 'text' : 'password'}
+      <div className={`${styles.secretWrap} ${iconOnly ? styles.eyeOnly : ''} ${lockIcon ? styles.withIcon : ''}`}>
+        {lockIcon && <LockKeyhole size={18} aria-hidden="true" className={styles.fieldIcon} />}
+        <input placeholder={placeholder} className={styles.input} id={id} name={name} type={visible ? 'text' : 'password'}
           autoComplete={autoComplete} required maxLength={1024} aria-describedby={hint ? `${id}-hint` : undefined} />
         <button type="button" className={styles.reveal} onClick={() => setVisible((v) => !v)}
           aria-pressed={visible} aria-controls={id}>

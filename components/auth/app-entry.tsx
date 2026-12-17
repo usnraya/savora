@@ -10,12 +10,12 @@ export { styles as entryStyles };
 
 // "Just opened the app" frame for signed-out students: coloured top with a small Asha, then a white
 // sheet with rounded top. Full width on desktop (content up to 1040px), full screen on phones.
-export function AppEntry({ tone = 'home', splash = false, install = true, back, backLabel = 'Ganti jenjang', app, kicker, title, lede, children }: {
-  tone?: EntryTone; splash?: boolean; install?: boolean; back?: string; backLabel?: string; app?: string;
+export function AppEntry({ tone = 'home', splash = false, install = true, raised = false, back, backLabel = 'Ganti jenjang', app, kicker, title, lede, children }: {
+  tone?: EntryTone; splash?: boolean; install?: boolean; raised?: boolean; back?: string; backLabel?: string; app?: string;
   kicker?: string; title: string; lede?: string; children: React.ReactNode;
 }) {
   return (
-    <div className={`${styles.stage} ${styles[tone]}`}>
+    <div className={`${styles.stage} ${styles[tone]} ${raised ? styles.raised : ''}`}>
       {splash && (
         <div className={styles.splash} aria-hidden="true">
           <Mark size={84} />
@@ -54,9 +54,9 @@ export function AppEntry({ tone = 'home', splash = false, install = true, back, 
 export type EntryRow = { href: string; icon: React.ReactNode; title: string; note?: string };
 
 // Settings-style list of secondary actions (staff sign-in, activation, recovery).
-export function EntryRows({ label, rows }: { label: string; rows: EntryRow[] }) {
+export function EntryRows({ label, rows, grouped = false }: { label: string; rows: EntryRow[]; grouped?: boolean }) {
   return (
-    <nav className={styles.rows} aria-label={label}>
+    <nav className={`${styles.rows} ${grouped ? styles.grouped : ''}`} aria-label={label}>
       <ul>
         {rows.map((r) => (
           <li key={r.href}>

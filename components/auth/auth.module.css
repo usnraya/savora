@@ -361,3 +361,15 @@
 .details { margin-top: 12px; border-top: 1px solid #e2eaf4; padding-top: 10px; }
 .details summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; color: #1d4f8f; font-weight: 800; }
 .details summary:focus-visible { outline: 3px solid #245ea8; outline-offset: 2px; border-radius: 8px; }
+
+/* Fields with a leading icon (sign-in) */
+.withIcon { position: relative; }
+.withIcon .input { padding-left: 44px; }
+.fieldIcon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #7b8a9c; pointer-events: none; }
+.raisedButton { box-shadow: 0 10px 20px -10px var(--accent, #245ea8); }
+.whiteButton { background: #fff; color: var(--accent, #1d4f8f); border-color: #d8e1ec; }
+.whiteButton:hover { background: #f8fafc; filter: none; }
+.greyButton { background: #f8fafc; color: #1f2a3d; border-color: #dde5ef; }
+.greyButton:hover { background: #f1f5f9; filter: none; }
+.quietDivider { margin: 14px 0 2px; color: #6b7a8c; font-size: 12.5px; }
+.quietDivider::before, .quietDivider::after { background: #e5eaf1; }

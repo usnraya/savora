@@ -103,6 +103,25 @@
 .sheetClose:hover { background: #e2e8f0; }
 @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
 
+/* Sign-in card: soft grey fields, card lifted into the coloured top. */
+.loginCard input:not([type='hidden']) { background: #f8fafc; border-color: #dde5ef; }
+.loginCard input:not([type='hidden']):focus { background: #fff; border-color: var(--accent); }
+.loginCard label { font-size: 14px; }
+.raised .hero { padding-bottom: 84px; }
+.raisedSplit > .loginCard { position: relative; margin-top: -76px; box-shadow: 0 20px 40px -20px rgb(15 35 66 / .35); }
+
+/* Help rows grouped in one card with dividers. */
+.grouped ul { gap: 0; overflow: hidden; border: 1px solid #e3ebf5; border-radius: 20px; background: #fff; box-shadow: 0 2px 10px -6px rgb(23 43 77 / .18); }
+.grouped li + li { border-top: 1px solid #edf1f6; }
+.grouped .row { min-height: 68px; border: 0; border-radius: 0; }
+.sheetBody .grouped ul { gap: 10px; overflow: visible; border: 0; background: none; box-shadow: none; }
+.sheetBody .grouped li + li { border-top: 0; }
+.sheetBody .grouped .row { border: 1px solid #e3ebf5; border-radius: 18px; }
+
+/* Safety tip with an icon */
+.tipBox { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 14px 16px; border: 1px solid #f1d978; border-radius: 18px; background: #fff8dc; color: #6b4500; font-size: 13.5px; line-height: 1.55; }
+.tipBox > span { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 10px; background: #fde9a3; color: #8a5a00; }
+
 /* Footer */
 .footer { margin-top: 8px; padding-top: 16px; border-top: 1px solid #e3ebf5; text-align: center; }
 .helpLink { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 99px; color: var(--blue); font-size: 15px; font-weight: 700; text-decoration: none; }
@@ -140,6 +159,8 @@
   .hero h1 { font-size: 25px; }
   .lede { font-size: 15px; }
   .sheet { border-radius: 26px 26px 0 0; }
+  .raised .hero { padding-bottom: 60px; }
+  .raisedSplit > .loginCard { margin-top: -52px; }
   .content { gap: 16px; padding-top: 24px; }
   .card { padding: 18px; border-radius: 20px; }
   .sheetTitle { font-size: 19px; }

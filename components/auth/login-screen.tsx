@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { HeartHandshake, KeyRound, LifeBuoy, ScanLine, Smartphone, UserPlus } from 'lucide-react';
+import { Heart, KeyRound, LifeBuoy, LockKeyhole, ScanLine, Smartphone, UserRound, UserPlus } from 'lucide-react';
 import { apps, type AppId } from '@/lib/landing/apps';
 import { login } from '@/app/login/actions';
 import { AppEntry, EntryRows, entryStyles as e } from './app-entry';
@@ -72,21 +72,24 @@ function LevelLogin({ level, message, notice, next }: { level: AppId; message: s
       <input type="hidden" name="jenjang" value={level} />
       <div className={styles.field}>
         <label htmlFor="identifier">Nama pengguna</label>
-        <input className={styles.input} id="identifier" name="identifier" autoComplete="username" required
-          maxLength={254} autoCapitalize="none" spellCheck={false} placeholder="Contoh: awan274" />
+        <div className={styles.withIcon}>
+          <UserRound size={18} aria-hidden="true" className={styles.fieldIcon} />
+          <input className={styles.input} id="identifier" name="identifier" autoComplete="username" required
+            maxLength={254} autoCapitalize="none" spellCheck={false} placeholder="Contoh: awan274" />
+        </div>
       </div>
-      <PasswordField id="secret" name="secret" label={c.secret} iconOnly hint={c.secretHint} />
-      <button type="submit" className={styles.primary}>Masuk</button>
+      <PasswordField id="secret" name="secret" label={c.secret} iconOnly lockIcon placeholder={level === 'sd' ? '••••••' : '••••••••'} hint={c.secretHint} />
+      <button type="submit" className={`${styles.primary} ${styles.raisedButton}`}>Masuk</button>
     </form>
   );
   return (
-    <AppEntry tone={level} back="/app" app={app.name.replace('SAVORA ', '')}
+    <AppEntry tone={level} raised back="/app" app={app.name.replace('SAVORA ', '')}
       kicker={`Jenjang ${app.level}`} title={`Masuk ${app.name}`} lede={c.lede}>
       {message && <p className={styles.error} role="alert">{message}</p>}
       {notice && <p className={styles.success} role="status">{notice}</p>}
 
-      <div className={e.split}>
-        <section className={e.card} aria-label="Cara masuk">
+      <div className={`${e.split} ${message || notice ? '' : e.raisedSplit}`}>
+        <section className={`${e.card} ${e.loginCard}`} aria-label="Cara masuk">
           {c.google ? (
             <>
               <form action="/auth/google" method="post" className={styles.googleForm}>
@@ -94,28 +97,28 @@ function LevelLogin({ level, message, notice, next }: { level: AppId; message: s
                 <button type="submit" className={styles.google}><GoogleMark /> {c.google.label}</button>
               </form>
               <p className={styles.googleHint}>{c.google.hint}</p>
-              <p className={styles.divider}><span>atau dengan nama pengguna</span></p>
+              <p className={`${styles.divider} ${styles.quietDivider}`}><span>atau dengan nama pengguna</span></p>
               {form}
             </>
           ) : (
             <>
               {form}
-              <Link href="/masuk/kartu" className={`${styles.secondary} ${styles.outlined}`}><ScanLine size={18} aria-hidden="true" /> Pindai kartu siswa</Link>
-              <p className={styles.divider}><span>belum punya akun?</span></p>
-              <Link href="/daftar/sd" className={`${styles.secondary} ${styles.outlined}`}><UserPlus size={18} aria-hidden="true" /> Daftar bersama orang tua</Link>
+              <Link href="/masuk/kartu" className={`${styles.secondary} ${styles.whiteButton}`}><ScanLine size={18} aria-hidden="true" /> Pindai kartu siswa</Link>
+              <p className={`${styles.divider} ${styles.quietDivider}`}><span>belum punya akun?</span></p>
+              <Link href="/daftar/sd" className={`${styles.secondary} ${styles.greyButton}`}><UserPlus size={18} aria-hidden="true" /> Daftar bersama orang tua</Link>
             </>
           )}
         </section>
         <HelpSheet title="Butuh bantuan?">
-          <EntryRows label="Bantuan masuk" rows={[
+          <EntryRows grouped label="Bantuan masuk" rows={[
             { href: c.activate.href, icon: <KeyRound size={20} />, title: c.activate.title, note: c.activate.note },
             ...(level === 'sd' ? [
               { href: '/aktivasi/perangkat', icon: <Smartphone size={20} />, title: 'Pakai HP baru?', note: 'Pakai kode perangkat dari sekolah' },
-              { href: '/wali', icon: <HeartHandshake size={20} />, title: 'Untuk orang tua', note: 'HP baru atau lupa PIN anak' },
+              { href: '/wali', icon: <Heart size={20} />, title: 'Untuk orang tua', note: 'Akun didaftarkan orang tua: HP baru atau lupa PIN' },
             ] : []),
             { href: `/pulihkan?jenjang=${level}`, icon: <LifeBuoy size={20} />, title: 'Lupa akses?', note: 'Lupa nama pengguna, PIN, atau kata sandi' },
           ]} />
-          <p className={e.tip}>{c.tip}</p>
+          <p className={e.tipBox}><span aria-hidden="true"><LockKeyhole size={18} /></span>{c.tip}</p>
         </HelpSheet>
       </div>
     </AppEntry>
