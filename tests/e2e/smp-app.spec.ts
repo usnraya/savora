@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doorFor, signIn } from './helpers/sign-in';
 
-const paths = ['/smp/app', '/smp/app/belajar', '/smp/app/safe-space', '/smp/app/komunitas', '/smp/app/komunitas/11111111-1111-4111-8111-111111111111', '/smp/app/progres', '/smp/app/belajar/smp-matematika', '/smp/app/profil', '/smp/app/bantuan', '/smp/app/lapor', '/smp/app/lapor/11111111-1111-4111-8111-111111111111', '/smp/app/safe-space/11111111-1111-4111-8111-111111111111'];
+const paths = ['/smp/app', '/smp/app/belajar', '/smp/app/safe-space', '/smp/app/komunitas', '/smp/app/komunitas/11111111-1111-4111-8111-111111111111', '/smp/app/progres', '/smp/app/belajar/smp-matematika', '/smp/app/belajar/smp-matematika/latihan', '/smp/app/profil', '/smp/app/bantuan', '/smp/app/lapor', '/smp/app/lapor/11111111-1111-4111-8111-111111111111', '/smp/app/safe-space/11111111-1111-4111-8111-111111111111'];
 for (const path of paths) {
   test(`${path} menolak tamu`, async ({ page }) => {
     await page.goto(path);
@@ -47,12 +47,12 @@ test.describe('aplikasi SMP pada ponsel', () => {
     await page.goto('/smp/app/belajar');
     await page.getByRole('link', { name: /Matematika/ }).first().click();
     await expect(page.getByRole('heading', { name: 'Materi' })).toBeVisible({ timeout: 30_000 });
-    await page.getByRole('button', { name: 'Mulai latihan' }).click();
+    await page.getByRole('link', { name: 'Mulai latihan' }).click();
     // Correct answers from lib/learning/smp-content.ts. The A/B/C letter is hidden from the accessible name.
     const steps = [['8', 'Soal berikutnya'], ['x = 6', 'Soal berikutnya'], ['7', 'Soal berikutnya'], ['Agar persamaan tetap seimbang', 'Lihat hasil']] as const;
     for (const [answer, next] of steps) {
       await page.getByRole('button', { name: answer, exact: true }).click();
-      await expect(page.getByText(/^Benar!/)).toBeVisible();
+      await expect(page.getByText('Jawabanmu benar!')).toBeVisible();
       await page.getByRole('button', { name: next }).click();
     }
     await expect(page.getByText(/XP sudah masuk ke akunmu|XP tidak ditambah lagi/)).toBeVisible({ timeout: 30_000 });

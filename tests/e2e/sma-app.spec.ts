@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doorFor, signIn } from './helpers/sign-in';
 
-const paths = ['/sma/app', '/sma/app/belajar', '/sma/app/belajar/sma-matematika', '/sma/app/safe-space', '/sma/app/komunitas', '/sma/app/eksplorasi', '/sma/app/eksplorasi/minat', '/sma/app/eksplorasi/jelajah', '/sma/app/eksplorasi/rencana', '/sma/app/eksplorasi/refleksi', '/sma/app/profil', '/sma/app/bantuan', '/sma/app/lapor', '/sma/app/lapor/11111111-1111-4111-8111-111111111111', '/sma/app/safe-space/11111111-1111-4111-8111-111111111111', '/sma/app/komunitas/11111111-1111-4111-8111-111111111111'];
+const paths = ['/sma/app', '/sma/app/belajar', '/sma/app/belajar/sma-matematika', '/sma/app/belajar/sma-matematika/latihan', '/sma/app/safe-space', '/sma/app/komunitas', '/sma/app/eksplorasi', '/sma/app/eksplorasi/minat', '/sma/app/eksplorasi/jelajah', '/sma/app/eksplorasi/rencana', '/sma/app/eksplorasi/refleksi', '/sma/app/profil', '/sma/app/bantuan', '/sma/app/lapor', '/sma/app/lapor/11111111-1111-4111-8111-111111111111', '/sma/app/safe-space/11111111-1111-4111-8111-111111111111', '/sma/app/komunitas/11111111-1111-4111-8111-111111111111'];
 for (const path of paths) {
   test(`${path} menolak tamu`, async ({ page }) => {
     await page.goto(path);
@@ -62,12 +62,12 @@ test.describe('aplikasi SMA pada ponsel', () => {
     await expect(page.getByText(/Dalam rencana|Belum tersedia/)).toHaveCount(0);
     await page.getByRole('link', { name: /Fisika/ }).first().click();
     await expect(page.getByRole('heading', { name: 'Gerak lurus', exact: true })).toBeVisible({ timeout: 30_000 });
-    await page.getByRole('button', { name: 'Mulai latihan' }).click();
+    await page.getByRole('link', { name: 'Mulai latihan' }).click();
     for (const answer of ['5 m/s', 'Kecepatannya tetap', '10 m/s', 'm/s²']) {
       await page.getByRole('button', { name: answer, exact: true }).click();
       await page.getByRole('button', { name: /Soal berikutnya|Lihat hasil/ }).click();
     }
-    await expect(page.getByText(/tercatat selesai|sudah selesai sebelumnya/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Materi ini tercatat selesai|sudah selesai sebelumnya/)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/\bXP\b/)).toHaveCount(0);
     await page.goto('/sma/app/belajar');
     await expect(page.getByRole('link', { name: /Fisika/ }).first()).toContainText('Selesai', { timeout: 30_000 });

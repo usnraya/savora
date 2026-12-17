@@ -1,28 +1,12 @@
 import Link from 'next/link';
-import { Check, CircleCheck, ChevronLeft, Clock3, FileText, Star } from 'lucide-react';
+import { Check, CircleCheck, Clock3, FileText, Play, Star } from 'lucide-react';
 import { LessonIcon, minutesFor, type LessonId } from './lesson-meta';
 import { LessonBalance } from './lesson-balance';
 import { ReadProgress } from './read-progress';
+import { LessonBar } from './lesson-bar';
+import { Formula, Rich } from './formula';
 import { lessonViews, stepsFor, type StepBlock } from '@/lib/learning/lesson-steps';
 import styles from './teen.module.css';
-
-// Text with **bold** parts.
-function Rich({ text }: { text: string }) {
-  return <>{text.split(/(\*\*[^*]+\*\*)/).map((part, i) => part.startsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part)}</>;
-}
-
-// A formula with the variable and the equals sign highlighted. Screen readers get the plain text.
-function Formula({ value }: { value: string }) {
-  const tokens = value.split(/(\s+)/).filter((t) => t.trim()).flatMap((t) => t.split(/(x)/).filter(Boolean));
-  return (
-    <span className={styles.formula}>
-      <span className={styles.sr}>{value}</span>
-      <span aria-hidden="true">
-        {tokens.map((t, i) => <span key={i} className={t === 'x' ? styles.fVar : t === '=' ? styles.fEq : undefined}>{t}</span>)}
-      </span>
-    </span>
-  );
-}
 
 function Block({ block }: { block: StepBlock }) {
   if (block.kind === 'formula') {
@@ -60,17 +44,10 @@ export function LessonView({ app, back, lesson, done, rewards }: Props) {
   const minutes = minutesFor(lesson.questions.length);
   return (
     <>
-      <div className={styles.lessonBar}>
-        <Link href={back} className={styles.lessonBack} aria-label="Kembali ke Belajar"><ChevronLeft size={20} aria-hidden="true" /></Link>
-        <div className={styles.lessonBarTitle}>
-          <small>SAVORA {app} · Belajar</small>
-          <h1>{lesson.subject}</h1>
-        </div>
-        <div className={styles.lessonBarChips}>
-          <ReadProgress target="materi-inti" className={styles.readChip} />
-          {done ? <span className={styles.done}><Check size={12} aria-hidden="true" /> Selesai</span> : rewards && <span className={styles.xp}><Star size={12} aria-hidden="true" /> +10 XP</span>}
-        </div>
-      </div>
+      <LessonBar app={app} back={back} backLabel="Kembali ke Belajar" title={lesson.subject} chips={<>
+        <ReadProgress target="materi-inti" className={styles.readChip} />
+        {done ? <span className={styles.done}><Check size={12} aria-hidden="true" /> Selesai</span> : rewards && <span className={styles.xp}><Star size={12} aria-hidden="true" /> +10 XP</span>}
+      </>} />
 
       <section className={styles.lessonCard} aria-labelledby="judul">
         <LessonIcon id={lesson.id} large />
@@ -99,6 +76,13 @@ export function LessonView({ app, back, lesson, done, rewards }: Props) {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className={styles.practiceCta} aria-labelledby="latihan">
+        <span className={styles.practiceIcon} aria-hidden="true"><Play size={22} /></span>
+        <h2 id="latihan">Siap latihan?</h2>
+        <p>{lesson.questions.length} soal pilihan ganda. Setelah memilih jawaban, kamu langsung tahu benar atau belum, lengkap dengan penjelasannya.</p>
+        <Link href={`${back}/${lesson.id}/latihan`} className={styles.practiceGo}><Play size={16} aria-hidden="true" fill="currentColor" /> Mulai latihan</Link>
       </section>
     </>
   );

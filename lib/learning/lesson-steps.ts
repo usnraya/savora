@@ -8,11 +8,20 @@ export type StepBlock =
   | { kind: 'balance' }
   | { kind: 'solve'; steps: SolveStep[]; check: string };
 export type LessonStep = { title: string; text?: string; block?: StepBlock };
-export type LessonView = { summary?: string; steps: LessonStep[] };
+// How a practice question is shown: a short instruction plus the formula in its own box.
+export type QuizDisplay = { prompt: string; formula?: string };
+export type LessonView = { summary?: string; short?: string; steps: LessonStep[]; quiz?: (QuizDisplay | null)[] };
 
 export const lessonViews: Partial<Record<LessonId, LessonView>> = {
   'smp-matematika': {
     summary: 'Mencari nilai **x** dengan menjaga kedua ruas tetap seimbang.',
+    short: 'PLSV',
+    quiz: [
+      { prompt: 'Tentukan nilai x yang memenuhi persamaan berikut:', formula: 'x + 7 = 15' },
+      { prompt: 'Berapakah nilai x dari persamaan di bawah ini?', formula: '3x = 18' },
+      { prompt: 'Selesaikan persamaan berikut untuk mencari nilai x:', formula: '2x − 5 = 9' },
+      null,
+    ],
     steps: [
       {
         title: 'Apa itu PLSV?',
