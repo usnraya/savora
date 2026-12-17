@@ -12,7 +12,7 @@ function seal(payload: Record<string, unknown>, ttl: number) {
 
 test('tanpa Google, halaman daftar SMP meminta memilih akun Google dulu', async ({ page }) => {
   await page.goto('/masuk?jenjang=smp');
-  await expect(page.getByText('Belum punya akun? Pakai Google untuk daftar sendiri, tanpa kode sekolah.')).toBeVisible();
+  await expect(page.getByText('Belum punya akun? Pakai Google untuk daftar sendiri, tanpa kode sekolah.')).toHaveCount(0);
   await page.goto('/daftar/smp');
   await expect(page.getByRole('heading', { name: 'Daftar sebagai siswa SMP' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Lanjut dengan Google' })).toBeVisible();

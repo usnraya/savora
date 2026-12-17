@@ -50,7 +50,7 @@ test('tiap jenjang hanya menampilkan cara masuk yang sesuai, dan bisa ganti jenj
   await page.getByRole('link', { name: /^SMP/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Masuk SAVORA Connect' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Masuk atau daftar dengan Google' })).toBeVisible();
-  await expect(page.getByText('Belum punya akun? Pakai Google untuk daftar sendiri, tanpa kode sekolah.')).toBeVisible();
+  await expect(page.getByText('Belum punya akun? Pakai Google untuk daftar sendiri, tanpa kode sekolah.')).toHaveCount(0);
   await expect(page.getByLabel('Kata sandi', { exact: true })).toBeVisible();
 
   await page.goto('/masuk?jenjang=sma');

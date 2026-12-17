@@ -21,7 +21,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
 
   return (
     <WorkspaceShell role="sd">
-      <p className="text-sm font-bold tracking-wider text-[#245EA8]">PERJALANAN BELAJARKU</p>
+      <p className="text-sm font-bold tracking-wider text-[#1e5be0]">PERJALANAN BELAJARKU</p>
       <h1>Progres dan tantangan</h1>
       <p className="mt-3 leading-7 text-[#52647A]">Belajar sesuai kemampuanmu. Tidak ada batas waktu atau perbandingan dengan teman.</p>
       <p className="mt-4 rounded-xl bg-[#EAF4FF] p-4 leading-7">Prototipe untuk akun fiktif. Jangan masukkan data pribadi atau cerita nyata.</p>
@@ -36,7 +36,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
             {progress.next_level_xp === null ? <p className="mt-2">Kamu sudah mencapai level tertinggi di demo ini.</p> : (
               <>
                 <label htmlFor="kemajuan" className="mt-3 block">{progress.total_xp} dari {progress.next_level_xp} XP menuju level berikutnya</label>
-                <progress id="kemajuan" className="mt-2 h-4 w-full accent-[#245EA8]" value={progress.total_xp - progress.level_min_xp} max={progress.next_level_xp - progress.level_min_xp} />
+                <progress id="kemajuan" className="mt-2 h-4 w-full accent-[#1e5be0]" value={progress.total_xp - progress.level_min_xp} max={progress.next_level_xp - progress.level_min_xp} />
               </>
             )}
           </section>
@@ -46,7 +46,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
               {Object.entries(quizzes).filter(([id]) => (plan.quizzes as string[]).includes(id)).map(([id, quiz]) => (
                 <li key={id} className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
                   <strong>{quiz.title}</strong><p className="mt-2 text-[#52647A]">{progress.completed_quizzes.includes(id) ? 'Selesai · 10 XP sudah didapat' : 'Belum selesai · 10 XP tersedia'}</p>
-                  <Link href={quiz.href} className="mt-3 inline-flex min-h-11 items-center font-bold text-[#245EA8] underline">Buka latihan {quiz.title}</Link>
+                  <Link href={quiz.href} className="mt-3 inline-flex min-h-11 items-center font-bold text-[#1e5be0] underline">Buka latihan {quiz.title}</Link>
                 </li>
               ))}
             </ul>
@@ -62,7 +62,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
                   <li key={id} className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
                     <strong>{challenge.title}</strong><p className="mt-2">{challenge.text} · {challenge.xp} XP</p>
                     {claimed ? <p className="mt-2 font-semibold text-[#14532D]">Hadiah sudah diambil.</p> : claimable ? (
-                      <form action={claimChallenge} className="mt-3"><input type="hidden" name="challenge" value={id} /><button type="submit" className="min-h-11 rounded-lg bg-[#245EA8] px-4 py-2 font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4">Ambil {challenge.xp} XP untuk {challenge.title}</button></form>
+                      <form action={claimChallenge} className="mt-3"><input type="hidden" name="challenge" value={id} /><button type="submit" className="min-h-11 rounded-lg bg-[#1e5be0] px-4 py-2 font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4">Ambil {challenge.xp} XP untuk {challenge.title}</button></form>
                     ) : <p className="mt-2 text-[#52647A]">Belum selesai.</p>}
                   </li>
                 );

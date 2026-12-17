@@ -67,7 +67,7 @@ export function Asha({ pose = "welcome", x = 0, y = 0, scale = 1 }: { pose?: Ash
       {pose === "celebrate" && (
         <g>
           <StarShape x={24} y={30} s={1.300} fill="#FF9DBE" />
-          <StarShape x={176} y={26} s={1.100} fill="#4F91E8" />
+          <StarShape x={176} y={26} s={1.100} fill="#3d7cf0" />
           <circle cx="40" cy="10" r="4" fill="#FFC93C" />
           <circle cx="164" cy="8" r="4" fill="#DDF5E8" />
         </g>
@@ -168,19 +168,19 @@ export function HeroScene() {
       <Student level="sma" skin="#B97A52" hair="#1F1F26" x={316} y={264} scale={1.12} />
       <Asha pose="welcome" x={440} y={336} scale={0.72} />
       <g transform="translate(26 424)">
-        <rect x="0" y="40" width="92" height="12" rx="4" fill="#4F91E8" />
+        <rect x="0" y="40" width="92" height="12" rx="4" fill="#3d7cf0" />
         <rect x="6" y="28" width="82" height="12" rx="4" fill="#FFC93C" />
         <rect x="2" y="16" width="86" height="12" rx="4" fill="#FF9DBE" />
         <rect x="12" y="-58" width="66" height="44" rx="6" fill="#172B4D" />
         <rect x="17" y="-53" width="56" height="34" rx="3" fill="#EAF4FF" />
-        <path d="M24-44h26M24-36h38M24-28h18" stroke="#4F91E8" strokeWidth="3" strokeLinecap="round" />
+        <path d="M24-44h26M24-36h38M24-28h18" stroke="#3d7cf0" strokeWidth="3" strokeLinecap="round" />
         <rect x="2" y="-14" width="86" height="8" rx="4" fill="#9AA9BE" />
       </g>
       <StarShape x={92} y={80} s={2.200} />
       <StarShape x={590} y={250} s={1.800} fill="#8B7CE8" />
       <StarShape x={410} y={70} s={1.600} fill="#FF9DBE" />
       <StarShape x={250} y={230} s={1.200} />
-      <circle cx="560" cy="60" r="6" fill="#4F91E8" />
+      <circle cx="560" cy="60" r="6" fill="#3d7cf0" />
       <circle cx="40" cy="300" r="5" fill="#8B7CE8" />
     </Shell>
   );
@@ -191,7 +191,7 @@ function Bubble({ x, y, w, text }: { x: number; y: number; w: number; text?: boo
     <g>
       <rect x={x} y={y} width={w} height="38" rx="14" fill="#fff" stroke="#D5E1F0" strokeWidth="1.500" />
       <path d={`M${x + 16} ${y + 38}l-6 12 16-12Z`} fill="#fff" stroke="#D5E1F0" strokeWidth="1.500" />
-      {text ? <path d={`M${x + 14} ${y + 14}h${w - 28}M${x + 14} ${y + 25}h${(w - 28) * 0.6}`} stroke="#9AA9BE" strokeWidth="3" strokeLinecap="round" /> : <><circle cx={x + w / 2 - 12} cy={y + 19} r="3.500" fill="#4F91E8" /><circle cx={x + w / 2} cy={y + 19} r="3.500" fill="#4F91E8" /><circle cx={x + w / 2 + 12} cy={y + 19} r="3.500" fill="#4F91E8" /></>}
+      {text ? <path d={`M${x + 14} ${y + 14}h${w - 28}M${x + 14} ${y + 25}h${(w - 28) * 0.6}`} stroke="#9AA9BE" strokeWidth="3" strokeLinecap="round" /> : <><circle cx={x + w / 2 - 12} cy={y + 19} r="3.500" fill="#3d7cf0" /><circle cx={x + w / 2} cy={y + 19} r="3.500" fill="#3d7cf0" /><circle cx={x + w / 2 + 12} cy={y + 19} r="3.500" fill="#3d7cf0" /></>}
     </g>
   );
 }
@@ -201,7 +201,7 @@ export function JourneySd() {
     <Shell viewBox="0 0 400 300" label="Ilustrasi pelajar SD membawa buku bersama Asha dan bintang pengalaman">
       <circle cx="210" cy="160" r="120" fill="#fff" opacity=".6" />
       <ellipse cx="200" cy="278" rx="150" ry="14" fill="#F2D88F" opacity=".7" />
-      <Student level="sd" skin="#C98F63" hair="#22222B" book="#4F91E8" x={150} y={78} scale={1.05} />
+      <Student level="sd" skin="#C98F63" hair="#22222B" book="#3d7cf0" x={150} y={78} scale={1.05} />
       <Asha pose="learning" x={288} y={152} scale={0.52} />
       <g transform="translate(46 70)">
         <rect width="74" height="46" rx="14" fill="#fff" stroke="#F2D88F" strokeWidth="2" />
@@ -213,7 +213,7 @@ export function JourneySd() {
         <path d="M14 23h18M23 14v18" stroke="#172B4D" strokeWidth="4" strokeLinecap="round" />
       </g>
       <StarShape x={340} y={70} s={1.600} fill="#FF9DBE" />
-      <StarShape x={110} y={262} s={1} fill="#4F91E8" />
+      <StarShape x={110} y={262} s={1} fill="#3d7cf0" />
     </Shell>
   );
 }
@@ -245,7 +245,7 @@ export function JourneySma() {
       <g transform="translate(224 176)">
         <rect x="0" y="0" width="86" height="54" rx="7" fill="#172B4D" />
         <rect x="5" y="5" width="76" height="44" rx="3" fill="#EAF4FF" />
-        <path d="M14 36l14-12 12 8 18-18" fill="none" stroke="#4F91E8" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M14 36l14-12 12 8 18-18" fill="none" stroke="#3d7cf0" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         <rect x="-8" y="54" width="102" height="9" rx="4.500" fill="#9AA9BE" />
       </g>
       <g transform="translate(44 64)">

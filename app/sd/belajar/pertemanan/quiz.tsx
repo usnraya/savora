@@ -39,7 +39,7 @@ export default function Quiz() {
             <legend className="font-bold">{index + 1}. {question.question}</legend>
             {question.options.map((option, optionIndex) => (
               <label key={option} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 hover:bg-[#F1F5F9]">
-                <input type="radio" name={`question-${index}`} value={optionIndex} checked={answers[index] === optionIndex} disabled={submitted} onChange={() => setAnswers({ ...answers, [index]: optionIndex })} className="h-5 w-5 accent-[#245EA8] focus-visible:outline-2 focus-visible:outline-offset-2" />
+                <input type="radio" name={`question-${index}`} value={optionIndex} checked={answers[index] === optionIndex} disabled={submitted} onChange={() => setAnswers({ ...answers, [index]: optionIndex })} className="h-5 w-5 accent-[#1e5be0] focus-visible:outline-2 focus-visible:outline-offset-2" />
                 <span>{option}</span>
               </label>
             ))}
@@ -51,9 +51,9 @@ export default function Quiz() {
           {submitted && <p className="font-semibold">Hasil: {score} dari {questions.length} jawaban benar. Kamu bisa mencoba lagi.</p>}
         </div>
         {submitted ? (
-          <button type="button" onClick={reset} className="min-h-11 rounded-xl bg-[#245EA8] px-5 font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4">Coba lagi</button>
+          <button type="button" onClick={reset} className="min-h-11 rounded-xl bg-[#1e5be0] px-5 font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4">Coba lagi</button>
         ) : (
-          <button type="submit" className="min-h-11 rounded-xl bg-[#245EA8] px-5 font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4">Periksa jawaban</button>
+          <button type="submit" className="min-h-11 rounded-xl bg-[#1e5be0] px-5 font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4">Periksa jawaban</button>
         )}
       </form>
       {submitted && <SaveResult id="pertemanan" answers={questions.map((_, index) => answers[index])} />}

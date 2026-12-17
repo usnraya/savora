@@ -45,7 +45,7 @@ export default async function Achievements({ searchParams }: { searchParams: Pro
           <section className={styles.card} aria-labelledby="progres">
             <h2 id="progres">Progres belajar</h2>
             <div className={styles.split} style={{ marginTop: 14 }}>
-              <div className={styles.ring} style={{ background: `conic-gradient(#245ea8 ${percent}%, #e4edf8 0)` }} role="img" aria-label={`${finished} dari ${total} latihan selesai`}>
+              <div className={styles.ring} style={{ background: `conic-gradient(#1e5be0 ${percent}%, #e4edf8 0)` }} role="img" aria-label={`${finished} dari ${total} latihan selesai`}>
                 <span className={styles.ringIn}>{percent}%</span>
               </div>
               <div><strong>{finished} / {total} latihan</strong><p className={styles.muted}>Selesaikan semua latihan kelasmu untuk mengumpulkan badge.</p></div>

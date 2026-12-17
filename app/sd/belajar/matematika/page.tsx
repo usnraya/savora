@@ -5,9 +5,9 @@ export default function MatematikaPage() {
   return (
     <main className="min-h-screen bg-[#F8FAFC] px-4 py-8 text-[#172B4D] sm:py-12">
       <div className="mx-auto max-w-3xl space-y-8">
-        <Link href="/sd/belajar" className="inline-flex min-h-11 items-center font-semibold text-[#245EA8] underline focus-visible:outline-2 focus-visible:outline-offset-4">Kembali ke belajar</Link>
+        <Link href="/sd/belajar" className="inline-flex min-h-11 items-center font-semibold text-[#1e5be0] underline focus-visible:outline-2 focus-visible:outline-offset-4">Kembali ke belajar</Link>
         <header className="rounded-3xl bg-[#EAF4FF] p-6 sm:p-8">
-          <p className="font-bold text-[#245EA8]">Matematika · Kelas 6 SD</p>
+          <p className="font-bold text-[#1e5be0]">Matematika · Kelas 6 SD</p>
           <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Pecahan dan persen</h1>
           <p className="mt-4 text-lg">Pelajari cara mengubah pecahan menjadi persen dan menggunakannya.</p>
           <p className="mt-4 rounded-xl bg-white p-4">Latihan berjalan di perangkat ini. Tanpa akun, jawaban dan hasil tidak disimpan dan hilang saat halaman dimuat ulang. Dengan akun demo SD, kamu bisa menyimpan hasil sempurna untuk mendapat XP. Jangan masukkan data pribadi atau cerita nyata.</p>

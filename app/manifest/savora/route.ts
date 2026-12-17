@@ -13,7 +13,7 @@ export function GET() {
     scope: '/',
     display: 'standalone',
     background_color: '#EAF4FF',
-    theme_color: '#245EA8',
+    theme_color: '#1e5be0',
     categories: ['education', 'kids'],
     icons: [
       { src: '/icons/savora-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

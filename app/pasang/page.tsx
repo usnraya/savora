@@ -11,7 +11,7 @@ export default function PasangPage() {
   return (
     <AppEntry install={false} back="/app" backLabel="Kembali" title="Pasang SAVORA" lede="Satu aplikasi untuk SD, SMP, dan SMA. Isinya menyesuaikan kelasmu.">
       <div className={e.card}>
-      <div className={styles.installWrap} style={{ '--action': '#245ea8' } as React.CSSProperties}>
+      <div className={styles.installWrap} style={{ '--action': '#1e5be0' } as React.CSSProperties}>
         <InstallButton appName="SAVORA" openHref="/app" />
       </div>
       <p className={`${styles.note} ${styles.noteRow}`}>

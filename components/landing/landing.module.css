@@ -1,5 +1,5 @@
 /* SAVORA landing. Class selectors only (CSS Modules). Desktop-first composition, fully responsive. */
-.page { --gutter: clamp(16px, 5.5vw, 80px); --navy: #172b4d; --action: #245ea8; --blue: #4f91e8; --sky: #eaf4ff; --muted: #52647a; --border: #e2e8f0; background: #fff; color: var(--navy); overflow-x: clip; }
+.page { --gutter: clamp(16px, 5.5vw, 80px); --navy: #172b4d; --action: #1e5be0; --blue: #3d7cf0; --sky: #eaf4ff; --muted: #52647a; --border: #e2e8f0; background: #fff; color: var(--navy); overflow-x: clip; }
 .wrap { width: min(1280px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
 .section { margin-top: clamp(60px, 7vw, 88px); }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -22,7 +22,7 @@
 .btnPrimary, .btnGhost { min-height: 44px; padding: 0 20px; }
 .btnPrimaryLg, .btnGhostLg, .btnLight, .btnLightLg, .btnOutlineLg { min-height: 54px; padding: 0 28px; }
 .btnPrimary, .btnPrimaryLg { background: var(--action); color: #fff; }
-.btnPrimary:hover, .btnPrimaryLg:hover { background: #194d8d; }
+.btnPrimary:hover, .btnPrimaryLg:hover { background: #1d4ed8; }
 .btnGhost, .btnGhostLg { background: #fff; color: var(--navy); border: 1.5px solid #b8c7d8; }
 .btnGhost:hover, .btnGhostLg:hover { border-color: var(--action); background: #f4f8fd; }
 .btnLight, .btnLightLg { background: #fff; color: var(--navy); }

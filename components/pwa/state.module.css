@@ -1,14 +1,14 @@
 /* Not-found and error screens: one calm card that works for the App, Portal, and Website. */
 .page { min-height: 100dvh; display: grid; place-items: center; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
-  background: linear-gradient(160deg, #2f7be0, #245ea8); color: #172b4d; }
+  background: linear-gradient(160deg, #2b6cf0, #1e5be0); color: #172b4d; }
 .card { width: min(100%, 440px); padding: 32px 24px; border-radius: 28px; background: #fff; text-align: center; box-shadow: 0 24px 60px -24px rgb(0 0 0 / .45); }
-.icon { width: 64px; height: 64px; display: inline-grid; place-items: center; border-radius: 20px; background: #eaf2fd; color: #245ea8; }
+.icon { width: 64px; height: 64px; display: inline-grid; place-items: center; border-radius: 20px; background: #eaf2fd; color: #1e5be0; }
 .card h1 { margin: 16px 0 8px; font-size: 24px; line-height: 1.25; }
 .card p { margin: 0 0 24px; color: #52647a; line-height: 1.6; }
 .actions { display: grid; gap: 10px; }
 .primary, .secondary { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; }
-.primary { border: 0; background: #245ea8; color: #fff; }
-.primary:hover { background: #194d8d; }
-.secondary { border: 1.5px solid #c5d3e3; background: #fff; color: #245ea8; }
+.primary { border: 0; background: #1e5be0; color: #fff; }
+.primary:hover { background: #1d4ed8; }
+.secondary { border: 1.5px solid #c5d3e3; background: #fff; color: #1e5be0; }
 .secondary:hover { background: #f5f8fc; }
 .primary:focus-visible, .secondary:focus-visible { outline: 3px solid #ffc93c; outline-offset: 3px; }

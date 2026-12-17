@@ -5,7 +5,7 @@ import styles from "./landing.module.css";
 export function Mark({ size = 40 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <path d="M24 3c6 4 13 5.5 17 6v15c0 10-7.5 16.5-17 21C14.5 40.500 7 34 7 24V9c4-.5 11-2 17-6Z" fill="#4F91E8" stroke="#4F91E8" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M24 3c6 4 13 5.5 17 6v15c0 10-7.5 16.5-17 21C14.5 40.500 7 34 7 24V9c4-.5 11-2 17-6Z" fill="#3d7cf0" stroke="#3d7cf0" strokeWidth="2" strokeLinejoin="round" />
       <path d="M24 7c4.5 2.8 9.5 4 13 4.5V24c0 7.600-5.600 12.800-13 16.700C16.600 36.800 11 31.600 11 24V11.500C14.500 11 19.500 9.800 24 7Z" fill="#7DB4F5" />
       <circle cx="24" cy="20.500" r="4.200" fill="#fff" />
       <path d="M15.500 25.500c.4 4.600 3.900 7.600 8.500 9.800 4.600-2.200 8.100-5.200 8.500-9.800" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />

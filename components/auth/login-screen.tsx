@@ -39,7 +39,7 @@ export function LoginScreen({ error, next, info, level }: { error?: string; next
   return <LevelLogin level={level} message={message} notice={notice} next={next ?? null} />;
 }
 
-const copy: Record<AppId, { lede: string; google?: { label: string; hint: string }; secret: string; secretHint: string; activate: { href: string; title: string; note: string }; tip: string }> = {
+const copy: Record<AppId, { lede: string; google?: { label: string }; secret: string; secretHint: string; activate: { href: string; title: string; note: string }; tip: string }> = {
   sd: {
     lede: 'Pakai nama pengguna dan PIN, atau pindai kartu siswamu.',
     secret: 'PIN', secretHint: 'PIN berisi 6 angka yang kamu buat.',
@@ -48,14 +48,14 @@ const copy: Record<AppId, { lede: string; google?: { label: string; hint: string
   },
   smp: {
     lede: 'Masuk atau daftar sendiri dengan Google.',
-    google: { label: 'Masuk atau daftar dengan Google', hint: 'Belum punya akun? Pakai Google untuk daftar sendiri, tanpa kode sekolah.' },
+    google: { label: 'Masuk atau daftar dengan Google' },
     secret: 'Kata sandi', secretHint: 'Kalau akunmu dibuat sekolah dengan nama pengguna.',
     activate: { href: '/aktivasi?jenjang=smp', title: 'Punya kode dari sekolah?', note: 'Aktifkan akun yang dibuat sekolah' },
     tip: 'Pakai akun Google milikmu sendiri. SAVORA tidak pernah melihat kata sandi Google-mu.',
   },
   sma: {
     lede: 'Masuk atau daftar sendiri dengan Google.',
-    google: { label: 'Masuk atau daftar dengan Google', hint: 'Belum punya akun? Pakai Google untuk daftar sendiri, tanpa kode sekolah.' },
+    google: { label: 'Masuk atau daftar dengan Google' },
     secret: 'Kata sandi', secretHint: 'Kalau akunmu dibuat sekolah dengan nama pengguna.',
     activate: { href: '/aktivasi?jenjang=sma', title: 'Punya kode dari sekolah?', note: 'Aktifkan akun yang dibuat sekolah' },
     tip: 'Pakai komputer bersama? Tekan Keluar setelah selesai supaya akunmu tetap aman.',
@@ -96,7 +96,6 @@ function LevelLogin({ level, message, notice, next }: { level: AppId; message: s
                 <input type="hidden" name="jenjang" value={level} />
                 <button type="submit" className={styles.google}><GoogleMark /> {c.google.label}</button>
               </form>
-              <p className={styles.googleHint}>{c.google.hint}</p>
               <p className={`${styles.divider} ${styles.quietDivider}`}><span>atau dengan nama pengguna</span></p>
               {form}
             </>

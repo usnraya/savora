@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 // viewport-fit=cover lets the app use the whole screen; layouts pad with env(safe-area-inset-*).
 export const viewport: Viewport = {
-  themeColor: '#245EA8',
+  themeColor: '#1e5be0',
   viewportFit: 'cover',
   width: 'device-width',
   initialScale: 1,

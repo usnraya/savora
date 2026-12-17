@@ -89,8 +89,8 @@ export function Kid({ hair = 'short', skin = '#F0B48C', hairColor = '#2B2A33', p
       <g transform="translate(112 126)"><Arm angle={right} /></g>
       <g transform="translate(48 126)"><Arm angle={left} /></g>
       <rect x="44" y="112" width="72" height="62" rx="26" fill="#fff" stroke="#D5E1F0" strokeWidth="1.500" />
-      <rect x="57" y="116" width="7" height="44" rx="3.500" fill="#4F91E8" />
-      <rect x="96" y="116" width="7" height="44" rx="3.500" fill="#4F91E8" />
+      <rect x="57" y="116" width="7" height="44" rx="3.500" fill="#3d7cf0" />
+      <rect x="96" y="116" width="7" height="44" rx="3.500" fill="#3d7cf0" />
       <path d="M68 112h24l-12 14Z" fill="#E5484D" />
       <path d="M76 124h8l3 22-7 6-7-6Z" fill="#E5484D" />
       {(pose === 'wave' || pose === 'stand') && <circle cx={pose === 'wave' ? 166 : 20} cy={pose === 'wave' ? 8 : 168} r="0" fill={skin} />}
@@ -158,7 +158,7 @@ function Cloud({ x, y, s = 1, o = 1 }: { x: number; y: number; s?: number; o?: n
 }
 
 function Rainbow({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
-  const bands = ['#FF6B8B', '#FFB347', '#FFD93D', '#6BCB77', '#4F91E8'];
+  const bands = ['#FF6B8B', '#FFB347', '#FFD93D', '#6BCB77', '#3d7cf0'];
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" strokeLinecap="round" opacity=".9">
       {bands.map((c, i) => <path key={c} d={`M${6 + i * 7} 80A${70 - i * 7} ${70 - i * 7} 0 0 1 ${146 - i * 7} 80`} stroke={c} strokeWidth="7" />)}
@@ -195,7 +195,7 @@ export function LearnScene() {
       <ellipse cx="130" cy="196" rx="118" ry="8" fill="#BFE3C2" />
       <Kid hair="bob" skin="#E2A97E" hairColor="#2B2A33" pose="book" x={22} y={20} scale={0.74} bottom="skirt" />
       <g transform="translate(150 118)">
-        <rect x="0" y="52" width="92" height="16" rx="5" fill="#4F91E8" /><rect x="6" y="36" width="82" height="16" rx="5" fill="#FFC93C" /><rect x="2" y="20" width="86" height="16" rx="5" fill="#FF8FAE" />
+        <rect x="0" y="52" width="92" height="16" rx="5" fill="#3d7cf0" /><rect x="6" y="36" width="82" height="16" rx="5" fill="#FFC93C" /><rect x="2" y="20" width="86" height="16" rx="5" fill="#FF8FAE" />
         <rect x="10" y="2" width="70" height="18" rx="5" fill="#6BCB77" />
       </g>
       <g transform="translate(158 56) scale(.34)"><Asha pose="learning" /></g>
@@ -263,7 +263,7 @@ export function Sticker({ name, size = 56 }: { name: StickerName; size?: number 
   const body = (() => {
     switch (name) {
       case 'book':
-        return <><path d="M6 16c10-4 20-2 26 4v34c-6-6-16-8-26-4Z" fill="#4F91E8" /><path d="M58 16c-10-4-20-2-26 4v34c6-6 16-8 26-4Z" fill="#7DB4F5" /><path d="M12 24c6-1 12 0 16 3M12 32c6-1 12 0 16 3M52 24c-6-1-12 0-16 3M52 32c-6-1-12 0-16 3" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" /></>;
+        return <><path d="M6 16c10-4 20-2 26 4v34c-6-6-16-8-26-4Z" fill="#3d7cf0" /><path d="M58 16c-10-4-20-2-26 4v34c6-6 16-8 26-4Z" fill="#7DB4F5" /><path d="M12 24c6-1 12 0 16 3M12 32c6-1 12 0 16 3M52 24c-6-1-12 0-16 3M52 32c-6-1-12 0-16 3" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" /></>;
       case 'game':
         return <><rect x="4" y="18" width="56" height="30" rx="15" fill="#8B7CE8" /><rect x="4" y="18" width="56" height="12" rx="6" fill="#A99DF0" /><path d="M18 26v14M11 33h14" stroke="#fff" strokeWidth="4" strokeLinecap="round" /><circle cx="43" cy="30" r="4" fill="#FFC93C" /><circle cx="51" cy="37" r="4" fill="#FF6B8B" /></>;
       case 'trophy':
@@ -281,15 +281,15 @@ export function Sticker({ name, size = 56 }: { name: StickerName; size?: number 
       case 'leaf':
         return <><circle cx="32" cy="32" r="27" fill="#BDEBC9" /><path d="M32 52V30" stroke="#2F9E5B" strokeWidth="4" strokeLinecap="round" /><path d="M32 34C20 34 14 26 14 16c12 0 18 6 18 18Z" fill="#3DBB6D" /><path d="M32 30c0-12 6-18 18-18 0 10-6 18-18 18Z" fill="#6BCB77" /></>;
       case 'globe':
-        return <><circle cx="32" cy="32" r="26" fill="#4F91E8" /><path d="M16 22c6-2 10 2 12 8s-2 8-6 10-8-2-8-8Zm22-10c6 0 12 4 10 10s-8 6-10 2-2-8 0-12Zm-2 26c6-2 12 2 10 8-4 4-10 2-12-2Z" fill="#6BCB77" /><circle cx="32" cy="32" r="26" fill="none" stroke="#fff" strokeWidth="3" opacity=".5" /></>;
+        return <><circle cx="32" cy="32" r="26" fill="#3d7cf0" /><path d="M16 22c6-2 10 2 12 8s-2 8-6 10-8-2-8-8Zm22-10c6 0 12 4 10 10s-8 6-10 2-2-8 0-12Zm-2 26c6-2 12 2 10 8-4 4-10 2-12-2Z" fill="#6BCB77" /><circle cx="32" cy="32" r="26" fill="none" stroke="#fff" strokeWidth="3" opacity=".5" /></>;
       case 'flag':
         return <><rect x="10" y="6" width="6" height="52" rx="3" fill="#9AA9BE" /><path d="M16 10h38l-8 14 8 14H16Z" fill="#E5484D" /><path d="M32 16l2.500 5 5.500.8-4 4 1 5.500-5-2.600-5 2.600 1-5.500-4-4 5.500-.8Z" fill="#fff" /></>;
       case 'shield':
-        return <><path d="M32 4c8 6 16 7 22 8v20c0 14-10 22-22 28C20 54 10 46 10 32V12c6-1 14-2 22-8Z" fill="#4F91E8" /><path d="M32 10c6 4 12 6 16 7v15c0 10-7 16-16 21-9-5-16-11-16-21V17c4-1 10-3 16-7Z" fill="#7DB4F5" /><path d="M22 32l8 8 14-16" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" /></>;
+        return <><path d="M32 4c8 6 16 7 22 8v20c0 14-10 22-22 28C20 54 10 46 10 32V12c6-1 14-2 22-8Z" fill="#3d7cf0" /><path d="M32 10c6 4 12 6 16 7v15c0 10-7 16-16 21-9-5-16-11-16-21V17c4-1 10-3 16-7Z" fill="#7DB4F5" /><path d="M22 32l8 8 14-16" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" /></>;
       case 'gift':
         return <><rect x="8" y="26" width="48" height="30" rx="6" fill="#FF6B8B" /><rect x="6" y="18" width="52" height="12" rx="5" fill="#FF8FAE" /><rect x="28" y="18" width="8" height="38" fill="#FFD93D" /><path d="M32 18c-8-12-20-8-14-2s14 2 14 2Zm0 0c8-12 20-8 14-2s-14 2-14 2Z" fill="#FFD93D" /></>;
       case 'medal':
-        return <><path d="M18 4h10l4 16-8 4Zm28 0H36l-4 16 8 4Z" fill="#4F91E8" /><circle cx="32" cy="40" r="19" fill="#FFC93C" /><circle cx="32" cy="40" r="13" fill="#FFD93D" stroke="#F5A623" strokeWidth="2" /><path d="M32 31l3 6 6.500 1-4.700 4.500 1.100 6.500-5.900-3-5.900 3 1.100-6.500-4.700-4.500 6.500-1Z" fill="#fff" /></>;
+        return <><path d="M18 4h10l4 16-8 4Zm28 0H36l-4 16 8 4Z" fill="#3d7cf0" /><circle cx="32" cy="40" r="19" fill="#FFC93C" /><circle cx="32" cy="40" r="13" fill="#FFD93D" stroke="#F5A623" strokeWidth="2" /><path d="M32 31l3 6 6.500 1-4.700 4.500 1.100 6.500-5.900-3-5.900 3 1.100-6.500-4.700-4.500 6.500-1Z" fill="#fff" /></>;
       case 'lock':
         return <><path d="M20 28v-6a12 12 0 0 1 24 0v6" fill="none" stroke="#9AA9BE" strokeWidth="6" strokeLinecap="round" /><rect x="12" y="28" width="40" height="30" rx="8" fill="#B8C4D4" /><circle cx="32" cy="42" r="4.500" fill="#fff" /></>;
       case 'star':
@@ -297,7 +297,7 @@ export function Sticker({ name, size = 56 }: { name: StickerName; size?: number 
       case 'alert':
         return <><path d="M32 4c8 6 16 7 22 8v20c0 14-10 22-22 28C20 54 10 46 10 32V12c6-1 14-2 22-8Z" fill="#FF6B8B" /><rect x="29" y="17" width="6" height="22" rx="3" fill="#fff" /><circle cx="32" cy="47" r="4" fill="#fff" /></>;
       case 'users':
-        return <><circle cx="22" cy="22" r="11" fill="#F0B48C" /><path d="M4 56c0-14 8-20 18-20s18 6 18 20Z" fill="#6BCB77" /><circle cx="44" cy="26" r="9" fill="#C98F63" /><path d="M30 56c0-12 6-17 14-17s14 5 14 17Z" fill="#4F91E8" /></>;
+        return <><circle cx="22" cy="22" r="11" fill="#F0B48C" /><path d="M4 56c0-14 8-20 18-20s18 6 18 20Z" fill="#6BCB77" /><circle cx="44" cy="26" r="9" fill="#C98F63" /><path d="M30 56c0-12 6-17 14-17s14 5 14 17Z" fill="#3d7cf0" /></>;
     }
   })();
   return (

@@ -53,7 +53,7 @@ export async function ProtectSection({ section }: { section: string }) {
   return (
     <>
       <p className={styles.eyebrow}>SAVORA PROTECT · SIMULASI</p>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Icon size={24} aria-hidden="true" color="#245ea8" /><h1 className={styles.title}>{pageConfig.title}</h1></div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Icon size={24} aria-hidden="true" color="#1e5be0" /><h1 className={styles.title}>{pageConfig.title}</h1></div>
       <p className={styles.intro}>Modul institusi untuk prototipe demo SAVORA Protect.</p>
       {sensitiveAnalytics ? (
         <div className={styles.notice} role="status"><strong>Belum tersedia.</strong> Statistik wilayah dan pemetaan dinonaktifkan sementara: query agregat yang ada belum membatasi cakupan organisasi. Kami tidak akan menampilkan hitungan seluruh proyek kepada akun institusi sampai batas wilayah dan kebijakan pengungkapan kelompok kecil diuji.</div>
