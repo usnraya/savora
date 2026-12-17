@@ -31,11 +31,11 @@ export default async function Help() {
   return (
     <>
       <AppHeader title="Bantuan" back="/sd/app" />
-      <section className={styles.banner} aria-labelledby="sendiri" style={{ background: 'linear-gradient(135deg, #cfe4ff, #e6f1ff)', boxShadow: '0 6px 0 #8bbcf0' }}>
+      <section className={styles.banner} aria-labelledby="sendiri">
         <div>
           <p className={styles.heroKicker}>BANTUAN</p>
           <h1 id="sendiri" className={styles.bannerLead}>Kamu tidak sendirian.</h1>
-          <p style={{ color: '#1d466f' }}>Cerita, tanya, atau minta bantuan di sini.</p>
+          <p>Cerita, tanya, atau minta bantuan di sini.</p>
         </div>
         <div className={styles.bannerArt}><HelpScene /></div>
       </section>

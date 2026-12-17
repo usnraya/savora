@@ -39,10 +39,10 @@ export default async function ChildReport({ searchParams }: { searchParams: Prom
   return (
     <>
       <AppHeader title="Lapor Bantuan" back="/sd/app/bantuan" />
-      <section className={styles.banner} aria-labelledby="berani" style={{ background: 'linear-gradient(135deg, #ffe1e6, #fff1f3)', boxShadow: '0 6px 0 #f3b3bf' }}>
+      <section className={styles.banner} aria-labelledby="berani">
         <div>
           <h1 id="berani" className={styles.bannerLead}>Kamu berani bercerita. Itu hebat!</h1>
-          <p style={{ color: '#7a2e3b' }}>Isi 4 langkah pendek. Tidak perlu bukti. Ini bukan salahmu.</p>
+          <p>Isi 4 langkah pendek. Tidak perlu bukti. Ini bukan salahmu.</p>
         </div>
         <div className={styles.bannerArt}><SdIcon name="bantuan" size={120} /></div>
       </section>
