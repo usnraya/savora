@@ -239,3 +239,23 @@ test('alamat utama langsung membuka Aplikasi; situs ada di /beranda', async ({ p
   await page.getByRole('link', { name: 'SAVORA, beranda' }).first().click();
   await expect(page).toHaveURL('/beranda');
 });
+
+test('bantuan masuk: panel di desktop, bottom sheet di HP', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/masuk?jenjang=sd');
+  await expect(page.getByRole('navigation', { name: 'Bantuan masuk' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Butuh bantuan masuk?' })).toBeHidden();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole('navigation', { name: 'Bantuan masuk' })).toBeHidden();
+  await page.getByRole('button', { name: 'Butuh bantuan masuk?' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Butuh bantuan?' });
+  await expect(sheet).toBeVisible();
+  for (const name of [/^Punya kode dari guru/, /^Pakai HP baru/, /^Untuk orang tua/, /^Lupa akses/]) await expect(sheet.getByRole('link', { name })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await page.getByRole('button', { name: 'Butuh bantuan masuk?' }).click();
+  await sheet.getByRole('button', { name: 'Tutup' }).click();
+  await expect(sheet).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { ArrowLeft, ChevronRight, Download } from 'lucide-react';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { Asha } from '@/components/landing/art';
 import { Mark } from '@/components/landing/brand';
+import { InstallLink } from './install-link';
 import styles from './app-entry.module.css';
 
 export type EntryTone = 'home' | 'sd' | 'smp' | 'sma';
@@ -28,7 +29,7 @@ export function AppEntry({ tone = 'home', splash = false, install = true, back, 
               <Link href={back} className={styles.round} aria-label={backLabel}><ArrowLeft size={22} aria-hidden="true" /></Link>
             )}
             <span className={styles.brand}><Mark size={30} /> savora {app && <small>{app}</small>}</span>
-            {install && <Link href="/pasang" className={styles.install}><Download size={16} aria-hidden="true" /> <span>Pasang aplikasi</span></Link>}
+            {install && <InstallLink className={styles.install} />}
           </div>
           <div className={styles.hero}>
             <svg viewBox="0 0 200 220" className={styles.asha} aria-hidden="true"><Asha pose="welcome" /></svg>

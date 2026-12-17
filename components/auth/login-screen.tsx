@@ -3,6 +3,7 @@ import { HeartHandshake, KeyRound, LifeBuoy, ScanLine, Smartphone, UserPlus } fr
 import { apps, type AppId } from '@/lib/landing/apps';
 import { login } from '@/app/login/actions';
 import { AppEntry, EntryRows, entryStyles as e } from './app-entry';
+import { HelpSheet } from './help-sheet';
 import { GoogleMark } from './google-mark';
 import { PasswordField } from './password-field';
 import styles from './auth.module.css';
@@ -105,18 +106,17 @@ function LevelLogin({ level, message, notice, next }: { level: AppId; message: s
             </>
           )}
         </section>
-        <div className={e.side}>
-          <h2 className={e.sideTitle}>Butuh bantuan?</h2>
+        <HelpSheet title="Butuh bantuan?">
           <EntryRows label="Bantuan masuk" rows={[
             { href: c.activate.href, icon: <KeyRound size={20} />, title: c.activate.title, note: c.activate.note },
             ...(level === 'sd' ? [
               { href: '/aktivasi/perangkat', icon: <Smartphone size={20} />, title: 'Pakai HP baru?', note: 'Pakai kode perangkat dari sekolah' },
-              { href: '/wali', icon: <HeartHandshake size={20} />, title: 'Untuk orang tua', note: 'Akun didaftarkan orang tua: HP baru atau lupa PIN' },
+              { href: '/wali', icon: <HeartHandshake size={20} />, title: 'Untuk orang tua', note: 'HP baru atau lupa PIN anak' },
             ] : []),
             { href: `/pulihkan?jenjang=${level}`, icon: <LifeBuoy size={20} />, title: 'Lupa akses?', note: 'Lupa nama pengguna, PIN, atau kata sandi' },
           ]} />
           <p className={e.tip}>{c.tip}</p>
-        </div>
+        </HelpSheet>
       </div>
     </AppEntry>
   );

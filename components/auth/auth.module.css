@@ -70,11 +70,13 @@
 }
 .google { background: #fff; color: #1f2937; border: 1.5px solid #c5d3e3; }
 .google:hover { background: #f5f8fc; border-color: #9fb3cb; }
-.primary { margin-top: 4px; background: #245ea8; color: #fff; border: 0; }
-.primary:hover { background: #194d8d; }
+.primary { margin-top: 4px; background: var(--accent, #245ea8); color: #fff; border: 0; }
+.primary:hover { background: var(--accent-dark, #194d8d); }
 .primary:disabled { background: #7d9cc4; cursor: progress; }
-.secondary { margin-top: 12px; background: #eef4fb; color: #1d4f8f; border: 1.5px solid transparent; }
-.secondary:hover { background: #e2ecf8; }
+.secondary { margin-top: 12px; background: var(--accent-soft, #eef4fb); color: var(--accent, #1d4f8f); border: 1.5px solid transparent; }
+.secondary:hover { filter: brightness(.97); }
+.google { text-align: center; }
+@media (max-width: 420px) { .google { gap: 8px; padding-inline: 10px; font-size: 15px; } }
 
 .divider {
   display: flex;
