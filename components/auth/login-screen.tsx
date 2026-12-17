@@ -36,16 +36,24 @@ function pick(error?: string, info?: string) {
 }
 
 function WelcomeArt() {
+  // 280 x 210: Asha and the books share one ground line; a soft halo sits behind Asha.
   return (
-    <svg viewBox="0 0 240 190" width="220" height="174" role="img" aria-label="Asha, maskot perisai SAVORA, menyapa di samping tumpukan buku">
-      <ellipse cx="124" cy="170" rx="92" ry="12" fill="#e9f0fc" />
-      <circle cx="48" cy="58" r="6" fill="#dfe8fb" />
-      <path d="M34 104l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#FFC93C" />
-      <g transform="translate(14 128)">
-        <rect width="78" height="14" rx="4" fill="#1e5be0" /><rect x="6" y="-14" width="70" height="14" rx="4" fill="#f5a623" /><rect x="2" y="-28" width="66" height="14" rx="4" fill="#3fb36b" />
-        <rect x="8" y="3" width="64" height="3" rx="1.5" fill="#fff" opacity=".6" />
+    <svg viewBox="0 0 280 210" className={o.welcomeArt} role="img" aria-label="Asha, maskot perisai SAVORA, menyapa di samping tumpukan buku">
+      <circle cx="158" cy="106" r="86" fill="#eef4ff" />
+      <circle cx="58" cy="44" r="5" fill="#d7e4fb" />
+      <circle cx="250" cy="128" r="4" fill="#d7e4fb" />
+      <path d="M248 34l3.5 7.5 8 1-6 5.5 1.6 8-7.1-4-7.1 4 1.6-8-6-5.5 8-1Z" fill="#b9d0f7" />
+      <ellipse cx="140" cy="195" rx="112" ry="9" fill="#e4edfb" />
+      <g>
+        <rect x="30" y="176" width="80" height="17" rx="4.5" fill="#1e5be0" />
+        <rect x="36" y="181" width="68" height="3" rx="1.5" fill="#fff" opacity=".55" />
+        <rect x="40" y="159" width="66" height="17" rx="4.5" fill="#f5a623" />
+        <rect x="46" y="164" width="54" height="3" rx="1.5" fill="#fff" opacity=".55" />
+        <rect x="35" y="142" width="62" height="17" rx="4.5" fill="#3fb36b" />
+        <rect x="41" y="147" width="50" height="3" rx="1.5" fill="#fff" opacity=".55" />
       </g>
-      <g transform="translate(70 14) scale(.62)"><Asha pose="welcome" /></g>
+      <path d="M48 104l5 10.5 11.5 1.5-8.5 8 2.2 11.4-10.2-5.6-10.2 5.6 2.2-11.4-8.5-8 11.5-1.5Z" fill="#FFC93C" />
+      <g transform="translate(90 29) scale(.8)"><Asha pose="welcome" /></g>
     </svg>
   );
 }
@@ -55,22 +63,25 @@ export function Welcome({ error, info }: { error?: string; info?: string }) {
   const { message, notice } = pick(error, info);
   return (
     <Onboard center>
-      {message && <p className={o.alert} role="alert">{message}</p>}
-      {notice && <p className={o.notice} role="status">{notice}</p>}
-      <div className={o.art}><WelcomeArt /></div>
-      <h1 className={o.title}>Selamat datang di SAVORA</h1>
-      <p className={o.lede}>Teman belajar yang seru, ruang tumbuh yang aman.</p>
-      <ul className={o.features} aria-label="Yang ada di SAVORA">
-        <li><span className={o.featureIcon} aria-hidden="true"><BookOpen size={20} /></span>Belajar asyik</li>
-        <li><span className={o.featureIcon} data-tone="green" aria-hidden="true"><Sprout size={20} /></span>Makin jago</li>
-        <li><span className={o.featureIcon} aria-hidden="true"><ShieldCheck size={20} /></span>Aman terus</li>
-      </ul>
-      <div className={o.actions}>
+      {/* Golden split: the hello takes 1.618 parts of the height, the actions 1 part. */}
+      <section className={o.welcomeHero} aria-labelledby="sambutan">
+        {message && <p className={o.alert} role="alert">{message}</p>}
+        {notice && <p className={o.notice} role="status">{notice}</p>}
+        <WelcomeArt />
+        <h1 id="sambutan" className={o.welcomeTitle}>Selamat datang di SAVORA</h1>
+        <p className={o.welcomeLede}>Teman belajar yang seru, ruang tumbuh yang aman.</p>
+        <ul className={o.features} aria-label="Yang ada di SAVORA">
+          <li><span className={o.featureIcon} aria-hidden="true"><BookOpen size={20} /></span>Belajar asyik</li>
+          <li><span className={o.featureIcon} data-tone="green" aria-hidden="true"><Sprout size={20} /></span>Makin jago</li>
+          <li><span className={o.featureIcon} data-tone="gold" aria-hidden="true"><ShieldCheck size={20} /></span>Aman terus</li>
+        </ul>
+      </section>
+      <div className={o.welcomeActions}>
         <Link href="/masuk" className={o.primary}>Masuk sekarang</Link>
         <Link href="/daftar" className={o.secondary}>Bikin akun baru</Link>
         <Link href="/bantuan?dari=app" className={`${o.link} ${o.helpLink}`}>Ada yang bingung? Tanya di sini</Link>
+        <p className={o.welcomeDemo}>Data contoh, bukan data nyata.</p>
       </div>
-      <p className={o.demo}>Data contoh, bukan data nyata.</p>
     </Onboard>
   );
 }
