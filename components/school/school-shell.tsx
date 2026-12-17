@@ -17,7 +17,7 @@ export function SchoolShell({ children }: { children: React.ReactNode }) {
       <div className={styles.body}>
         <header className={styles.header}>
           <div><p className={styles.headerLabel}>RUANG KERJA</p><strong>SAVORA School</strong></div>
-          <div className={styles.headerActions}><span className={styles.demo}>SIMULASI / DEMO</span><Link href="/bantuan" className={styles.help}><LifeBuoy size={18} aria-hidden="true" /> Bantuan</Link></div>
+          <div className={styles.headerActions}><span className={styles.demo}>SIMULASI / DEMO</span><Link href="/bantuan?dari=portal" className={styles.help}><LifeBuoy size={18} aria-hidden="true" /> Bantuan</Link></div>
         </header>
         <main id="konten" tabIndex={-1} className={styles.main}>{children}</main>
         <footer className={styles.footer}>SAVORA School · Prototipe perlindungan pelajar · Data fiktif</footer>

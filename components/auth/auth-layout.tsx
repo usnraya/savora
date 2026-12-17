@@ -28,7 +28,7 @@ export function AuthLayout({ children, pose = 'welcome', aside, topAction }: {
       <footer className={styles.footer}>
         <nav aria-label="Tautan bantuan">
           <Link href="/portal">SAVORA Portal</Link>
-          <Link href="/bantuan">Bantuan</Link>
+          <Link href="/bantuan?dari=portal">Bantuan</Link>
           <Link href="/privasi">Privasi</Link>
           <Link href="/ketentuan">Ketentuan</Link>
           <Link href="/beranda">Situs SAVORA</Link>

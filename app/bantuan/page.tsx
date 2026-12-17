@@ -32,12 +32,21 @@ const accountHelp = [
   { href: '/pindah', icon: ArrowRightLeft, title: 'Pindah sekolah', text: 'Hubungkan akun lamamu' },
 ];
 
-export default function BantuanPage() {
+// Where "Kembali" leads. A fixed list chosen by the link that opened this page; anything else means the website.
+const origins = {
+  app: { href: '/app', label: 'Kembali ke Aplikasi' },
+  portal: { href: '/portal', label: 'Kembali ke Portal' },
+  situs: { href: '/beranda', label: 'Kembali ke beranda' },
+} as const;
+
+export default async function BantuanPage({ searchParams }: { searchParams: Promise<{ dari?: string | string[] }> }) {
+  const { dari } = await searchParams;
+  const back = dari === 'app' || dari === 'portal' ? origins[dari] : origins.situs;
   return (
     <div className="min-h-dvh bg-[#EEF4FA] text-[#0F2342]">
       <main className="mx-auto max-w-3xl px-4 pb-12 pt-5 sm:px-6 sm:pt-8">
-        <Link href="/beranda" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DCE5F0] bg-white px-4 text-sm font-semibold text-[#1D57A5] shadow-[0_2px_8px_rgba(15,35,66,0.05)] hover:border-[#B8C7D8] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D57A5]">
-          <ArrowLeft size={16} aria-hidden="true" /> Kembali ke beranda
+        <Link href={back.href} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DCE5F0] bg-white px-4 text-sm font-semibold text-[#1D57A5] shadow-[0_2px_8px_rgba(15,35,66,0.05)] hover:border-[#B8C7D8] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D57A5]">
+          <ArrowLeft size={16} aria-hidden="true" /> {back.label}
         </Link>
 
         <header className="mt-5 grid items-center gap-4 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#DCEBFF] to-[#F3F8FF] p-6 sm:grid-cols-[1fr_150px] sm:p-8">

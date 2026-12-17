@@ -79,7 +79,7 @@ export function EntryRows({ label, rows }: { label: string; rows: EntryRow[] }) 
 function EntryFooter() {
   return (
     <footer className={styles.footer}>
-      <Link href="/bantuan" className={styles.helpLink}>Butuh bantuan?</Link>
+      <Link href="/bantuan?dari=app" className={styles.helpLink}>Butuh bantuan?</Link>
       <p className={styles.footNote}>Data contoh, bukan data nyata.</p>
     </footer>
   );

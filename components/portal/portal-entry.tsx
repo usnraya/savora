@@ -58,7 +58,7 @@ export function PortalEntry({ message, notice }: { message: string | null; notic
 
           <nav className={styles.foot} aria-label="Info Portal">
             <Link href="/beranda">Situs SAVORA</Link>
-            <Link href="/bantuan">Bantuan</Link>
+            <Link href="/bantuan?dari=portal">Bantuan</Link>
             <Link href="/privasi">Privasi</Link>
             <Link href="/ketentuan">Ketentuan</Link>
           </nav>

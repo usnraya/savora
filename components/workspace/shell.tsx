@@ -14,7 +14,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
         <nav aria-label="Navigasi ruang akun" className={styles.nav}>
           <Link href={`/${role}/dashboard`} className={styles.active} aria-current="page"><LayoutDashboard size={19} aria-hidden="true" /> Beranda akun</Link>
           {(role === "sekolah" || role === "pemerintah") && <Link href={`/${role}/kasus`}><Archive size={19} aria-hidden="true" /> Kasus</Link>}
-          <Link href="/bantuan"><LifeBuoy size={19} aria-hidden="true" /> Bantuan</Link>
+          <Link href="/bantuan?dari=portal"><LifeBuoy size={19} aria-hidden="true" /> Bantuan</Link>
           <Link href="/beranda"><Home size={19} aria-hidden="true" /> Beranda situs</Link>
         </nav>
         <form action={logout} className={styles.logout}><button type="submit"><LogOut size={19} aria-hidden="true" /> Keluar</button></form>

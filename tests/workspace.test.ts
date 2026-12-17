@@ -34,7 +34,7 @@ describe.each(cases)("workspace %s", (role, label, audience) => {
     expect(html).toContain(`href="/${role}/dashboard"`);
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('aria-label="Navigasi ruang akun"');
-    expect(html).toContain('href="/bantuan"');
+    expect(html).toContain('href="/bantuan?dari=portal"');
     expect(html).toContain('href="#konten"');
     expect(html).toContain('<main id="konten" tabindex="-1"');
     expect(html).toContain("Konten uji");
