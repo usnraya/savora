@@ -1,5 +1,6 @@
 import { ArrowRight, Check, CircleCheck, Lightbulb, TriangleAlert, X } from 'lucide-react';
 import { LessonBalance } from './lesson-balance';
+import { LessonLab } from './lesson-lab';
 import { Formula, Rich } from './formula';
 import type { StepBlock } from '@/lib/learning/lesson-steps';
 import styles from './teen.module.css';
@@ -261,6 +262,7 @@ export function LessonBlock({ block }: { block: StepBlock }) {
     case 'formula':
       return <div className={styles.formulaBox}><span className={styles.formulaLabel}>{block.label}</span><Formula value={block.formula} /></div>;
     case 'balance': return <LessonBalance />;
+    case 'lab': return <LessonLab name={block.name} />;
     case 'solve': return <Solve block={block} />;
     case 'examples': return <Examples block={block} />;
     case 'compare': return <Compare block={block} />;

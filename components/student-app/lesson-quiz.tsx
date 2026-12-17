@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronRight, RotateCcw, Sparkles, Star, 
 import type { Question } from '@/lib/learning/smp-content';
 import type { QuizDisplay } from '@/lib/learning/lesson-steps';
 import { LessonBar } from './lesson-bar';
-import { Formula } from './formula';
+import { Formula, Rich } from './formula';
 import styles from './teen.module.css';
 
 const letters = ['A', 'B', 'C', 'D'];
@@ -135,7 +135,7 @@ export function LessonQuiz({ app, lesson, title, display, next, base, submit, re
         {view?.example && (
           <figure className={styles.quizExample}>
             <figcaption>{view.example.label}</figcaption>
-            <blockquote>{view.example.text}</blockquote>
+            <blockquote><Rich text={view.example.text} /></blockquote>
           </figure>
         )}
         <ul className={styles.quizOptions}>

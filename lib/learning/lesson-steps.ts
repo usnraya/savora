@@ -18,7 +18,12 @@ export type StepBlock =
   | { kind: 'checklist'; label: string; items: { title: string; text?: string }[] }
   | { kind: 'meter'; label: string; items: { word: string; value: number; meaning: string }[] }
   | { kind: 'chat'; label: string; messages: { from: 'them' | 'me'; text: string; flag?: string }[] }
-  | { kind: 'tip'; text: string };
+  | { kind: 'tip'; text: string }
+  | { kind: 'lab'; name: LabName };
+// Interactive illustrations rendered by components/student-app/lesson-lab.tsx.
+export type LabName =
+  | 'sentenceCleaner' | 'newsFinder' | 'tenseTimeline' | 'subjectSwitcher' | 'energyDevices' | 'fallingBook'
+  | 'footprintMap' | 'hoaxChecker' | 'privacySorter' | 'photoRequest' | 'bullyCompare' | 'empathyPicker' | 'witnessShield';
 export type LessonStep = { title: string; text: string; blocks?: StepBlock[] };
 // How a practice question is shown: a short instruction plus a formula box or an example box.
 export type QuizDisplay = { prompt: string; formula?: string; example?: { label: string; text: string } };
@@ -73,52 +78,41 @@ export const lessonViews: Record<LessonId, LessonView> = {
     ],
   },
   'smp-bahasa-indonesia': {
-    summary: 'Menyusun **pendapat** dengan **fakta dan alasan** yang runtut.',
-    short: 'Teks eksposisi',
+    summary: 'Menulis kalimat yang **hemat dan jelas**, lalu menemukan **unsur berita**.',
+    short: 'Kalimat efektif',
     quiz: [
-      { prompt: 'Kalimat di bawah ini adalah pembuka sebuah teks eksposisi. Bagian ini disebut ...', example: { label: 'Kalimat pembuka', text: 'Sekolah sebaiknya menyediakan pojok baca di setiap kelas.' } },
-      { prompt: 'Kalimat berikut berisi ...', example: { label: 'Kalimat dari teks', text: 'Membaca setiap hari melatih konsentrasi karena otak terbiasa fokus.' } },
-      { prompt: 'Kata hubung yang tepat untuk mengisi bagian kosong adalah ...', example: { label: 'Lengkapi kalimat', text: 'Hujan turun deras sejak pagi. ___ upacara dipindahkan ke aula.' } },
-      { prompt: 'Apa tujuan utama teks eksposisi?' },
+      { prompt: 'Manakah kalimat yang paling efektif?' },
+      { prompt: 'Kata yang membuat kalimat ini tidak efektif adalah ...', example: { label: 'Perhatikan kalimat', text: 'Kami berlatih setiap sore agar supaya menang lomba.' } },
+      { prompt: 'Bagian berita yang dicetak tebal menjawab pertanyaan ...', example: { label: 'Potongan berita', text: 'Lomba kebersihan digelar pada **Senin, 14 Desember 2026**.' } },
+      { prompt: 'Bagian berita yang dicetak tebal termasuk unsur ...', example: { label: 'Potongan berita', text: '**Kelas 8B** berhasil meraih juara pertama.' } },
     ],
     steps: [
       {
-        title: 'Apa itu teks eksposisi?',
-        text: 'Teks eksposisi menjelaskan suatu gagasan dengan **fakta dan alasan** supaya pembaca paham atau yakin. Strukturnya ada tiga bagian.',
-        blocks: [{
-          kind: 'examples', label: 'Struktur dan contohnya',
-          items: [
-            { tag: 'Tesis', text: 'Membaca setiap hari sangat baik untuk pelajar.', note: 'Pendapat penulis' },
-            { tag: 'Argumentasi', text: 'Membaca melatih konsentrasi. Selain itu, membaca menambah kosakata sehingga kita lebih mudah menulis.', note: 'Alasan dan bukti' },
-            { tag: 'Penegasan ulang', text: 'Oleh sebab itu, mari luangkan 15 menit setiap hari untuk membaca.', note: 'Kesimpulan' },
-          ],
-        }],
+        title: 'Kalimat efektif',
+        text: 'Kalimat efektif menyampaikan maksud dengan **tepat, jelas, dan hemat kata**. Hindari kata yang bermakna sama dipakai berdampingan. Tekan **Rapikan kalimat** untuk melihat kata yang boros.',
+        blocks: [{ kind: 'lab', name: 'sentenceCleaner' }],
       },
       {
-        title: 'Kalimat utama dan penjelas',
-        text: '**Kalimat utama** memuat gagasan pokok paragraf. **Kalimat penjelas** memberi rincian, contoh, atau alasan.',
-        blocks: [{
-          kind: 'examples', label: 'Contoh paragraf',
-          items: [
-            { tag: 'Utama', text: 'Olahraga pagi membuat tubuh lebih bugar.' },
-            { tag: 'Penjelas', text: 'Peredaran darah menjadi lancar dan otot lebih kuat.' },
-            { tag: 'Penjelas', text: 'Misalnya, jalan cepat 20 menit sudah membuat badan terasa segar.' },
-          ],
-        }],
+        title: 'Unsur berita: ADiKSiMBa',
+        text: 'Berita yang lengkap menjawab enam pertanyaan: **Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana**. Pilih satu unsur untuk melihat bagiannya di dalam berita.',
+        blocks: [{ kind: 'lab', name: 'newsFinder' }],
       },
       {
-        title: 'Kata penghubung',
-        text: 'Kata penghubung membuat alasan dan kesimpulan **runtut**. Pilih sesuai hubungan antarkalimat.',
-        blocks: [{
-          kind: 'table', label: 'Kata penghubung yang sering dipakai',
-          head: ['Kata', 'Fungsi', 'Contoh'],
-          rows: [
-            ['karena', 'Sebab', 'Aku berangkat pagi karena takut terlambat.'],
-            ['oleh sebab itu', 'Akibat', 'Jalan licin. Oleh sebab itu, kami berjalan pelan.'],
-            ['misalnya', 'Contoh', 'Buah kaya vitamin, misalnya jeruk.'],
-            ['selain itu', 'Tambahan', 'Selain itu, membaca menambah kosakata.'],
-          ],
-        }],
+        title: 'Ciri kalimat efektif',
+        text: 'Sebelum mengirim tulisan, cek lagi kalimatmu dengan **empat ciri** berikut supaya pembaca langsung paham.',
+        blocks: [
+          {
+            kind: 'table', label: 'Ciri dan contohnya',
+            head: ['Ciri', 'Kurang tepat', 'Lebih efektif'],
+            rows: [
+              ['Hemat kata', 'naik ke atas', 'naik'],
+              ['Tidak ganda makna', 'sangat cantik sekali', 'sangat cantik'],
+              ['Jamak tidak diulang', 'para guru-guru', 'para guru'],
+              ['Ejaan tepat', 'di kerjakan', 'dikerjakan'],
+            ],
+          },
+          { kind: 'tip', text: 'Coba baca kalimatmu keras-keras. Kalau ada kata yang bisa dihapus **tanpa mengubah makna**, hapus saja.' },
+        ],
       },
     ],
   },
@@ -126,29 +120,21 @@ export const lessonViews: Record<LessonId, LessonView> = {
     summary: 'Energi **berubah bentuk**, tetapi **jumlahnya tetap**.',
     short: 'Energi',
     quiz: [
-      { prompt: 'Perubahan energi yang terjadi adalah ...', example: { label: 'Perhatikan', text: 'Kipas angin menyala setelah steker dicolokkan.' } },
-      { prompt: 'Energi yang dimiliki buku itu adalah energi ...', example: { label: 'Perhatikan', text: 'Buku diam di atas rak setinggi 2 meter.' } },
       { prompt: 'Pernyataan yang benar tentang hukum kekekalan energi adalah ...' },
-      { prompt: 'Selain cahaya, lampu pijar juga menghasilkan ...', formula: 'Listrik → Cahaya + ?' },
+      { prompt: 'Perubahan energi yang terjadi adalah ...', example: { label: 'Perhatikan', text: 'Kipas angin menyala setelah steker dicolokkan.' } },
+      { prompt: 'Energi yang dimiliki buku itu adalah ...', example: { label: 'Perhatikan', text: 'Buku diam di atas rak setinggi 2 meter.' } },
+      { prompt: 'Perubahan energi yang terjadi adalah ...', example: { label: 'Perhatikan', text: 'Buku itu terjatuh dari rak ke lantai.' } },
     ],
     steps: [
       {
         title: 'Hukum kekekalan energi',
-        text: 'Energi **tidak dapat diciptakan atau dimusnahkan**, hanya berubah bentuk. Perhatikan perubahan energi pada alat di sekitarmu.',
-        blocks: [{
-          kind: 'flow', label: 'Contoh perubahan energi',
-          rows: [
-            { name: 'Kipas angin', chain: ['Listrik', 'Gerak'] },
-            { name: 'Setrika', chain: ['Listrik', 'Panas'] },
-            { name: 'Senter', chain: ['Kimia (baterai)', 'Listrik', 'Cahaya'] },
-            { name: 'Tumbuhan', chain: ['Cahaya', 'Kimia (makanan)'] },
-          ],
-        }],
+        text: 'Energi **tidak dapat diciptakan atau dimusnahkan**, hanya berubah bentuk. Lihat bagaimana lampu dan kipas angin mengubah energi listrik.',
+        blocks: [{ kind: 'lab', name: 'energyDevices' }],
       },
       {
         title: 'Energi potensial dan kinetik',
-        text: '**Energi potensial** dimiliki benda karena kedudukannya, misalnya bola di tempat tinggi. **Energi kinetik** dimiliki benda yang bergerak. Saat bola jatuh, energi potensial berubah menjadi kinetik.',
-        blocks: [{ kind: 'energy' }],
+        text: '**Energi potensial** dimiliki benda karena kedudukannya, misalnya buku di rak tinggi. **Energi kinetik** dimiliki benda yang bergerak. Jatuhkan buku untuk melihat perubahannya.',
+        blocks: [{ kind: 'lab', name: 'fallingBook' }],
       },
       {
         title: 'Cara menentukan perubahan energi',
@@ -169,130 +155,72 @@ export const lessonViews: Record<LessonId, LessonView> = {
     ],
   },
   'smp-bahasa-inggris': {
-    summary: 'Membicarakan **kebiasaan** dan **fakta** dalam bahasa Inggris.',
-    short: 'Simple present',
+    summary: 'Memakai **tenses** sesuai waktu dan mencocokkan **subjek dengan kata kerja**.',
+    short: 'Tenses',
     quiz: [
-      { prompt: 'Choose the correct sentence.' },
-      { prompt: 'Complete the sentence:', example: { label: 'Sentence', text: 'He ___ not like spicy food.' } },
-      { prompt: 'The word "always" in the sentence below means ...', example: { label: 'Sentence', text: 'I always brush my teeth before bed.' } },
-      { prompt: 'Which question is correct?' },
+      { prompt: 'Complete the sentence:', example: { label: 'Sentence', text: 'She ___ to school every morning.' } },
+      { prompt: 'Complete the sentence:', example: { label: 'Sentence', text: 'Rani ___ English yesterday.' } },
+      { prompt: 'Complete the sentence:', example: { label: 'Sentence', text: 'They ___ the museum tomorrow.' } },
+      { prompt: 'Complete the sentence:', example: { label: 'Sentence', text: 'They ___ football every Sunday.' } },
     ],
     steps: [
       {
-        title: 'Kapan dipakai?',
-        text: 'Simple present tense dipakai untuk **kebiasaan**, **fakta**, dan **jadwal tetap**.',
-        blocks: [{
-          kind: 'examples', label: 'Contoh kalimat',
-          items: [
-            { tag: 'Kebiasaan', text: 'I wake up at 5 a.m. every day.', note: 'Aku bangun jam 5 pagi setiap hari.' },
-            { tag: 'Fakta', text: 'The sun rises in the east.', note: 'Matahari terbit di timur.' },
-            { tag: 'Jadwal', text: 'The school bus leaves at 6.30.', note: 'Bus sekolah berangkat pukul 6.30.' },
-          ],
-        }],
+        title: 'Mesin waktu tenses',
+        text: 'Bentuk kata kerja berubah sesuai **waktu kejadian**: sudah lewat, kebiasaan, atau rencana. Pilih waktunya dan lihat kalimat Rani berubah.',
+        blocks: [{ kind: 'lab', name: 'tenseTimeline' }],
       },
       {
-        title: 'Rumus kalimat positif',
-        text: 'Untuk subjek **he, she, it**, tambahkan **-s** atau **-es** pada kata kerja. Subjek lain memakai kata kerja bentuk dasar.',
+        title: 'Subject-verb agreement',
+        text: 'Pada simple present, subjek **he, she, it** (orang ketiga tunggal) memakai kata kerja **+s/es**. Subjek lain memakai bentuk dasar. Ganti subjeknya untuk mencoba.',
+        blocks: [{ kind: 'lab', name: 'subjectSwitcher' }],
+      },
+      {
+        title: 'Penanda waktu',
+        text: 'Kata keterangan waktu adalah **petunjuk tercepat** untuk memilih tense yang tepat.',
         blocks: [
-          { kind: 'formula', label: 'Rumus', formula: 'S + V1 (s/es) + O' },
           {
-            kind: 'table', label: 'Bentuk kata kerja',
-            head: ['Subjek', 'Kata kerja', 'Contoh'],
+            kind: 'table', label: 'Pola dan penanda waktu',
+            head: ['Tense', 'Pola', 'Penanda waktu'],
             rows: [
-              ['I, you, we, they', 'play, watch', 'They play football.'],
-              ['he, she, it', 'plays, watches', 'She watches TV.'],
-              ['he, she, it (akhiran o)', 'goes, does', 'He goes to school.'],
+              ['Simple past', 'S + Verb-2', 'yesterday, last week, ago'],
+              ['Simple present', 'S + Verb-1 (s/es)', 'every day, always, usually'],
+              ['Simple future', 'S + will + Verb-1', 'tomorrow, next week, soon'],
             ],
           },
+          { kind: 'tip', text: 'Setelah **will**, kata kerja selalu bentuk dasar: "She will **study**", bukan "will studies".' },
         ],
-      },
-      {
-        title: 'Kalimat negatif dan tanya',
-        text: 'Pakai **do** atau **does**. Setelah does, kata kerja **kembali ke bentuk dasar**.',
-        blocks: [{
-          kind: 'compare',
-          bad: { title: 'Kurang tepat', items: ['He does not likes noodles.', 'Does she plays the piano?'] },
-          good: { title: 'Tepat', items: ['He does not like noodles.', 'Does she play the piano?'] },
-        }],
-      },
-      {
-        title: 'Kata keterangan frekuensi',
-        text: 'Kata ini menunjukkan **seberapa sering** sesuatu dilakukan. Letakkan sebelum kata kerja: "I **usually** walk to school."',
-        blocks: [{
-          kind: 'meter', label: 'Seberapa sering?',
-          items: [
-            { word: 'always', value: 100, meaning: 'selalu' },
-            { word: 'usually', value: 80, meaning: 'biasanya' },
-            { word: 'often', value: 60, meaning: 'sering' },
-            { word: 'sometimes', value: 35, meaning: 'kadang-kadang' },
-            { word: 'never', value: 0, meaning: 'tidak pernah' },
-          ],
-        }],
       },
     ],
   },
   'smp-keamanan-digital': {
     summary: '**Berpikir dulu** sebelum mengunggah dan membagikan.',
-    short: 'Jejak digital',
+    short: 'Anti-hoaks',
     quiz: [
-      { prompt: 'Yang termasuk jejak digital adalah ...' },
-      { prompt: 'Kamu menerima pesan berantai ini. Langkah terbaik sebelum membagikannya adalah ...', example: { label: 'Pesan berantai (contoh fiktif)', text: 'PENTING!!! Sebarkan ke semua grup sekarang juga sebelum dihapus!' } },
-      { prompt: 'Informasi yang sebaiknya tidak dibagikan secara publik adalah ...' },
+      { prompt: 'Apa yang dimaksud dengan jejak digital?' },
+      { prompt: 'Ciri hoaks pada pesan di bawah ini adalah ...', example: { label: 'Pesan berantai (contoh fiktif)', text: 'PENTING!!! Besok semua sekolah libur. Sebarkan ke 10 grup sekarang!' } },
+      { prompt: 'Informasi yang paling aman dibagikan secara publik adalah ...' },
       { prompt: 'Apa yang sebaiknya kamu lakukan?', example: { label: 'Situasi', text: 'Akun asing yang tidak kamu kenal tiba-tiba meminta foto pribadimu.' } },
     ],
     steps: [
       {
         title: 'Apa itu jejak digital?',
-        text: 'Jejak digital adalah semua data yang kamu tinggalkan saat memakai internet. Jejak ini **bisa bertahan lama** dan dilihat orang lain.',
-        blocks: [{
-          kind: 'examples', label: 'Contoh jejak digital',
-          items: [
-            { tag: 'Unggahan', text: 'Foto, video, dan status yang kamu bagikan.' },
-            { tag: 'Interaksi', text: 'Komentar, tanda suka, dan pesan di grup.' },
-            { tag: 'Lokasi', text: 'Tempat yang kamu tandai atau terlihat di foto.' },
-          ],
-        }],
+        text: 'Jejak digital adalah semua data yang kamu tinggalkan saat memakai internet. Jejak ini **bisa bertahan lama** dan dilihat orang lain. Pilih jenisnya untuk melihat tips.',
+        blocks: [{ kind: 'lab', name: 'footprintMap' }],
       },
       {
         title: 'Menilai sebuah kabar',
-        text: 'Kabar yang membuatmu **langsung marah atau takut** perlu diperiksa dulu sebelum dibagikan.',
-        blocks: [
-          {
-            kind: 'examples', label: 'Contoh pesan berantai (fiktif)',
-            items: [{ tag: 'Waspada', text: 'PENTING!!! Besok semua sekolah libur. Sebarkan ke 10 grup sekarang!', note: 'Tanda hoaks: huruf kapital, desakan menyebar, tanpa sumber dan tanggal.' }],
-          },
-          {
-            kind: 'checklist', label: 'Cek dulu sebelum membagikan',
-            items: [
-              { title: 'Siapa sumbernya?', text: 'Apakah dari akun resmi sekolah atau media tepercaya?' },
-              { title: 'Kapan terjadinya?', text: 'Kabar lama sering disebar ulang seolah baru.' },
-              { title: 'Ada yang memberitakan sama?', text: 'Bandingkan dengan beberapa sumber tepercaya.' },
-              { title: 'Tahan dulu', text: 'Kalau ragu, jangan dibagikan.' },
-            ],
-          },
-        ],
+        text: 'Kabar yang membuatmu **langsung marah atau takut** perlu diperiksa dulu. Sorot tanda bahaya pada pesan, lalu centang langkah pengecekan.',
+        blocks: [{ kind: 'lab', name: 'hoaxChecker' }],
       },
       {
         title: 'Jaga privasimu',
-        text: 'Beberapa informasi aman dibagikan, tetapi ada yang **sebaiknya disimpan sendiri**.',
-        blocks: [{
-          kind: 'compare',
-          bad: { title: 'Jangan dibagikan', items: ['Alamat rumah', 'Nomor telepon', 'Lokasi saat ini', 'Kata sandi'] },
-          good: { title: 'Lebih aman', items: ['Hobi umum', 'Warna favorit', 'Buku kesukaan', 'Karya yang tidak menunjukkan lokasi'] },
-        }],
+        text: 'Beberapa informasi aman dibagikan, tetapi ada yang **sebaiknya disimpan sendiri**. Ketuk tiap informasi untuk melihat alasannya.',
+        blocks: [{ kind: 'lab', name: 'privacySorter' }],
       },
       {
         title: 'Jika ada yang meminta foto pribadi',
         text: 'Permintaan foto pribadi dari siapa pun adalah **tanda bahaya**. Kamu tidak salah dan berhak meminta bantuan.',
-        blocks: [{
-          kind: 'checklist', label: 'Langkah aman',
-          items: [
-            { title: 'Jangan kirim apa pun' },
-            { title: 'Simpan bukti', text: 'Tangkapan layar percakapan dan nama akunnya.' },
-            { title: 'Blokir dan laporkan akunnya', text: 'Lewat fitur lapor di aplikasi.' },
-            { title: 'Ceritakan ke orang dewasa tepercaya', text: 'Orang tua, wali, atau guru BK.' },
-          ],
-        }],
+        blocks: [{ kind: 'lab', name: 'photoRequest' }],
       },
     ],
   },
@@ -301,45 +229,26 @@ export const lessonViews: Record<LessonId, LessonView> = {
     short: 'Empati',
     quiz: [
       { prompt: 'Perilaku yang termasuk perundungan adalah ...' },
-      { prompt: 'Langkah yang baik adalah ...', example: { label: 'Situasi', text: 'Di grup kelas, beberapa anak terus mengirim stiker ejekan untuk foto temanmu.' } },
-      { prompt: 'Empati artinya ...' },
+      { prompt: 'Kalimat empati yang paling tepat adalah ...', example: { label: 'Situasi', text: 'Temanmu terlihat murung setelah diejek di kelas.' } },
+      { prompt: 'Langkah yang baik sebagai saksi adalah ...', example: { label: 'Situasi', text: 'Di grup kelas, beberapa anak terus mengirim stiker ejekan untuk foto temanmu.' } },
       { prompt: 'Jika menolong langsung terasa berbahaya, kamu sebaiknya ...' },
     ],
     steps: [
       {
         title: 'Bercanda atau perundungan?',
-        text: 'Perundungan adalah perilaku menyakiti yang **dilakukan berulang** kepada orang yang **sulit membela diri**, termasuk lewat dunia maya.',
-        blocks: [{
-          kind: 'compare',
-          bad: { title: 'Perundungan', items: ['Ada yang tersakiti', 'Terjadi berulang', 'Tetap dilakukan walau diminta berhenti', 'Korban sulit membela diri'] },
-          good: { title: 'Bercanda sehat', items: ['Semua ikut tertawa', 'Tidak ada yang direndahkan', 'Langsung berhenti saat diminta', 'Posisi semua setara'] },
-        }],
+        text: 'Perundungan adalah perilaku menyakiti yang **dilakukan berulang** kepada orang yang **sulit membela diri**, termasuk lewat dunia maya. Bandingkan, lalu uji tiga kasus.',
+        blocks: [{ kind: 'lab', name: 'bullyCompare' }],
       },
       {
         title: 'Apa itu empati?',
         text: 'Empati berarti **berusaha memahami perasaan orang lain**. Kalimat sederhana bisa membuat temanmu merasa tidak sendirian.',
-        blocks: [{
-          kind: 'examples', label: 'Contoh kalimat empati',
-          items: [
-            { tag: 'Peduli', text: '"Aku lihat kamu sedih. Mau cerita?"' },
-            { tag: 'Menguatkan', text: '"Itu bukan salahmu."' },
-            { tag: 'Menemani', text: '"Aku temani ke guru BK, ya?"' },
-          ],
-        }],
+        blocks: [{ kind: 'lab', name: 'empathyPicker' }],
       },
       {
         title: 'Peran saksi',
         text: 'Saksi punya peran penting. Kamu **tidak harus melawan pelaku sendirian**; keselamatanmu juga penting.',
         blocks: [
-          {
-            kind: 'checklist', label: 'Yang bisa dilakukan saksi',
-            items: [
-              { title: 'Tidak ikut menertawakan atau menyebarkan' },
-              { title: 'Temani temanmu', text: 'Ajak menjauh dari situasi itu bila aman.' },
-              { title: 'Simpan bukti bila terjadi di dunia maya' },
-              { title: 'Lapor ke orang dewasa tepercaya', text: 'Guru, guru BK, atau orang tua.' },
-            ],
-          },
+          { kind: 'lab', name: 'witnessShield' },
           { kind: 'tip', text: 'Kalau menolong langsung terasa berbahaya, **cari bantuan orang dewasa** lebih dulu.' },
         ],
       },
