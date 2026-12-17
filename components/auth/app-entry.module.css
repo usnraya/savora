@@ -108,6 +108,8 @@
 .loginCard input:not([type='hidden']):focus { background: #fff; border-color: var(--accent); }
 .loginCard label { font-size: 14px; }
 .raised .hero { padding-bottom: 84px; }
+/* The lifted card already overlaps the edge, so the sheet behind it stays flat (no second rounded card). */
+.raised .sheet { border-radius: 0; box-shadow: none; animation: none; }
 .raisedSplit > .loginCard { position: relative; margin-top: -76px; box-shadow: 0 20px 40px -20px rgb(15 35 66 / .35); }
 
 /* Help rows grouped in one card with dividers. */
@@ -160,6 +162,7 @@
   .lede { font-size: 15px; }
   .sheet { border-radius: 26px 26px 0 0; }
   .raised .hero { padding-bottom: 60px; }
+  .raised .sheet { border-radius: 0; }
   .raisedSplit > .loginCard { margin-top: -52px; }
   .content { gap: 16px; padding-top: 24px; }
   .card { padding: 18px; border-radius: 20px; }
