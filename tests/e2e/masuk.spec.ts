@@ -251,7 +251,9 @@ test('bantuan masuk: panel di desktop, bottom sheet di HP', async ({ page }) => 
   await page.getByRole('button', { name: 'Butuh bantuan masuk?' }).click();
   const sheet = page.getByRole('dialog', { name: 'Butuh bantuan?' });
   await expect(sheet).toBeVisible();
-  for (const name of [/^Punya kode dari guru/, /^Pakai HP baru/, /^Untuk orang tua/, /^Lupa akses/]) await expect(sheet.getByRole('link', { name })).toBeVisible();
+  for (const name of [/^Punya kode dari guru/, /^Pakai HP baru/, /^Untuk orang tua/, /^Lupa akses/, /^Merasa tidak aman/]) await expect(sheet.getByRole('link', { name })).toBeVisible();
+  // Help is offered once: no second "Butuh bantuan?" link in the footer.
+  await expect(page.getByRole('link', { name: 'Butuh bantuan?', exact: true })).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(sheet).toBeHidden();
   await page.getByRole('button', { name: 'Butuh bantuan masuk?' }).click();

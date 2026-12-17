@@ -10,8 +10,8 @@ export { styles as entryStyles };
 
 // "Just opened the app" frame for signed-out students: coloured top with a small Asha, then a white
 // sheet with rounded top. Full width on desktop (content up to 1040px), full screen on phones.
-export function AppEntry({ tone = 'home', splash = false, install = true, raised = false, back, backLabel = 'Ganti jenjang', app, kicker, title, lede, children }: {
-  tone?: EntryTone; splash?: boolean; install?: boolean; raised?: boolean; back?: string; backLabel?: string; app?: string;
+export function AppEntry({ tone = 'home', splash = false, install = true, raised = false, footerHelp = true, back, backLabel = 'Ganti jenjang', app, kicker, title, lede, children }: {
+  tone?: EntryTone; splash?: boolean; install?: boolean; raised?: boolean; footerHelp?: boolean; back?: string; backLabel?: string; app?: string;
   kicker?: string; title: string; lede?: string; children: React.ReactNode;
 }) {
   return (
@@ -44,7 +44,7 @@ export function AppEntry({ tone = 'home', splash = false, install = true, raised
       <main className={styles.sheet}>
         <div className={`${styles.inner} ${styles.content}`}>
           {children}
-          <EntryFooter />
+          <EntryFooter help={footerHelp} />
         </div>
       </main>
     </div>
@@ -77,10 +77,11 @@ export function EntryRows({ label, rows, grouped = false }: { label: string; row
 
 // Student App footer: only Bantuan (a child may need help before signing in) and the demo reminder.
 // Website and Portal links live elsewhere.
-function EntryFooter() {
+// Pages with their own help list (sign-in) turn the link off so help is not offered twice.
+function EntryFooter({ help }: { help: boolean }) {
   return (
     <footer className={styles.footer}>
-      <Link href="/bantuan?dari=app" className={styles.helpLink}>Butuh bantuan?</Link>
+      {help && <Link href="/bantuan?dari=app" className={styles.helpLink}>Butuh bantuan?</Link>}
       <p className={styles.footNote}>Data contoh, bukan data nyata.</p>
     </footer>
   );

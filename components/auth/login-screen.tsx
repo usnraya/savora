@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Heart, KeyRound, LifeBuoy, LockKeyhole, ScanLine, Smartphone, UserRound, UserPlus } from 'lucide-react';
+import { Heart, HeartHandshake, KeyRound, LifeBuoy, LockKeyhole, ScanLine, Smartphone, UserRound, UserPlus } from 'lucide-react';
 import { apps, type AppId } from '@/lib/landing/apps';
 import { login } from '@/app/login/actions';
 import { AppEntry, EntryRows, entryStyles as e } from './app-entry';
@@ -83,7 +83,7 @@ function LevelLogin({ level, message, notice, next }: { level: AppId; message: s
     </form>
   );
   return (
-    <AppEntry tone={level} raised back="/app" app={app.name.replace('SAVORA ', '')}
+    <AppEntry tone={level} raised footerHelp={false} back="/app" app={app.name.replace('SAVORA ', '')}
       kicker={`Jenjang ${app.level}`} title={`Masuk ${app.name}`} lede={c.lede}>
       {message && <p className={styles.error} role="alert">{message}</p>}
       {notice && <p className={styles.success} role="status">{notice}</p>}
@@ -117,6 +117,8 @@ function LevelLogin({ level, message, notice, next }: { level: AppId; message: s
               { href: '/wali', icon: <Heart size={20} />, title: 'Untuk orang tua', note: 'Akun didaftarkan orang tua: HP baru atau lupa PIN' },
             ] : []),
             { href: `/pulihkan?jenjang=${level}`, icon: <LifeBuoy size={20} />, title: 'Lupa akses?', note: 'Lupa nama pengguna, PIN, atau kata sandi' },
+            // Safety help stays reachable before signing in.
+            { href: '/bantuan?dari=app', icon: <HeartHandshake size={20} />, title: 'Merasa tidak aman?', note: 'Buka Bantuan, tanpa perlu masuk' },
           ]} />
           <p className={e.tipBox}><span aria-hidden="true"><LockKeyhole size={18} /></span>{c.tip}</p>
         </HelpSheet>
