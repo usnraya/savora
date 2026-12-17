@@ -13,11 +13,13 @@ const cx = (...n: (string | false | null | undefined)[]) => n.filter(Boolean).jo
 
 // Sign-up form shared by every level. Field names match the server actions: grade, city (region
 // code), and for SD pin, pin2, pendamping. The server checks everything again.
-export function SignupForm({ action, cities, grades, gradeLabel = 'Kelas berapa?', withPin = false, consent, submit, pending, footnote, hidden }: {
+export function SignupForm({ action, cities, grades, gradeLabel = 'Kelas berapa?', withPin = false, consent, submit, pending, footnote, hidden, fixedGrade }: {
   action: (formData: FormData) => void; cities: CityOption[]; grades: readonly string[]; gradeLabel?: string;
+  /** Grade already chosen on an earlier step: sent as a hidden field, no grade buttons. */
+  fixedGrade?: string;
   withPin?: boolean; consent?: string; submit: string; pending: string; footnote?: React.ReactNode; hidden?: Record<string, string>;
 }) {
-  const [grade, setGrade] = useState('');
+  const [grade, setGrade] = useState(fixedGrade ?? '');
   const [pin, setPin] = useState('');
   const [pin2, setPin2] = useState('');
   const [city, setCity] = useState<CityOption | null>(null);
@@ -45,7 +47,7 @@ export function SignupForm({ action, cities, grades, gradeLabel = 'Kelas berapa?
   return (
     <form action={action} onSubmit={check} className={s.form} noValidate>
       {hidden && Object.entries(hidden).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
-      <fieldset className={s.group}>
+      {fixedGrade ? <input type="hidden" name="grade" value={fixedGrade} /> : <fieldset className={s.group}>
         <legend className={s.label}>{gradeLabel}</legend>
         <div className={s.grades}>
           {grades.map((g) => (
@@ -56,7 +58,7 @@ export function SignupForm({ action, cities, grades, gradeLabel = 'Kelas berapa?
             </label>
           ))}
         </div>
-      </fieldset>
+      </fieldset>}
 
       <CityCombobox cities={cities} value={city} inputRef={cityInput} onChange={(c) => { setCity(c); clear(); }} />
 

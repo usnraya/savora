@@ -22,7 +22,7 @@ const messages: Record<string, string> = {
   membership_unavailable: 'Data kelasmu belum siap. Minta bantuan wali kelas.' + keep,
   identity_already_linked: 'Akun Google ini sudah terhubung ke akun lain. Ganti akun Google atau minta bantuan sekolah.',
   'terlalu-sering': 'Terlalu banyak percobaan. Tunggu 15 menit lalu coba lagi, atau minta bantuan sekolah.',
-  gagal: 'Layanan sedang bermasalah. Coba lagi sebentar lagi.',
+  gagal: 'Ada yang tersendat di sistem kami. Coba lagi sebentar, ya.',
 };
 
 const homes = { smp: 'SAVORA SMP', sma: 'SAVORA SMA' } as const;
@@ -99,8 +99,7 @@ export default async function GoogleActivationPage({ searchParams }: { searchPar
         <form action={cancelActivation} className={styles.links}><button type="submit" className={styles.linkButton}>Batal</button></form>
       </div>
       <EntryRows label="Pilihan lain" rows={[
-        { href: '/daftar/smp', icon: <UserPlus size={20} />, title: 'Siswa SMP tanpa kode?', note: 'Daftar sendiri, cukup pilih kelas dan kota' },
-        { href: '/daftar/sma', icon: <UserPlus size={20} />, title: 'Siswa SMA tanpa kode?', note: 'Daftar sendiri, cukup pilih kelas dan kota' },
+        { href: '/daftar', icon: <UserPlus size={20} />, title: 'Belum punya kode?', note: 'Daftar sendiri: pilih jenjang, kelas, dan kota' },
       ]} />
     </AppEntry>
   );

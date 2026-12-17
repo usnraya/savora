@@ -31,14 +31,14 @@ export default async function Achievements({ searchParams }: { searchParams: Pro
       <section className={styles.banner} aria-labelledby="keren">
         <div>
           <h2 id="keren">{progress && progress.total_xp > 0 ? 'Keren!' : 'Ayo mulai!'}</h2>
-          <p>{progress ? `Kamu sudah mengumpulkan ${progress.total_xp} XP.` : 'Progres belum dapat dimuat.'}</p>
+          <p>{progress ? `Kamu sudah mengumpulkan ${progress.total_xp} XP.` : 'Progresmu belum bisa dibuka sekarang.'}</p>
         </div>
         <div className={styles.bannerArt}><AchieveScene /></div>
       </section>
       <Tabs base="/sd/app/prestasi" current={tab} items={tabs} />
       <Flash code={sp.pesan} />
 
-      {!progress && <p className={styles.notice} role="status">Progres belum dapat dimuat. Coba lagi nanti.</p>}
+      {!progress && <p className={styles.notice} role="status">Progres belum bisa dibuka sekarang. Coba lagi sebentar, ya.</p>}
       {progress && tab === 'pencapaian' && (
         <>
           <XpCard progress={progress} />

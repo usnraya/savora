@@ -13,7 +13,7 @@ test('panduan bantuan menjelaskan batasan prototipe', async ({ page }) => {
 
 test('bantuan dari Aplikasi kembali ke Aplikasi, dari Portal kembali ke Portal', async ({ page }) => {
   await page.goto('/app');
-  await page.getByRole('link', { name: 'Butuh bantuan?' }).click();
+  await page.getByRole('link', { name: 'Ada yang bingung? Tanya di sini' }).click();
   await expect(page.getByRole('heading', { name: 'Kamu tidak harus menghadapi ini sendirian.' })).toBeVisible();
   await page.getByRole('link', { name: 'Kembali ke Aplikasi' }).click();
   await expect(page).toHaveURL('/app');

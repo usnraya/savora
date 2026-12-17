@@ -13,14 +13,14 @@ const transactionCookie = 'savora_oidc';
 // (SD sign-up or managing a child's device and PIN): it only ever yields a short guardian cookie.
 type Purpose = 'masuk' | 'tautkan' | 'verifikasi' | 'wali';
 
-async function purposeFor(request: NextRequest): Promise<{ purpose: Purpose; account?: string; level?: 'smp' | 'sma'; next?: 'daftar' | 'kelola' } | null> {
+async function purposeFor(request: NextRequest): Promise<{ purpose: Purpose; account?: string; level?: 'sd' | 'smp' | 'sma'; next?: 'daftar' | 'kelola' } | null> {
   const form = await request.formData().catch(() => null);
   const wanted = form?.get('tujuan');
   if (wanted === 'wali') return { purpose: 'wali', next: form?.get('lanjut') === 'kelola' ? 'kelola' : 'daftar' };
   if (wanted !== 'tautkan' && wanted !== 'verifikasi') {
     // The level page the student came from only picks the next screen; it grants nothing.
     const level = form?.get('jenjang');
-    return level === 'smp' || level === 'sma' ? { purpose: 'masuk', level } : { purpose: 'masuk' };
+    return level === 'sd' || level === 'smp' || level === 'sma' ? { purpose: 'masuk', level } : { purpose: 'masuk' };
   }
   const client = await createSupabaseClient(false);
   const user = client ? (await client.auth.getUser()).data.user : null;

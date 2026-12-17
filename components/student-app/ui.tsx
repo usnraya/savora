@@ -28,7 +28,7 @@ export function pick<T extends string>(value: string | undefined, allowed: reado
 }
 
 export function XpCard({ progress }: { progress: Progress | null }) {
-  if (!progress) return <p className={styles.notice} role="status">Progres belum dapat dimuat. Latihan tetap bisa dikerjakan.</p>;
+  if (!progress) return <p className={styles.notice} role="status">Progresmu belum bisa dibuka sekarang. Tenang, latihan tetap bisa kamu kerjakan.</p>;
   const span = progress.next_level_xp === null ? 1 : progress.next_level_xp - progress.level_min_xp;
   const done = progress.next_level_xp === null ? 1 : progress.total_xp - progress.level_min_xp;
   return (

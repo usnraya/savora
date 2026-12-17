@@ -45,7 +45,7 @@ describe('XpCard', () => {
   });
   it('handles the top level and unavailable progress honestly', () => {
     expect(renderToStaticMarkup(createElement(XpCard, { progress: progress({ total_xp: 95, level: 6, level_min_xp: 90, next_level_xp: null }) }))).toContain('level tertinggi');
-    expect(renderToStaticMarkup(createElement(XpCard, { progress: null }))).toContain('Progres belum dapat dimuat');
+    expect(renderToStaticMarkup(createElement(XpCard, { progress: null }))).toContain('Progresmu belum bisa dibuka sekarang');
   });
 });
 

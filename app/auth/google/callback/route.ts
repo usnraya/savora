@@ -26,7 +26,7 @@ function go(request: NextRequest, path: string) {
   return response;
 }
 
-type Transaction = { state: string; nonce: string; verifier: string; purpose?: string; account?: string; level?: 'smp' | 'sma'; next?: 'daftar' | 'kelola' };
+type Transaction = { state: string; nonce: string; verifier: string; purpose?: string; account?: string; level?: 'sd' | 'smp' | 'sma'; next?: 'daftar' | 'kelola' };
 const linkReasons = new Set(['personal_google_not_allowed', 'domain_not_allowed', 'email_mismatch', 'method_not_allowed',
   'consent_pending', 'membership_unavailable', 'identity_already_linked']);
 
@@ -69,9 +69,9 @@ export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const tx = unseal<Transaction>((await cookies()).get('savora_oidc')?.value, secret);
   const fromProfile = tx?.purpose === 'tautkan' || tx?.purpose === 'verifikasi';
-  const level = tx?.level === 'smp' || tx?.level === 'sma' ? tx.level : null;
+  const level = tx?.level === 'sd' || tx?.level === 'smp' || tx?.level === 'sma' ? tx.level : null;
   const guardianNext = tx?.purpose === 'wali' ? (tx.next === 'kelola' ? '/wali' : '/daftar/sd') : null;
-  const back = guardianNext ? `${guardianNext}?` : fromProfile ? '/profil/masuk?' : level ? `/masuk?jenjang=${level}&` : '/masuk?';
+  const back = guardianNext ? `${guardianNext}?` : fromProfile ? '/profil/masuk?' : '/masuk?';
   if (params.get('error')) return go(request, `${back}galat=google-batal`);
   const state = params.get('state');
   const code = params.get('code');
@@ -106,6 +106,6 @@ export async function GET(request: NextRequest) {
 
   // Not linked: only a short activation session. No account is created here.
   await writeActivation({ ...identity, id: randomUUID() });
-  // From the SMP or SMA page: straight to the short self sign-up (grade and city), no code screen.
-  return go(request, level ? `/daftar/${level}` : '/aktivasi/google');
+  // New Google account: the one sign-up screen (level, grade and city). A school code stays optional.
+  return go(request, level ? `/daftar?jenjang=${level}` : '/daftar');
 }

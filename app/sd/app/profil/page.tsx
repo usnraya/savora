@@ -22,8 +22,8 @@ const groups: Group[] = [
     title: 'Akunku',
     tone: 'sky',
     items: [
-      { Icon: School, title: 'Dibuat oleh sekolah', text: 'Kamu tidak perlu mengisi nama asli, alamat, atau nomor telepon.' },
-      { Icon: GraduationCap, title: 'Kelas dari sekolah', text: 'Jenjang SD diatur sesuai kelasmu di sekolah.' },
+      { Icon: School, title: 'Tanpa data pribadi', text: 'Kamu tidak perlu mengisi nama asli, alamat, atau nomor telepon.' },
+      { Icon: GraduationCap, title: 'Jenjang dan kelas', text: 'Ketuk label SD di bagian atas untuk melihat atau mengganti jenjang dan kelasmu.' },
     ],
   },
   {

@@ -12,14 +12,14 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Status akun — SAVORA' };
 
 const copy: Partial<Record<StudentState, { title: string; body: string }>> = {
-  suspended: { title: 'Akunmu sedang tidak aktif.', body: 'Untuk sementara akun ini tidak bisa membuka kelas. Hubungi wali kelas atau admin sekolahmu untuk tahu langkah berikutnya.' },
-  pending: { title: 'Keanggotaanmu belum berlaku.', body: 'Sekolah sudah menyiapkan kelasmu, tetapi tanggal mulainya belum tiba. Coba lagi nanti atau tanyakan ke wali kelas.' },
-  no_membership: { title: 'Kamu belum terdaftar di kelas mana pun.', body: 'Akunmu tetap aman. Minta wali kelas atau admin sekolah memeriksa daftar kelasmu.' },
-  multiple: { title: 'Data kelasmu sedang diperiksa.', body: 'Ada lebih dari satu keanggotaan aktif untuk akunmu. Demi keamanan, akses kelas ditahan sampai petugas sekolah memeriksanya.' },
-  school_unverified: { title: 'Sekolahmu masih dalam pemeriksaan.', body: 'SAVORA sedang memeriksa data sekolahmu. Akses kelas dibuka setelah pemeriksaan selesai.' },
-  consent_pending: { title: 'Menunggu persetujuan.', body: 'Sekolah masih menyelesaikan proses persetujuan untuk akunmu. Akses kelas dibuka setelah persetujuan selesai.' },
+  suspended: { title: 'Akunmu sedang diistirahatkan.', body: 'Untuk sementara akun ini belum bisa dipakai. Coba bicara dengan wali kelas atau admin sekolahmu, mereka bisa bantu menjelaskan langkah berikutnya.' },
+  pending: { title: 'Kelasmu belum dimulai.', body: 'Sekolah sudah menyiapkan kelasmu, tapi tanggal mulainya belum tiba. Mampir lagi nanti, atau tanyakan ke wali kelasmu, ya.' },
+  no_membership: { title: 'Kamu belum masuk kelas mana pun.', body: 'Tenang, akunmu tetap aman. Minta wali kelas atau admin sekolah mengecek daftar kelasmu, ya.' },
+  multiple: { title: 'Data kelasmu sedang dicek.', body: 'Akunmu tercatat di lebih dari satu kelas. Supaya aman, kelas ditahan dulu sampai petugas sekolah selesai mengecek.' },
+  school_unverified: { title: 'Sekolahmu masih dicek.', body: 'Kami sedang mengecek data sekolahmu. Kelasmu akan terbuka begitu pengecekan selesai.' },
+  consent_pending: { title: 'Sebentar lagi, ya.', body: 'Sekolah masih menyelesaikan persetujuan untuk akunmu. Kelasmu akan terbuka begitu persetujuan selesai.' },
 };
-const fallback = { title: 'Akunmu belum punya ruang yang bisa dibuka.', body: 'Hak akses akunmu belum ditetapkan. Hubungi wali kelas, admin sekolah, atau operator demo.' };
+const fallback = { title: 'Ruangmu belum siap.', body: 'Akunmu belum terhubung ke ruang mana pun. Coba tanyakan ke wali kelas, admin sekolah, atau pengelola demo, ya.' };
 
 export default async function StatusPage() {
   const session = await readSession();

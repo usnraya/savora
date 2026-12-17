@@ -62,7 +62,7 @@ export async function StudyView({ type, searchParams }: { type: StudentType; sea
             {Object.entries(studyTopics).map(([key, text]) => <Link key={key} href={listLink(key)} aria-current={topic === key ? 'page' : undefined}>{text}</Link>)}
           </nav>
           {query && <p className={styles.searchNote} role="status">Hasil untuk &ldquo;{query}&rdquo;{posts ? ` · ${posts.length} pertanyaan` : ''} <Link href={topic ? `${base}/komunitas?topik=${topic}` : `${base}/komunitas`}>Hapus pencarian</Link></p>}
-          {posts === null ? <p className={styles.empty}>Study Circle belum dapat dimuat. Coba lagi nanti.</p> : posts.length === 0 ? (
+          {posts === null ? <p className={styles.empty}>Study Circle belum bisa dibuka sekarang. Coba lagi sebentar, ya.</p> : posts.length === 0 ? (
             <div className={styles.empty}><HelpCircle size={26} aria-hidden="true" />{query ? 'Belum ada pertanyaan yang cocok. Coba kata lain, atau tanyakan sendiri.' : 'Belum ada pertanyaan di topik ini.'}<Link href={tabLink('tanya')} className={styles.ghost}>{query ? 'Ajukan pertanyaan' : 'Ajukan pertanyaan pertama'}</Link></div>
           ) : (
             <ul className={styles.list}>{posts.map((post) => (

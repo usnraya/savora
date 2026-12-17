@@ -19,7 +19,7 @@ export const scopes: { id: Scope; label: string }[] = [{ id: 'sekolah', label: '
 const LIMIT = 10;
 
 export function RankList({ data, base, back, expanded = false }: { data: RankData | null; base: string; back: '/sd/app/prestasi?tab=rank' | '/smp/app/progres'; expanded?: boolean }) {
-  if (!data) return <p className={styles.notice} role="status">Rank belum dapat dimuat. Coba lagi nanti.</p>;
+  if (!data) return <p className={styles.notice} role="status">Rank belum bisa dibuka sekarang. Coba lagi sebentar, ya.</p>;
   const sep = base.includes('?') ? '&' : '?';
   const mine = data.rows.find((r) => r.me);
   const podium = [data.rows[1], data.rows[0], data.rows[2]].filter(Boolean) as Row[];

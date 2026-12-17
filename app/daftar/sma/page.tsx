@@ -1,10 +1,7 @@
-import type { Metadata } from 'next';
-import { SelfSignup } from '@/components/auth/self-signup';
+import { redirect } from 'next/navigation';
 
-export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Daftar siswa SMA — SAVORA' };
-
-export default async function SmaSignupPage({ searchParams }: { searchParams: Promise<{ galat?: string }> }) {
+// Older link: sign-up is one screen for every level now.
+export default async function Page({ searchParams }: { searchParams: Promise<{ galat?: string }> }) {
   const { galat } = await searchParams;
-  return <SelfSignup level="sma" galat={galat} />;
+  redirect(galat ? `/daftar?jenjang=sma&galat=${encodeURIComponent(galat)}` : '/daftar?jenjang=sma');
 }

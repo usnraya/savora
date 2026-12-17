@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 
 export type Door = 'sd' | 'smp' | 'sma' | 'portal';
 
-// Which door a demo account uses: students sign in on their level's page in the App, staff in the Portal.
+// Which door a demo account uses: students share one sign-in in the App, staff use the Portal.
 export function doorFor(who: string): Door {
   if (/SISWA_SD/.test(who)) return 'sd';
   if (/SISWA_SMP/.test(who)) return 'smp';
@@ -19,7 +19,7 @@ export async function signIn(page: Page, door: Door, identifier: string, secret:
   } else {
     await page.goto(`/masuk?jenjang=${door}`);
     await page.getByLabel('Nama pengguna').fill(identifier);
-    await page.getByLabel(door === 'sd' ? 'PIN' : 'Kata sandi', { exact: true }).fill(secret);
+    await page.getByLabel('PIN atau kata sandi', { exact: true }).fill(secret);
   }
   // Wait until the form has been handled: either we left the sign-in page, or it came back with an error.
   const formPath = door === 'portal' ? '/portal' : '/masuk';

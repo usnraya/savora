@@ -22,13 +22,13 @@ export async function submitQuiz(id: string, answers: number[]): Promise<QuizRes
   try {
     await requireRole('student_sd');
     const client = await createSupabaseClient();
-    if (!client) return { ok: false, message: 'Penyimpanan belum tersedia. Coba lagi nanti.' };
+    if (!client) return { ok: false, message: 'Belum bisa menyimpan sekarang. Coba lagi sebentar, ya.' };
     const { data, error } = await client.rpc('submit_learning_quiz', { p_quiz_id: parsed.data.id, p_answers: parsed.data.answers });
     if (error?.message === 'Quiz not for this grade') return { ok: false, message: 'Latihan ini untuk kelas lain. Pilih materi untuk kelasmu.' };
-    if (error || !Array.isArray(data) || !data[0]) return { ok: false, message: 'Hasil belum tersimpan. Coba lagi nanti.' };
+    if (error || !Array.isArray(data) || !data[0]) return { ok: false, message: 'Hasilmu belum tersimpan. Coba lagi sebentar, ya.' };
     const row = data[0];
     if (typeof row.score !== 'number' || typeof row.completed !== 'boolean' || typeof row.xp_awarded !== 'number') {
-      return { ok: false, message: 'Hasil belum dapat dibaca. Coba lagi nanti.' };
+      return { ok: false, message: 'Hasilnya belum bisa dibaca. Coba lagi sebentar, ya.' };
     }
     return { ok: true, score: row.score, completed: row.completed, xp: row.xp_awarded };
   } catch {

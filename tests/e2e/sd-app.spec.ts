@@ -212,6 +212,15 @@ test.describe('aplikasi SD pada ponsel', () => {
     // A tapped notification opens the SD Kabar.
     await page.goto('/app/kabar');
     await expect(page).toHaveURL(/\/sd\/app\/kabar$/);
+    // One sign-in for every level: the header badge opens level and grade choice. The demo account
+    // belongs to a (fictional) school, so its level is set by the school and cannot be changed here.
+    await page.getByRole('link', { name: 'Jenjang SD. Ganti jenjang atau kelas' }).click();
+    await expect(page).toHaveURL('/jenjang');
+    await expect(page.getByRole('heading', { level: 1, name: 'Jenjang dan kelas' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/diatur sekolah/).first()).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Pilih jenjang' })).toHaveCount(0);
+    await page.goto('/jenjang?ke=sma');
+    await expect(page.getByRole('radio')).toHaveCount(0);
   });
 
   test('akun lain tidak masuk aplikasi SD', async ({ page }) => {

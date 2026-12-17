@@ -157,11 +157,11 @@ describe('alur aktivasi Google', async () => {
     expect(m.startSession).not.toHaveBeenCalled();
   });
 
-  it('dari halaman SMA, Google yang belum terdaftar menuju daftar mandiri SMA', async () => {
+  it('dari halaman SMA, Google yang belum terdaftar menuju daftar dengan jenjang SMA terpilih', async () => {
     startTx('state-uji', { level: 'sma' });
     m.rpc.mockResolvedValueOnce({ data: { linked: false, account_id: null }, error: null });
     const res = await runCallback('code=c&state=state-uji', token({ iat: Math.floor(Date.now() / 1000) - 5, exp: Math.floor(Date.now() / 1000) + 600 }));
-    expect(res.headers.get('location')).toBe('http://localhost:3000/daftar/sma');
+    expect(res.headers.get('location')).toBe('http://localhost:3000/daftar?jenjang=sma');
     expect(m.startSession).not.toHaveBeenCalled();
   });
 
@@ -177,31 +177,31 @@ describe('alur aktivasi Google', async () => {
     startTx();
     m.rpc.mockResolvedValueOnce({ data: { linked: false }, error: null });
     const res = await runCallback('code=c&state=state-uji', token({ iat: Math.floor(Date.now() / 1000) - 5, exp: Math.floor(Date.now() / 1000) + 600 }));
-    expect(res.headers.get('location')).toBe('http://localhost:3000/aktivasi/google');
+    expect(res.headers.get('location')).toBe('http://localhost:3000/daftar');
     expect(m.startSession).not.toHaveBeenCalled();
     expect(m.rpc).toHaveBeenCalledTimes(1);
     expect(m.rpc.mock.calls[0][0]).toBe('svc_resolve_google_identity');
     expect(unseal(m.jar.get('savora_aktivasi'), secret)?.subject).toBe('1234567890');
   });
 
-  it('dari halaman SMP, akun Google baru langsung ke daftar singkat; galat kembali ke halaman jenjang', async () => {
+  it('akun Google baru langsung ke daftar singkat; galat kembali ke layar masuk', async () => {
     const fresh = token({ iat: Math.floor(Date.now() / 1000) - 5, exp: Math.floor(Date.now() / 1000) + 600 });
     startTx('state-uji', { level: 'smp' });
     m.rpc.mockResolvedValueOnce({ data: { linked: false }, error: null });
     const res = await runCallback('code=c&state=state-uji', fresh);
-    expect(res.headers.get('location')).toBe('http://localhost:3000/daftar/smp');
+    expect(res.headers.get('location')).toBe('http://localhost:3000/daftar?jenjang=smp');
     expect(m.startSession).not.toHaveBeenCalled();
     expect(unseal(m.jar.get('savora_aktivasi'), secret)?.subject).toBe('1234567890');
 
     startTx('state-uji', { level: 'smp' });
-    expect((await runCallback('error=access_denied')).headers.get('location')).toContain('/masuk?jenjang=smp&galat=google-batal');
-    // SMA also has self sign-up now (migration 32); an unknown level keeps the code screen.
+    expect((await runCallback('error=access_denied')).headers.get('location')).toContain('/masuk?galat=google-batal');
+    // Every level has self sign-up (migration 35); an unknown level opens the plain sign-up screen.
     startTx('state-uji', { level: 'sma' });
     m.rpc.mockResolvedValueOnce({ data: { linked: false }, error: null });
-    expect((await runCallback('code=c&state=state-uji', fresh)).headers.get('location')).toBe('http://localhost:3000/daftar/sma');
+    expect((await runCallback('code=c&state=state-uji', fresh)).headers.get('location')).toBe('http://localhost:3000/daftar?jenjang=sma');
     startTx('state-uji', { level: 'admin' });
     m.rpc.mockResolvedValueOnce({ data: { linked: false }, error: null });
-    expect((await runCallback('code=c&state=state-uji', fresh)).headers.get('location')).toBe('http://localhost:3000/aktivasi/google');
+    expect((await runCallback('code=c&state=state-uji', fresh)).headers.get('location')).toBe('http://localhost:3000/daftar');
   });
 
   function activation(extra: Record<string, unknown> = {}) {
@@ -270,12 +270,13 @@ describe('alur aktivasi Google', async () => {
   });
 });
 
-describe('pendaftaran mandiri SMP dan SMA (migrasi 27 dan 32)', async () => {
-  const { registerSma, registerSmp } = await import('../app/daftar/actions');
+describe('pendaftaran mandiri semua jenjang (migrasi 27, 32, 35)', async () => {
+  const { registerSelf } = await import('../app/daftar/actions');
   const { writeActivation } = await import('../lib/auth/student-session');
   const identity = { id: 'a1', issuer: 'https://accounts.google.com', subject: 'sub-uji', email: 'uji@contoh.example', emailVerified: true, hostedDomain: null, kind: 'personal' as const };
   const form = (fields: Record<string, string>) => { const f = new FormData(); for (const [k, v] of Object.entries(fields)) f.set(k, v); return f; };
-  const run = (f: FormData) => registerSmp(f).then(() => 'tanpa-redirect', (e: Error) => e.message);
+  const runAs = (level: string, f: FormData) => { f.set('jenjang', level); return registerSelf(f).then(() => 'tanpa-redirect', (e: Error) => e.message); };
+  const run = (f: FormData) => runAs('smp', f);
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -285,22 +286,22 @@ describe('pendaftaran mandiri SMP dan SMA (migrasi 27 dan 32)', async () => {
   });
 
   it('tanpa sesi Google yang terverifikasi tidak ada pendaftaran', async () => {
-    expect(await run(form({ grade: '8', city: '3273', setuju: 'on' }))).toBe('redirect:/daftar/smp');
+    expect(await run(form({ grade: '8', city: '3273', setuju: 'on' }))).toBe('redirect:/daftar?jenjang=smp&kelas=8');
     expect(m.rpc).not.toHaveBeenCalled();
   });
 
   it('kelas, kota, dan persetujuan diperiksa sebelum memanggil database', async () => {
     await writeActivation(identity);
     for (const bad of [{ grade: '6', city: '3273', setuju: 'on' }, { grade: '8', city: '32', setuju: 'on' }, { grade: '8', city: '3273' }] as Record<string, string>[]) {
-      expect(await run(form(bad))).toBe('redirect:/daftar/smp?galat=isian');
+      expect(await run(form(bad))).toMatch(/^redirect:\/daftar\?jenjang=smp(&kelas=8)?&galat=isian$/);
     }
     expect(m.rpc).not.toHaveBeenCalled();
   });
 
-  it('mendaftar dengan identitas dari cookie server, lalu menawarkan hubungkan sekolah', async () => {
+  it('mendaftar dengan identitas dari cookie server, lalu ke layar Siap', async () => {
     await writeActivation(identity);
     m.rpc.mockImplementation(async (fn: string) => (fn === 'svc_note_attempt' ? { data: true, error: null } : { data: { ok: true, account_id: '11111111-1111-4111-8111-111111111111' }, error: null }));
-    expect(await run(form({ grade: '8', city: '3273', setuju: 'on', subject: 'sub-palsu' }))).toBe('redirect:/hubungkan-sekolah?baru=1');
+    expect(await run(form({ grade: '8', city: '3273', setuju: 'on', subject: 'sub-palsu' }))).toBe('redirect:/daftar/siap');
     expect(m.rpc).toHaveBeenCalledWith('svc_self_register', expect.objectContaining({ p_level: 'smp', p_subject: 'sub-uji', p_grade: 8, p_city: '3273', p_email_verified: true }));
     expect(m.startSession).toHaveBeenCalledWith('11111111-1111-4111-8111-111111111111');
     expect(m.jar.has('savora_aktivasi')).toBe(false);
@@ -309,20 +310,30 @@ describe('pendaftaran mandiri SMP dan SMA (migrasi 27 dan 32)', async () => {
   it('akun Google yang sudah terdaftar dan batas percobaan memberi pesan tetap', async () => {
     await writeActivation(identity);
     m.rpc.mockImplementation(async (fn: string) => (fn === 'svc_note_attempt' ? { data: true, error: null } : { data: { ok: false, reason: 'identity_already_linked' }, error: null }));
-    expect(await run(form({ grade: '7', city: '3578', setuju: 'on' }))).toBe('redirect:/daftar/smp?galat=identity_already_linked');
+    expect(await run(form({ grade: '7', city: '3578', setuju: 'on' }))).toBe('redirect:/daftar?jenjang=smp&kelas=7&galat=identity_already_linked');
     m.rpc.mockResolvedValue({ data: false, error: null });
-    expect(await run(form({ grade: '7', city: '3578', setuju: 'on' }))).toBe('redirect:/daftar/smp?galat=terlalu-sering');
+    expect(await run(form({ grade: '7', city: '3578', setuju: 'on' }))).toBe('redirect:/daftar?jenjang=smp&kelas=7&galat=terlalu-sering');
     expect(m.startSession).not.toHaveBeenCalled();
   });
 
   it('SMA hanya menerima kelas 10 sampai 12', async () => {
     await writeActivation(identity);
-    const sma = (f: FormData) => registerSma(f).then(() => 'tanpa-redirect', (e: Error) => e.message);
-    expect(await sma(form({ grade: '9', city: '3273', setuju: 'on' }))).toBe('redirect:/daftar/sma?galat=isian');
+    const sma = (f: FormData) => runAs('sma', f);
+    expect(await sma(form({ grade: '9', city: '3273', setuju: 'on' }))).toBe('redirect:/daftar?jenjang=sma&galat=isian');
     expect(m.rpc).not.toHaveBeenCalled();
     m.rpc.mockImplementation(async (fn: string) => (fn === 'svc_note_attempt' ? { data: true, error: null } : { data: { ok: true, account_id: '11111111-1111-4111-8111-111111111111' }, error: null }));
-    expect(await sma(form({ grade: '11', city: '3273', setuju: 'on' }))).toBe('redirect:/hubungkan-sekolah?baru=1');
+    expect(await sma(form({ grade: '11', city: '3273', setuju: 'on' }))).toBe('redirect:/daftar/siap');
     expect(m.rpc).toHaveBeenCalledWith('svc_self_register', expect.objectContaining({ p_level: 'sma', p_grade: 11 }));
+  });
+
+  it('SD juga bisa daftar dengan Google, hanya kelas 1 sampai 6; jenjang lain ditolak', async () => {
+    await writeActivation(identity);
+    expect(await runAs('sd', form({ grade: '7', city: '3273', setuju: 'on' }))).toBe('redirect:/daftar?jenjang=sd&galat=isian');
+    expect(await runAs('admin', form({ grade: '3', city: '3273', setuju: 'on' }))).toBe('redirect:/daftar');
+    expect(m.rpc).not.toHaveBeenCalled();
+    m.rpc.mockImplementation(async (fn: string) => (fn === 'svc_note_attempt' ? { data: true, error: null } : { data: { ok: true, account_id: '11111111-1111-4111-8111-111111111111' }, error: null }));
+    expect(await runAs('sd', form({ grade: '3', city: '3273', setuju: 'on' }))).toBe('redirect:/daftar/siap');
+    expect(m.rpc).toHaveBeenCalledWith('svc_self_register', expect.objectContaining({ p_level: 'sd', p_grade: 3 }));
   });
 });
 

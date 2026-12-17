@@ -31,7 +31,7 @@ export default async function Journal({ searchParams }: { searchParams: Promise<
       <div className={styles.safety} role="note"><span>Jurnal ini tidak dibaca siapa pun, termasuk moderator. Kalau kamu merasa tidak aman atau sangat tertekan, bicaralah dengan orang dewasa tepercaya atau buka <Link href="/sma/app/bantuan">Butuh bantuan</Link>.</span></div>
       <section className={styles.section} aria-labelledby="catatan">
         <div className={styles.sectionHead}><h2 id="catatan">Catatanmu</h2>{notes && notes.length > 0 && <small>{notes.length} catatan</small>}</div>
-        {notes === null ? <StudentEmpty>Catatan belum dapat dimuat. Coba lagi nanti.</StudentEmpty> : notes.length === 0 ? <StudentEmpty>Belum ada catatan. Tulis yang pertama di atas.</StudentEmpty> : (
+        {notes === null ? <StudentEmpty>Catatan belum bisa dibuka sekarang. Coba lagi sebentar, ya.</StudentEmpty> : notes.length === 0 ? <StudentEmpty>Belum ada catatan. Tulis yang pertama di atas.</StudentEmpty> : (
           <ul className={styles.list}>{notes.map((item) => (
             <li key={item.id} className={styles.entry}>
               <p className={styles.when}>{formatDate(item.created_at)}{item.mood ? ` · ${moods[item.mood - 1]}` : ''}</p>

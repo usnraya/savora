@@ -373,3 +373,4 @@
 .greyButton:hover { background: #f1f5f9; filter: none; }
 .quietDivider { margin: 14px 0 2px; color: #6b7a8c; font-size: 12.5px; }
 .quietDivider::before, .quietDivider::after { background: #e5eaf1; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

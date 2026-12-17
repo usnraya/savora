@@ -22,7 +22,7 @@ const messages: Record<string, string> = {
   too_many_children: 'Satu akun orang tua bisa mendaftarkan paling banyak 5 anak.',
   invalid_city: 'Pilih daerah dari daftar.',
   'terlalu-sering': 'Terlalu banyak pendaftaran dari jaringan ini. Coba lagi satu jam lagi.',
-  gagal: 'Layanan sedang bermasalah. Coba lagi sebentar lagi.',
+  gagal: 'Ada yang tersendat di sistem kami. Coba lagi sebentar, ya.',
 };
 
 // SD sign-up without a school code. Children under 13 cannot have their own Google account and need
@@ -34,7 +34,7 @@ export default async function SdSignupPage({ searchParams }: { searchParams: Pro
 
   if (!guardian) {
     return (
-      <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="SD" kicker="Jenjang SD"
+      <AppEntry tone="sd" back="/daftar" backLabel="Kembali" app="SD" kicker="Jenjang SD"
         title="Daftar bersama orang tua" lede="Ajak ayah, ibu, atau walimu. Cuma butuh 2 menit, tanpa kode sekolah.">
         {message && <p className={styles.error} role="alert">{message}</p>}
         <div className={e.card}>
@@ -57,7 +57,7 @@ export default async function SdSignupPage({ searchParams }: { searchParams: Pro
   }
 
   return (
-    <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="SD" kicker="Jenjang SD"
+    <AppEntry tone="sd" back="/daftar" backLabel="Kembali" app="SD" kicker="Jenjang SD"
       title="Sedikit lagi!" lede="Isi bersama anak. Nama dibuat otomatis, tanpa nama asli.">
       <div className={`${e.card} ${sd.card}`}>
         {message && <p className={`${styles.error} ${sd.serverError}`} role="alert">{message}</p>}

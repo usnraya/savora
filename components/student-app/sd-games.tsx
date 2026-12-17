@@ -27,7 +27,7 @@ export function QuickQuiz({ lessons }: { lessons: QuizId[] }) {
   const pool = lessons.map((id) => sdLessons[id]).filter((l) => l && !l.quizIntro);
   const subjects = [...new Set(pool.map((l) => l.subject))];
   const start = () => { setRound(shuffle(pool.flatMap((l) => l.questions)).slice(0, 5)); setCount((c) => c + 1); };
-  if (pool.length === 0) return <p className={styles.notice} role="status">Soal untuk kelasmu belum tersedia. Coba lagi nanti.</p>;
+  if (pool.length === 0) return <p className={styles.notice} role="status">Soal untuk kelasmu sedang disiapkan. Mampir lagi nanti, ya.</p>;
 
   if (!round) {
     return (

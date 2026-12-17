@@ -51,7 +51,7 @@ export default async function Plan({ searchParams }: { searchParams: Promise<{ p
       </section>
       <section className={styles.section} aria-labelledby="daftar">
         <div className={styles.sectionHead}><h2 id="daftar">Tujuanmu</h2>{goals && goals.length > 0 && <small>{active.length} aktif · {done.length} selesai</small>}</div>
-        {goals === null ? <StudentEmpty>Tujuan belum dapat dimuat. Coba lagi nanti.</StudentEmpty> : goals.length === 0 ? <StudentEmpty>Belum ada tujuan. Mulai dari satu langkah kecil.</StudentEmpty> : (
+        {goals === null ? <StudentEmpty>Tujuan belum bisa dibuka sekarang. Coba lagi sebentar, ya.</StudentEmpty> : goals.length === 0 ? <StudentEmpty>Belum ada tujuan. Mulai dari satu langkah kecil.</StudentEmpty> : (
           <ul className={styles.list}>{active.map(item)}{done.map(item)}</ul>
         )}
       </section>

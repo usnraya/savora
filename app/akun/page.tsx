@@ -25,7 +25,7 @@ export default async function AccountPage() {
   if (!supabase) {
     return (
       <AppEntry back="/app" backLabel="Kembali" install={false} title="Akun belum tersedia">
-        <p className={e.tip} role="status">Layanan masuk belum dikonfigurasi. Silakan coba lagi nanti.</p>
+        <p className={e.tip} role="status">Layanan masuk belum siap. Coba lagi sebentar, ya.</p>
       </AppEntry>
     );
   }

@@ -16,11 +16,11 @@ export async function submitSmaQuiz(id: string, picked: number[]): Promise<QuizR
   try {
     await requireRole('student_sma');
     const client = await createSupabaseClient();
-    if (!client) return { ok: false, message: 'Penyimpanan belum tersedia. Coba lagi nanti.' };
+    if (!client) return { ok: false, message: 'Belum bisa menyimpan sekarang. Coba lagi sebentar, ya.' };
     const { data, error } = await client.rpc('submit_sma_quiz', { p_quiz_id: parsed.data.id, p_answers: parsed.data.picked });
     const row = Array.isArray(data) ? data[0] : null;
     if (error || !row || typeof row.score !== 'number' || typeof row.completed !== 'boolean' || typeof row.first_time !== 'boolean') {
-      return { ok: false, message: 'Hasil belum tersimpan. Coba lagi nanti.' };
+      return { ok: false, message: 'Hasilmu belum tersimpan. Coba lagi sebentar, ya.' };
     }
     return { ok: true, score: row.score, completed: row.completed, firstTime: row.first_time, xp: 0, bonus: [], totalXp: null };
   } catch {

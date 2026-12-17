@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { LifeBuoy } from 'lucide-react';
+import { ChevronDown, LifeBuoy } from 'lucide-react';
 import { BottomNav } from './student-bottom-nav';
 import { InboxBell, UnreadProvider } from './unread';
 import { Mark } from '@/components/landing/brand';
@@ -22,7 +22,10 @@ export function StudentShell({ children, type, band }: { children: React.ReactNo
           <main id="konten" tabIndex={-1}>
             <header className={styles.studentHeader}>
               <Link href={base} className={styles.studentBrand} aria-label={`SAVORA ${type.toUpperCase()}, beranda`}>
-                <Mark size={34} /><span>savora<small className={styles.levelBadge}>{type.toUpperCase()}</small></span>
+                <Mark size={34} /><span>savora</span>
+              </Link>
+              <Link href="/jenjang" className={styles.levelSwitch} aria-label={`Jenjang ${type.toUpperCase()}. Ganti jenjang atau kelas`}>
+                {type.toUpperCase()}<ChevronDown size={14} aria-hidden="true" strokeWidth={2.6} />
               </Link>
               <span className={styles.studentTools}>
                 <InboxBell href={`${base}/kabar`} />

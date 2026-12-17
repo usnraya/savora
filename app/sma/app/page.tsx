@@ -42,7 +42,7 @@ export default async function Home() {
           <Link href="/sma/app/eksplorasi" className={styles.levelLink}>{summary.has_profile ? 'Buka' : 'Mulai'} <ChevronRight size={16} aria-hidden="true" /></Link>
         </section>
       )}
-      <StudentNotice>Ini prototipe untuk akun fiktif. Jangan masukkan nama asli, data pribadi, atau kejadian nyata.</StudentNotice>
+      <StudentNotice>Ini prototipe dengan akun contoh. Jangan tulis nama asli, data pribadi, atau kejadian nyata di sini, ya.</StudentNotice>
       <section className={styles.studentSection} aria-labelledby="jelajah"><h2 id="jelajah">Ruang untukmu</h2>
         <div className={`${styles.studentGrid} ${styles.featureGrid}`}>{features.map(({ href, title, text, Icon }) => <Link key={href} href={href} className={styles.studentTile}><span className={styles.studentTileIcon}><Icon size={22} aria-hidden="true" /></span><span><strong>{title}</strong><br /><small>{text}</small></span></Link>)}</div>
         <Link href="/sma/app/sekolah" className={`${styles.studentRow} ${styles.schoolRow}`}><span className={styles.studentRowIcon}><School size={22} aria-hidden="true" /></span><span className={styles.studentRowBody}><strong>Sekolahku</strong><small>Tugas guru, program sekolah, dan layanan BK</small></span><ChevronRight size={20} aria-hidden="true" className={styles.studentRowArrow} /></Link>

@@ -20,11 +20,11 @@ export async function submitSmpQuiz(id: string, picked: number[]): Promise<SmpQu
   try {
     await requireRole('student_smp');
     const client = await createSupabaseClient();
-    if (!client) return { ok: false, message: 'Penyimpanan belum tersedia. Coba lagi nanti.' };
+    if (!client) return { ok: false, message: 'Belum bisa menyimpan sekarang. Coba lagi sebentar, ya.' };
     const { data, error } = await client.rpc('submit_smp_quiz', { p_quiz_id: parsed.data.id, p_answers: parsed.data.picked });
     const row = Array.isArray(data) ? data[0] : null;
     if (error || !row || typeof row.score !== 'number' || typeof row.completed !== 'boolean' || typeof row.xp_awarded !== 'number') {
-      return { ok: false, message: 'Hasil belum tersimpan. Coba lagi nanti.' };
+      return { ok: false, message: 'Hasilmu belum tersimpan. Coba lagi sebentar, ya.' };
     }
     // Challenges this result completes are claimed right away, so the student never has to collect them.
     const bonus: { title: string; xp: number }[] = [];

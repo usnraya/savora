@@ -5,24 +5,25 @@ import { z } from 'zod';
 import { underSignupLimit } from '@/lib/auth/signup-limit';
 import { clearActivation, readActivation, startStudentSession } from '@/lib/auth/student-session';
 import { cities } from '@/lib/regions';
+import { gradesFor, isLevel, type Level } from '@/lib/auth/levels';
 import { createAdminClient } from '@/lib/supabase/admin';
 
 const reasons = new Set(['identity_already_linked', 'email_unverified', 'invalid_grade', 'invalid_city', 'terlalu-sering']);
-const grades = { smp: ['7', '8', '9'], sma: ['10', '11', '12'] } as const;
 const city = z.enum(cities.map((c) => c.code) as [string, ...string[]]);
 
-// SMP and SMA self sign-up. Only a Google identity verified by our server in the last 15 minutes
-// (signed activation cookie) can register; grade and city are the only other inputs. No school code.
-async function register(level: 'smp' | 'sma', formData: FormData) {
-  const page = `/daftar/${level}`;
+// Self sign-up for every level. Only a Google identity verified by our server in the last 15 minutes
+// (signed activation cookie) can register; level, grade and city are the only other inputs. No school code.
+async function register(level: Level, formData: FormData) {
+  const rawGrade = formData.get('grade');
+  const page = `/daftar?jenjang=${level}${typeof rawGrade === 'string' && gradesFor[level].includes(rawGrade) ? `&kelas=${rawGrade}` : ''}`;
   function fail(reason: string): never {
-    redirect(`${page}?galat=${reasons.has(reason) ? reason : 'gagal'}`);
+    redirect(`${page}&galat=${reasons.has(reason) ? reason : 'gagal'}`);
   }
   const activation = await readActivation();
   if (!activation) redirect(page);
-  const parsed = z.object({ grade: z.enum(grades[level]), city, setuju: z.literal('on') })
+  const parsed = z.object({ grade: z.enum(gradesFor[level] as [string, ...string[]]), city, setuju: z.literal('on') })
     .safeParse({ grade: formData.get('grade'), city: formData.get('city'), setuju: formData.get('setuju') });
-  if (!parsed.success) redirect(`${page}?galat=isian`);
+  if (!parsed.success) redirect(`${page}&galat=isian`);
   const admin = createAdminClient();
   if (!admin) fail('gagal');
   if (!(await underSignupLimit())) fail('terlalu-sering');
@@ -36,9 +37,12 @@ async function register(level: 'smp' | 'sma', formData: FormData) {
   if (error || !result.ok || !result.account_id) fail(error ? 'gagal' : result.reason ?? 'gagal');
   await clearActivation();
   if (!(await startStudentSession(result.account_id))) redirect('/masuk?galat=masuk-ulang');
-  // Optional next step: link a school now or later.
-  redirect('/hubungkan-sekolah?baru=1');
+  // Step 3: the account is ready. Linking a school is offered there and can wait.
+  redirect('/daftar/siap');
 }
 
-export async function registerSmp(formData: FormData) { return register('smp', formData); }
-export async function registerSma(formData: FormData) { return register('sma', formData); }
+export async function registerSelf(formData: FormData) {
+  const level = formData.get('jenjang');
+  if (!isLevel(level)) redirect('/daftar');
+  return register(level, formData);
+}

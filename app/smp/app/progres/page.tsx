@@ -22,7 +22,7 @@ export default async function Progress({ searchParams }: { searchParams: Promise
     <>
       <StudentTitle title="Progres dan tantangan" back="/smp/app" subtitle="Level, tantangan, badge, dan rank kelasmu." />
       <StudentFlash code={pesan} />
-      {!progress ? <StudentEmpty>Progres belum dapat dimuat. Pastikan mode demo aktif, lalu coba lagi.</StudentEmpty> : (
+      {!progress ? <StudentEmpty>Progresmu belum bisa dibuka sekarang. Coba lagi sebentar, ya.</StudentEmpty> : (
         <>
           <section className={styles.studentCard} aria-labelledby="level"><h2 id="level">Level {progress.level} · {smpLevelTitle(progress.level)}</h2>
             <p><strong>{progress.total_xp} XP</strong>{progress.next_level_xp !== null && ` · ${progress.next_level_xp - progress.total_xp} XP lagi ke level berikutnya`}</p>

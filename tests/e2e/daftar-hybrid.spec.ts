@@ -10,13 +10,13 @@ function seal(payload: Record<string, unknown>, ttl: number) {
   return `${body}.${createHmac('sha256', secret).update(body).digest('base64url')}`;
 }
 
-test('daftar SD dimulai dari orang tua, tanpa kode sekolah', async ({ page }) => {
-  await page.goto('/masuk?jenjang=sd');
-  await page.getByRole('link', { name: 'Daftar bersama orang tua' }).click();
+test('anak SD tanpa Google bisa didaftarkan orang tua, tanpa kode sekolah', async ({ page }) => {
+  await page.goto('/daftar');
+  await page.getByRole('link', { name: /^Belum punya akun Google/ }).click();
   await expect(page).toHaveURL('/daftar/sd');
   await expect(page.getByRole('heading', { level: 1, name: 'Daftar bersama orang tua' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Orang tua: lanjut dengan Google' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Kembali' })).toHaveAttribute('href', '/masuk?jenjang=sd');
+  await expect(page.getByRole('link', { name: 'Kembali' })).toHaveAttribute('href', '/daftar');
 });
 
 test('dengan Google orang tua: pilih kelas, daerah, PIN, dan persetujuan', async ({ page, context, baseURL }) => {
@@ -48,8 +48,9 @@ test('halaman orang tua meminta Google dulu', async ({ page }) => {
 
 test('daftar SMA tanpa kode juga tersedia', async ({ page }) => {
   await page.goto('/daftar/sma');
-  await expect(page.getByRole('heading', { level: 1, name: 'Daftar sebagai siswa SMA' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Lanjut dengan Google' })).toBeVisible();
+  await expect(page).toHaveURL('/daftar?jenjang=sma');
+  await expect(page.getByRole('heading', { level: 1, name: 'Yuk, bikin akunmu' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Lanjut pakai Google' })).toBeVisible();
 });
 
 test('hubungkan sekolah tanpa sesi mengarahkan untuk masuk dulu', async ({ page }) => {
@@ -58,8 +59,8 @@ test('hubungkan sekolah tanpa sesi mengarahkan untuk masuk dulu', async ({ page 
   await expect(page.getByText('Masuk dulu ke akun SAVORA-mu')).toBeVisible();
 });
 
-test('pilihan jenjang tetap terbaca dan tidak melebar', async ({ page }) => {
+test('layar masuk tetap terbaca dan tidak melebar', async ({ page }) => {
   await page.goto('/app');
-  for (const level of ['SD', 'SMP', 'SMA']) await expect(page.getByRole('link', { name: new RegExp(`^${level}`) })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Selamat datang di SAVORA' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

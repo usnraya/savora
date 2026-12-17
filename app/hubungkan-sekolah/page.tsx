@@ -32,7 +32,7 @@ const errors: Record<string, string> = {
   'sandi-lemah': 'Kata sandi minimal 10 karakter dan tidak memuat nama penggunamu.',
   'sandi-beda': 'Kedua kata sandi belum sama. Ketik ulang, ya.',
   'terlalu-sering': 'Terlalu banyak percobaan. Tunggu 15 menit lalu coba lagi.',
-  gagal: 'Layanan sedang bermasalah. Coba lagi sebentar lagi.',
+  gagal: 'Ada yang tersendat di sistem kami. Coba lagi sebentar, ya.',
 };
 type Level = 'sd' | 'smp' | 'sma';
 const levelOf = (roles: string[]): Level | undefined =>

@@ -34,7 +34,8 @@ test('halaman App hanya menautkan bantuan, bukan halaman website atau portal', a
   for (const path of ['/app', '/masuk?jenjang=sd', '/masuk?jenjang=smp', '/aktivasi', '/pulihkan', '/masuk/kartu', '/pasang']) {
     await page.goto(path);
     // Sign-in pages offer safety help once, inside the help list, instead of a second footer link.
-    const help = path.startsWith('/masuk?') ? page.getByRole('link', { name: /^Merasa tidak aman\?/ }) : page.getByRole('link', { name: 'Butuh bantuan?' });
+    const help = path === '/app' ? page.getByRole('link', { name: 'Ada yang bingung? Tanya di sini' })
+      : path.startsWith('/masuk?') ? page.getByRole('link', { name: 'Merasa tidak aman?' }) : page.getByRole('link', { name: 'Butuh bantuan?' });
     await expect(help).toHaveAttribute('href', '/bantuan?dari=app');
     await expect(page.locator('a[href^="/persiapan"], a[href^="/orang-tua"], a[href^="/portal"], a[href*="untuk=staf"]')).toHaveCount(0);
   }

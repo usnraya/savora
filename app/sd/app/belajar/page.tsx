@@ -52,7 +52,7 @@ export default async function Learn() {
         </div>
       </section>
 
-      {all.length === 0 && <p className={styles.meta} role="status">Materi untuk kelasmu belum tersedia. Coba lagi nanti.</p>}
+      {all.length === 0 && <p className={styles.meta} role="status">Materi untuk kelasmu sedang disiapkan. Mampir lagi nanti, ya.</p>}
 
       {next ? (
         <section className={styles.section} aria-labelledby="lanjut">

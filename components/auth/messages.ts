@@ -12,7 +12,7 @@ export const activationMessages: Record<string, string> = {
   'pin-lemah': 'PIN harus 6 angka dan tidak boleh angka yang sama atau berurutan (misalnya 111111 atau 123456).',
   'pin-beda': 'Kedua PIN belum sama. Ketik ulang, ya.',
   pendamping: 'Langkah ini harus ditemani orang tua. Centang kotaknya dulu, ya.',
-  gagal: 'Layanan sedang bermasalah. Coba lagi sebentar lagi.',
+  gagal: 'Ada yang tersendat di sistem kami. Coba lagi sebentar, ya.',
 };
 
 export function activationMessage(code?: string) {

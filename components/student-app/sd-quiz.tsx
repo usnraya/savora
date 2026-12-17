@@ -53,7 +53,7 @@ export function SdQuiz({ questions, saveAs, backHref, backLabel, onRestart }: {
   async function save(id: QuizId) {
     setSaving(true);
     try { setSaved(await submitQuiz(id, answers)); }
-    catch { setSaved({ ok: false, message: 'Hasil belum tersimpan. Coba lagi nanti.' }); }
+    catch { setSaved({ ok: false, message: 'Hasilmu belum tersimpan. Coba lagi sebentar, ya.' }); }
     finally { setSaving(false); }
   }
 

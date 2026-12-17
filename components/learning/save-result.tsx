@@ -13,7 +13,7 @@ export function SaveResult({ id, answers }: { id: QuizId; answers: number[] }) {
   async function save() {
     setPending(true);
     try { setResult(await submitQuiz(id, answers)); }
-    catch { setResult({ ok: false, message: 'Hasil belum tersimpan. Coba lagi nanti.' }); }
+    catch { setResult({ ok: false, message: 'Hasilmu belum tersimpan. Coba lagi sebentar, ya.' }); }
     finally { setPending(false); }
   }
 

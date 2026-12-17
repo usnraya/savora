@@ -27,7 +27,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
       <p className="mt-4 rounded-xl bg-[#EAF4FF] p-4 leading-7">Prototipe untuk akun fiktif. Jangan masukkan data pribadi atau cerita nyata.</p>
       {flash && <p role={flash.tone === 'error' ? 'alert' : 'status'} className="mt-4 rounded-xl border border-[#B8C7D8] bg-white p-4">{flash.text}</p>}
       {!progress ? (
-        <p role="alert" className="mt-6 rounded-2xl border border-[#E2E8F0] bg-white p-6">Progres belum dapat dimuat. Pastikan mode demo sudah aktif, lalu coba lagi.</p>
+        <p role="alert" className="mt-6 rounded-2xl border border-[#E2E8F0] bg-white p-6">Progresmu belum bisa dibuka sekarang. Coba lagi sebentar, ya.</p>
       ) : (
         <>
           <section className="mt-6 rounded-2xl border border-[#E2E8F0] bg-white p-6" aria-labelledby="level">

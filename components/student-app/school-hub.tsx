@@ -24,7 +24,7 @@ export async function SchoolHub({ client, level, pesan }: { client: SupabaseClie
   const hub = result.ok ? result.data : null;
 
   if (!hub) {
-    return (<><StudentTitle title="Sekolahku" back={home} /><p className={styles.studentEmpty}>Sekolahku belum dapat dimuat. Coba lagi nanti.</p></>);
+    return (<><StudentTitle title="Sekolahku" back={home} /><p className={styles.studentEmpty}>Sekolahku belum bisa dibuka sekarang. Coba lagi sebentar, ya.</p></>);
   }
   if (!hub.linked) {
     return (

@@ -53,18 +53,11 @@
 .levelText small { color: #52647a; font-size: 14px; }
 .levelGo { flex: none; color: #8aa0b8; }
 /* Pastel level cards: tinted card, mid-tone badge with dark text (contrast ≥ 5.5:1). */
-.level_sd { background: #eef5ff; border-color: #c6dbf8; }
-.level_sd:hover { border-color: #92b9ef; }
-.level_sd .levelBadge { background: linear-gradient(145deg, #b9d6fb, #94bdf4); color: #123e7a; }
-.level_sd .levelGo { color: #3f6fae; }
-.level_smp { background: #f4f0ff; border-color: #dbd0fa; }
-.level_smp:hover { border-color: #b6a3f0; }
-.level_smp .levelBadge { background: linear-gradient(145deg, #d4c8f8, #b9a6f1); color: #3b2390; }
-.level_smp .levelGo { color: #6a52b8; }
-.level_sma { background: #ebf8f2; border-color: #bfe7d6; }
-.level_sma:hover { border-color: #8fd3b8; }
-.level_sma .levelBadge { background: linear-gradient(145deg, #b2e5d2, #8fd6bc); color: #0b5240; }
-.level_sma .levelGo { color: #2a7d63; }
+.level_sd, .level_smp, .level_sma { background: #fff; border-color: #d6e4f7; }
+.level_sd:hover, .level_smp:hover, .level_sma:hover { border-color: #92b9ef; background: #f5f9ff; }
+.level_sd .levelBadge, .level_smp .levelBadge, .level_sma .levelBadge { background: #e8f0fe; color: #1e5be0; }
+.level_sd .levelGo, .level_smp .levelGo, .level_sma .levelGo { color: #1e5be0; }
+.level[aria-current='true'] { border-color: #1e5be0; box-shadow: 0 0 0 2px #1e5be0 inset; }
 
 /* Secondary actions */
 .rows ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
