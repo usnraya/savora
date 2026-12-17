@@ -27,7 +27,7 @@ export async function ReportProgressView({ type, params, searchParams }: { type:
       <StudentFlash code={pesan} />
       <p><span className={styles.studentBadge}>{label(caseStatuses, item.status)}</span></p>
       <p className={styles.studentNotice}>Di sini kamu hanya melihat status dan pesan untukmu. Catatan internal tidak ditampilkan.</p>
-      {!steps || steps.length === 0 ? <StudentEmpty>Belum ada pembaruan.</StudentEmpty> : <ol className={styles.studentTimeline}>{steps.map((step, index) => <li key={index}><strong>{label(caseStatuses, step.status)}</strong><p style={{ color: '#52647a' }}>{formatDate(step.occurred_at)}</p><p>{step.message}</p></li>)}</ol>}
+      {!steps || steps.length === 0 ? <StudentEmpty>Belum ada pembaruan.</StudentEmpty> : <ol className={styles.studentTimeline}>{steps.map((step, index) => <li key={index}><strong>{label(caseStatuses, step.status)}</strong><p className={styles.muted}>{formatDate(step.occurred_at)}</p><p>{step.message}</p></li>)}</ol>}
       <section className={styles.studentSection} aria-labelledby="sambil"><h2 id="sambil">Sambil menunggu</h2>
         <ul className={styles.studentList}>
           <li><Row href={`${base}/bantuan/orang-tepercaya`} icon={<LifeBuoy size={22} aria-hidden="true" />} title="Bicara dengan orang tepercaya" text="Kamu tidak harus menunggu laporan diproses untuk minta bantuan." /></li>

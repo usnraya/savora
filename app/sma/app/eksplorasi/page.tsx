@@ -20,7 +20,7 @@ export default async function Explore() {
         <li><Row href="/sma/app/eksplorasi/rencana" icon={<Target size={22} aria-hidden="true" />} title="3. Rencana masa depan" text="Tujuan kecil dan persiapan kampus atau beasiswa." badge={goals} /></li>
         <li><Row href="/sma/app/eksplorasi/refleksi" icon={<BookHeart size={22} aria-hidden="true" />} title="Jurnal refleksi" text="Catatan pribadi singkat tentang harimu." badge={summary ? `${summary.reflections} catatan` : undefined} /></li>
       </ol>
-      <p style={{ margin: '14px 2px 0', color: '#52647a', fontSize: 12, lineHeight: 1.55 }}>Alat ini membantu refleksi diri, bukan tes psikologi atau saran resmi.</p>
+      <p className={styles.muted} style={{ marginTop: 14 }}>Alat ini membantu refleksi diri, bukan tes psikologi atau saran resmi.</p>
     </>
   );
 }

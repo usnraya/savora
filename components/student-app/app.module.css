@@ -985,3 +985,8 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .studentStage .feedbackOk { border: 1px solid #86efac; background: #f0fdf4; color: #14532d; }
 .studentStage .feedbackNo { border: 1px solid #fecaca; background: #fff1f2; color: #7f1d1d; }
 .studentStage .quizResult h2, .studentStage .gameStart h2 { font-family: Poppins, 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 700; }
+
+/* Desktop side menu: same readable label size on every level */
+@media (min-width: 1024px) {
+  .studentStage .phone .studentNav a { font-size: 15px; font-weight: 600; }
+}
