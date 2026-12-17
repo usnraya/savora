@@ -1,0 +1,112 @@
+import Link from 'next/link';
+import { ChevronDown, ChevronUp, Crown } from 'lucide-react';
+import { setRankVisibility } from '@/app/rank/actions';
+import { AnimalAvatar, type Avatar } from './animal-avatar';
+import styles from './app.module.css';
+
+export type Scope = 'kota' | 'provinsi' | 'nasional';
+type Row = { rank: number; pseudonym: string; avatar: Avatar; xp: number; me: boolean };
+export type RankData = {
+  scope: Scope; level: 'sd' | 'smp' | 'sma'; grade: number; region: string | null; hidden: boolean; my_name: string | null; total: number;
+  rows: Row[]; me: { rank: number; xp: number } | null;
+};
+
+export const scopes: { id: Scope; label: string }[] = [{ id: 'kota', label: 'Kota' }, { id: 'provinsi', label: 'Provinsi' }, { id: 'nasional', label: 'Nasional' }];
+
+// Class rank from learning XP: same level and grade only, pseudonyms only.
+const LIMIT = 10;
+
+export function RankList({ data, base, back, expanded = false }: { data: RankData | null; base: string; back: '/sd/app/prestasi?tab=rank' | '/smp/app/progres'; expanded?: boolean }) {
+  if (!data) return <p className={styles.notice} role="status">Rank belum dapat dimuat. Coba lagi nanti.</p>;
+  const sep = base.includes('?') ? '&' : '?';
+  const mine = data.rows.find((r) => r.me);
+  const podium = [data.rows[1], data.rows[0], data.rows[2]].filter(Boolean) as Row[];
+  const shown = expanded ? data.rows : data.rows.slice(0, LIMIT);
+  const rest = shown.slice(3);
+  // Collapsed list: keep the student's own row visible below the top 10.
+  const mineBelow = !expanded && mine && mine.rank > LIMIT ? mine : null;
+  const scopeHref = `${base}${sep}wilayah=${data.scope}`;
+  const where = data.region ?? 'wilayahmu';
+
+  return (
+    <section className={styles.rank} aria-labelledby="rank-judul">
+      <h2 id="rank-judul" className={styles.sr}>Rank kelas {data.grade}</h2>
+      <nav className={styles.rankScopes} aria-label="Wilayah rank">
+        {scopes.map((s) => <Link key={s.id} href={`${base}${sep}wilayah=${s.id}`} aria-current={s.id === data.scope ? 'page' : undefined}>{s.label}</Link>)}
+      </nav>
+
+      <div className={styles.rankHero} aria-live="polite">
+        {data.me && !data.hidden ? (
+          <>
+            <span className={styles.rankHeroNo}><small>Peringkat</small>#{data.me.rank}</span>
+            <span className={styles.rankHeroBody}>
+              <strong>{mine && <AnimalAvatar avatar={mine.avatar} size={30} />} {data.my_name}</strong>
+              <span>di {where} · {data.me.xp} XP</span>
+              <small>dari {data.total} pemain kelas {data.grade}</small>
+            </span>
+          </>
+        ) : (
+          <span className={styles.rankHeroBody}>
+            <strong>{data.hidden ? 'Kamu sedang disembunyikan' : 'Kamu belum punya peringkat'}</strong>
+            <span>{data.hidden ? 'Tekan “Tampilkan aku di Rank” di bawah.' : 'Selesaikan kuis di Belajar untuk dapat XP.'}</span>
+          </span>
+        )}
+      </div>
+
+      {data.rows.length === 0 ? (
+        <p className={styles.empty}>{data.region ? 'Belum ada pemain di sini.' : 'Wilayah sekolahmu belum terdaftar. Coba Nasional.'}</p>
+      ) : (
+        <>
+          <ol className={styles.podium} aria-label="Tiga besar">
+            {podium.map((r) => (
+              <li key={r.rank} className={`${styles.podiumItem} ${styles[`podium${r.rank}`]} ${r.me ? styles.podiumMe : ''}`}>
+                {r.rank === 1 && <Crown className={styles.crown} size={26} aria-hidden="true" />}
+                <AnimalAvatar avatar={r.avatar} size={r.rank === 1 ? 64 : 52} />
+                <strong>{r.pseudonym}{r.me && <small> (kamu)</small>}</strong>
+                <span>{r.xp} XP</span>
+                <b className={styles.podiumStep}>{r.rank}</b>
+              </li>
+            ))}
+          </ol>
+          {rest.length > 0 && (
+            <ol className={styles.rankRows} start={4}>
+              {rest.map((r) => (
+                <li key={r.rank} className={r.me ? styles.rankMe : undefined}>
+                  <span className={styles.rankNo}>{r.rank}</span>
+                  <AnimalAvatar avatar={r.avatar} size={34} />
+                  <span className={styles.rankWho}>{r.pseudonym}{r.me && <small> (kamu)</small>}</span>
+                  <b>{r.xp} XP</b>
+                </li>
+              ))}
+            </ol>
+          )}
+          {mineBelow && (
+            <ol className={styles.rankRows} start={mineBelow.rank} aria-label="Posisimu">
+              <li className={styles.rankMe}>
+                <span className={styles.rankNo}>{mineBelow.rank}</span>
+                <AnimalAvatar avatar={mineBelow.avatar} size={34} />
+                <span className={styles.rankWho}>{mineBelow.pseudonym}<small> (kamu)</small></span>
+                <b>{mineBelow.xp} XP</b>
+              </li>
+            </ol>
+          )}
+          {data.rows.length > LIMIT && (
+            expanded
+              ? <Link href={scopeHref} className={styles.rankMore}><ChevronUp size={18} aria-hidden="true" /> Tampilkan lebih sedikit</Link>
+              : <Link href={`${scopeHref}&lihat=semua`} className={styles.rankMore}><ChevronDown size={18} aria-hidden="true" /> Lihat lebih banyak</Link>
+          )}
+        </>
+      )}
+
+      <p className={styles.rankHide}>Hanya nama samaran yang tampil. Pemain lain di prototipe ini adalah akun contoh fiktif.</p>
+      {data.hidden && (
+        // Only for students who hid themselves earlier, so they can come back.
+        <form action={setRankVisibility}>
+          <input type="hidden" name="back" value={back} />
+          <input type="hidden" name="visible" value="ya" />
+          <button type="submit" className={styles.linkBtn}>Tampilkan aku di Rank</button>
+        </form>
+      )}
+    </section>
+  );
+}

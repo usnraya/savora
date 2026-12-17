@@ -1,0 +1,51 @@
+{
+  "name": "a-safer-generation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:race": "node scripts/test-activation-race.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@supabase/ssr": "latest",
+    "@supabase/supabase-js": "latest",
+    "jsqr": "^1.4.0",
+    "lucide-react": "latest",
+    "next": "latest",
+    "qrcode": "^1.5.4",
+    "react": "latest",
+    "react-dom": "latest",
+    "web-push": "^4.0.0",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@tailwindcss/postcss": "latest",
+    "@testing-library/react": "latest",
+    "@types/node": "latest",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/web-push": "^3.6.4",
+    "eslint": "latest",
+    "eslint-config-next": "latest",
+    "supabase": "^3.6.0",
+    "tailwindcss": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}

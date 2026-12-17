@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#245EA8">
+<title>Tidak ada koneksi — SAVORA</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    background: linear-gradient(160deg, #2f7be0, #245ea8); color: #172b4d; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { width: min(100%, 420px); padding: 32px 24px; border-radius: 28px; background: #fff; text-align: center; box-shadow: 0 24px 60px -24px rgb(0 0 0 / .45); }
+  img { width: 72px; height: 72px; border-radius: 20px; }
+  h1 { margin: 16px 0 8px; font-size: 24px; line-height: 1.25; }
+  p { margin: 0 0 24px; color: #52647a; line-height: 1.6; }
+  button { width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: #245ea8; color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  button:hover { background: #194d8d; }
+  button:focus-visible { outline: 3px solid #ffc93c; outline-offset: 3px; }
+  small { display: block; margin-top: 16px; color: #7a8ca1; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/savora-192.png" alt="">
+  <h1>Kamu sedang offline</h1>
+  <p>SAVORA butuh internet untuk membuka halaman ini. Periksa Wi-Fi atau data seluler, lalu coba lagi.</p>
+  <button type="button" onclick="location.reload()">Coba lagi</button>
+  <small>Jika kamu sedang dalam bahaya, minta tolong orang dewasa yang kamu percaya di dekatmu.</small>
+</main>
+</body>
+</html>

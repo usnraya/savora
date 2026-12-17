@@ -1,0 +1,84 @@
+import { expect, test, type Page } from '@playwright/test';
+import { doorFor, signIn } from './helpers/sign-in';
+
+const sections = ['dashboard', 'kasus', 'verifikasi', 'pelajar', 'tindak-lanjut', 'rujukan', 'edukasi', 'analitik', 'tim', 'audit', 'pengaturan'];
+const planned = ['verifikasi', 'pelajar', 'edukasi', 'analitik', 'tim', 'audit', 'pengaturan'];
+
+for (const section of sections) {
+  test(`/sekolah/${section} menolak tamu`, async ({ page }) => {
+    await page.goto(`/sekolah/${section}`);
+    await expect(page).toHaveURL('/portal');
+  });
+}
+
+test('/sekolah/kasus/id menolak tamu', async ({ page }) => {
+  await page.goto('/sekolah/kasus/11111111-1111-4111-8111-111111111111');
+  await expect(page).toHaveURL('/portal');
+});
+
+async function masuk(page: Page, who: 'GURU_BK' | 'SISWA_SMP') {
+  await signIn(page, doorFor(who), process.env[`DEMO_${who}_EMAIL`] ?? '', process.env[`DEMO_${who}_PASSWORD`] ?? '');
+  await page.waitForURL((url) => !url.pathname.startsWith('/login') && !url.pathname.startsWith('/masuk'), { timeout: 60_000 });
+}
+
+test.describe('School Protection Center', () => {
+  test.skip(!process.env.DEMO_GURU_BK_EMAIL, 'Akun demo sekolah belum disiapkan.');
+  test.setTimeout(120_000);
+
+  test('dashboard dan semua modul pada 1440px dan 390px tanpa gulir horizontal', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await masuk(page, 'GURU_BK');
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const section of sections) {
+        const response = await page.goto(`/sekolah/${section}`);
+        expect(response?.status(), `${section} @ ${width}`).toBe(200);
+        const navigation = page.getByRole('navigation', { name: 'Navigasi sekolah' });
+        await expect(navigation).toBeVisible();
+        await expect(navigation.locator('a[aria-current="page"]')).toHaveCount(1);
+        await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute('href', `/sekolah/${section}`);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${section} @ ${width}`).toBe(true);
+        if (planned.includes(section)) await expect(page.getByText(/Semua data di halaman ini fiktif/)).toBeVisible();
+      }
+    }
+  });
+
+  test('daftar hanya kasus ditugaskan; detail dari server, penyaringan dan 404', async ({ page }) => {
+    await masuk(page, 'GURU_BK');
+    await page.goto('/sekolah/kasus');
+    await expect(page.getByRole('heading', { name: 'Laporan yang ditugaskan' })).toBeVisible();
+    const link = page.getByRole('link', { name: 'Buka kasus' }).first();
+    const count = await link.count();
+    if (count) {
+      await link.click();
+      await expect(page.getByText('Hanya informasi yang dapat diakses')).toBeVisible();
+      await expect(page.getByText(/Identitas pelapor:/)).toHaveCount(0);
+    }
+    await page.goto('/sekolah/kasus?tab=perlu-tindakan');
+    await expect(page.getByRole('link', { name: 'Perlu tindakan', exact: true })).toHaveAttribute('aria-current', 'page');
+    const missing = await page.goto('/sekolah/kasus/11111111-1111-4111-8111-111111111111');
+    expect(missing?.status()).toBe(404);
+  });
+
+  test('simulasi verifikasi dan filter hanya berlaku sementara', async ({ page }) => {
+    await masuk(page, 'GURU_BK');
+    await page.goto('/sekolah/verifikasi');
+    await page.getByRole('button', { name: 'Simulasikan persetujuan' }).first().click();
+    await expect(page.getByText('Disetujui dalam simulasi')).toBeVisible();
+    await page.reload();
+    await expect(page.getByText('Disetujui dalam simulasi')).toHaveCount(0);
+    await page.goto('/sekolah/pelajar');
+    await page.getByLabel('Filter jenjang').selectOption('SMA');
+    await expect(page.getByText('Pelajar contoh C')).toBeVisible();
+    await expect(page.getByText('Pelajar contoh A')).toHaveCount(0);
+    await page.goto('/sekolah/rujukan');
+    await expect(page.getByRole('heading', { name: 'Direktori mitra simulasi' })).toBeVisible();
+    await expect(page.getByText(/Alamat tidak aktif/)).toBeVisible();
+  });
+
+  test('akun SMP tidak dapat membuka ruang sekolah', async ({ page }) => {
+    await masuk(page, 'SISWA_SMP');
+    await page.goto('/sekolah/dashboard');
+    await expect(page).toHaveURL('/akses-ditolak');
+  });
+});

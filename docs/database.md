@@ -1,0 +1,27 @@
+# Database prototipe
+
+**Peringatan:** seluruh akses klien ke cerita dan fungsi kasus telah dinonaktifkan. Migrasi awal hanyalah rancangan yang belum diverifikasi; migrasi lanjutan mencabut akses jika migrasi awal pernah diterapkan. Isolasi antar-institusi, konflik kepentingan rujukan independen, dan pembatasan demonstrasi belum memadai. Jangan aktifkan kembali sebelum rancangan diperbaiki dan diuji dengan identitas terpisah. Deskripsi alur di bawah adalah rancangan, bukan kemampuan yang aktif. Tes SQL alur lama juga belum diperbarui setelah lockdown dan tidak boleh dianggap lulus.
+
+Lima migrasi sampai `20261214000004_role_authorization.sql` telah diterapkan pada proyek yang ditetapkan untuk demo. Endpoint Auth merespons; fungsi laporan dan XP telah diperiksa tidak dapat dieksekusi oleh authenticated, sedangkan fungsi pembacaan peran tersedia. Tes SQL dan RLS lintas identitas belum dijalankan. Hanya gunakan data fiktif; jangan masukkan identitas atau rincian nyata. Ini bukan layanan perlindungan atau respons darurat.
+
+## Fondasi penugasan baru — belum diverifikasi
+
+Migrasi `supabase/migrations/20261214000002_assignment_foundation.sql` menambahkan institusi, afiliasi dan clearance independen yang hanya diprovisi operator tepercaya. Kasus yang ditugaskan harus memiliki institusi; petugas sekolah harus berafiliasi dengan institusi tersebut. Akses independen memerlukan clearance per kasus, peran independen, tanpa peran sekolah, bukan pelapor, dan tanpa afiliasi bersama dengan institusi kasus maupun pelapor. Akses diperiksa ulang saat fungsi dipanggil. Institusi kasus harus ditetapkan berdasarkan sumber tepercaya; skema belum membuktikan hubungan tersebut. Data afiliasi yang tidak lengkap atau konflik lain tidak terdeteksi. Penugasan independen yang berkonflik masih dapat disimpan, tetapi ditolak saat pemeriksaan akses.
+
+Constraint baru ditandai `NOT VALID`: baris lama tidak diperiksa atau diperbaiki otomatis, tetapi penulisan baru tetap diperiksa. Inventarisasi dan perbaikan data lama serta validasi constraint memerlukan rencana terpisah. Tidak ada backfill. Fungsi sensitif tetap dicabut; migrasi ini bukan izin untuk mengaktifkannya. Perubahan afiliasi atau clearance bersamaan dengan permintaan, proses operasional tepercaya, akses pelapor, audit dan safeguarding masih perlu dirancang serta diuji independen.
+
+`supabase/tests/assignment_foundation.sql` berisi tes constraint dan pemeriksaan akses transaksional untuk database Supabase lokal sekali pakai. Tes ini dan migrasi belum dijalankan; tidak ada database yang diubah. Jalankan hanya setelah peninjauan, sebagai pengguna SQL tepercaya pada database lokal sekali pakai, bersama tes lockdown dan tes identitas/RLS menyeluruh. Bukan bukti kesiapan produksi.
+
+## Asumsi dan akses
+
+- Operator tepercaya, bukan klien atau metadata JWT, membuat keanggotaan di `private.memberships` dan profil siswa di `private.student_profiles`, serta menetapkan institusi, afiliasi, clearance dan `cases.assigned_to`. Petugas harus memiliki peran yang cocok dengan rute kasus. Pencabutan peran berlaku pada pemeriksaan berikutnya. Afiliasi sekolah yang dirujuk penugasan tidak dapat dihapus sebelum penugasan dihapus atau diubah; rancang proses pencabutan yang aman. Operator bertanggung jawab memverifikasi kelayakan dan konflik kepentingan.
+- Akses sosial memerlukan peran siswa, usia minimal 13 tahun **dan** kelas 7–12, berdasarkan data profil tepercaya. Pelaporan tersedia bagi seluruh peran siswa. Ini aturan prototipe, bukan verifikasi usia atau nasihat hukum.
+- Cerita menunggu moderasi manusia. Siswa yang memenuhi syarat melihat cerita disetujui serta cerita sendiri; moderator melihat antrean. Identitas penulis tidak tersedia melalui API cerita, tetapi isi bebas dapat mengungkap identitas. Moderasi tidak menjamin anonimitas atau keamanan konten.
+- `submit_report` membuat laporan dan kasus secara atomik. Rute `independent` tidak dapat dialihkan ke petugas sekolah melalui penugasan sekolah; petugas independen harus ditetapkan operator. Rute tidak mengirim notifikasi atau menjamin penanganan.
+- `my_assigned_cases` hanya menampilkan kasus yang ditugaskan kepada petugas dengan peran rute aktif. `update_case` hanya mengizinkan transisi `new` → `in_progress` → `closed`; riwayat dibuat atomik. Teks pembaruan opsional sengaja terlihat oleh pelapor; petugas harus memastikan isinya aman. `my_report_updates` hanya menampilkan pembaruan yang diizinkan milik pelapor. Semua status dan riwayat tetap tersimpan privat.
+
+RLS menolak akses tabel privat secara default. Fungsi `security definer` adalah batas akses; pemilik migrasi harus tepercaya, schema `private` tidak boleh diekspos oleh API, dan service role melewati RLS. Jangan memberi klien hak langsung atas tabel atau fungsi tambahan. Tidak ada antarmuka operator, organisasi, eskalasi, retensi, penghapusan, audit moderasi, pembatasan laju, atau verifikasi isi; tambahkan sebelum penggunaan di luar demonstrasi fiktif. Penilaian keamanan, hukum, dan safeguarding independen wajib sebelum penggunaan nyata.
+
+## Pengujian
+
+`supabase/tests/protection.sql` adalah tes historis yang tidak sesuai dengan lockdown saat ini. Tes `lockdown.sql`, `assignment_foundation.sql`, dan `learning_foundation.sql` belum dijalankan; gunakan hanya database lokal sekali pakai setelah peninjauan. Tes tersebut tidak menggantikan pengujian menyeluruh kombinasi peran, penugasan, transisi, konfigurasi API, dan isolasi. Lihat local-database-testing.md.

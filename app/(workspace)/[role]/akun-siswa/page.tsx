@@ -1,0 +1,113 @@
+import { notFound } from 'next/navigation';
+import { IssueCodeForm } from '@/components/school/issue-code-form';
+import { StudentCardForm } from '@/components/school/student-card-form';
+import { AccountsHeader, Flash, MfaRequired, NotAdmin } from '@/components/school/student-accounts';
+import styles from '@/components/school/school.module.css';
+import { cardHolders, pickSchool, schoolOverview, type StudentRow } from '@/lib/school/admin';
+import { endMembership, revokeCode, setConsent } from './actions';
+
+export const dynamic = 'force-dynamic';
+
+const statusText: Record<string, string> = { provisioned: 'Belum aktif', active: 'Aktif', suspended: 'Ditangguhkan', closed: 'Ditutup' };
+const methodText: Record<string, string> = { google_personal: 'Google pribadi', google_institution: 'Google sekolah', username_password: 'Kata sandi', sd_pin: 'PIN SD' };
+const purposeText: Record<string, string> = { activation: 'aktivasi', reset: 'reset', device: 'perangkat' };
+
+// Mirrors private.staff_may; the database decides again on every request.
+function purposesFor(student: StudentRow, role?: string) {
+  if (student.membership !== 'active') return [];
+  if (student.status === 'provisioned') return role === 'recovery_officer' ? [] : ['activation'];
+  if (student.status !== 'active') return [];
+  return student.level === 'sd' ? ['reset', 'device'] : ['reset'];
+}
+
+export default async function StudentAccountsPage({ params, searchParams }: {
+  params: Promise<{ role: string }>; searchParams: Promise<{ sekolah?: string; info?: string; galat?: string }>;
+}) {
+  if ((await params).role !== 'sekolah') notFound();
+  const query = await searchParams;
+  const { schools, school } = await pickSchool(query.sekolah);
+  if (!school) return <NotAdmin />;
+  if (!school.mfa) return <MfaRequired back={`/sekolah/akun-siswa?sekolah=${school.id}`} />;
+  const [overview, cards] = await Promise.all([schoolOverview(school.id), cardHolders(school.id)]);
+  const isAdmin = school.role === 'school_admin';
+
+  return (
+    <>
+      <AccountsHeader current="/sekolah/akun-siswa" schools={schools} school={school} />
+      <Flash info={query.info} galat={query.galat} />
+      <section className={styles.panel} style={{ marginTop: 20 }} aria-labelledby="daftar-siswa">
+        <div className={styles.panelHead}><h2 id="daftar-siswa">Daftar siswa</h2><span className={styles.badge}>{overview?.students.length ?? 0} siswa</span></div>
+        {!overview ? <p className={styles.empty} role="alert">Data tidak dapat dimuat.</p> : overview.students.length === 0 ? (
+          <p className={styles.empty}>Belum ada siswa. Mulai dari Impor siswa.</p>
+        ) : (
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead><tr>
+                <th scope="col">Kode</th><th scope="col">Nama panggilan</th><th scope="col">Kelas</th><th scope="col">Nama pengguna</th>
+                <th scope="col">Status</th><th scope="col">Cara masuk</th><th scope="col">Persetujuan</th><th scope="col">Kode terbuka</th><th scope="col">Terbitkan</th><th scope="col">Keanggotaan</th>
+              </tr></thead>
+              <tbody>
+                {overview.students.map((s) => (
+                  <tr key={s.account_id}>
+                    <td>{s.local_code}</td>
+                    <td>{s.nickname}</td>
+                    <td>{s.class ? `${s.class} · ${s.level?.toUpperCase()}` : '—'}</td>
+                    <td><code>{s.username ?? '—'}</code></td>
+                    <td><span className={`${styles.badge} ${s.status === 'active' ? '' : styles.badgeWarn}`}>{s.membership === 'active' ? statusText[s.status] ?? s.status : 'Keanggotaan berakhir'}</span></td>
+                    <td>{s.methods.length ? s.methods.map((m) => methodText[m] ?? m).join(', ') : '—'}</td>
+                    <td>
+                      {!isAdmin ? (s.consent ? 'Selesai' : 'Tertunda') : (<>
+                      <form action={setConsent} className={styles.inlineForm}>
+                        <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} />
+                        <input type="hidden" name="lingkup" value="student_data" /><input type="hidden" name="nilai" value={s.consent ? 'tidak' : 'ya'} />
+                        <span>{s.consent ? 'Selesai' : 'Tertunda'}</span>
+                        <button type="submit" className={styles.miniQuiet}>{s.consent ? 'Tarik' : 'Catat selesai'}</button>
+                      </form>
+                      {s.level && s.level !== 'sd' && (
+                        <form action={setConsent} className={styles.inlineForm}>
+                          <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} />
+                          <input type="hidden" name="lingkup" value="personal_google" /><input type="hidden" name="nilai" value="ya" />
+                          <button type="submit" className={styles.miniQuiet}>Catat izin Google pribadi</button>
+                        </form>
+                      )}
+                      </>)}
+                    </td>
+                    <td>
+                      {Object.keys(s.open_codes).length === 0 ? '—' : Object.keys(s.open_codes).map((purpose) => (
+                        <form key={purpose} action={revokeCode} className={styles.inlineForm}>
+                          <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} /><input type="hidden" name="tujuan" value={purpose} />
+                          <span>{purposeText[purpose] ?? purpose}</span>
+                          <button type="submit" className={styles.miniQuiet}>Batalkan</button>
+                        </form>
+                      ))}
+                    </td>
+                    <td>
+                      {purposesFor(s, school.role).length ? <IssueCodeForm school={school.id} account={s.account_id} purposes={purposesFor(s, school.role)} /> : '—'}
+                      {s.membership === 'active' && s.status === 'active' && s.level === 'sd' && (
+                        <StudentCardForm school={school.id} account={s.account_id} hasCard={cards.has(s.account_id)} />
+                      )}
+                    </td>
+                    <td>
+                      {s.membership === 'active' && isAdmin ? (
+                        <details className={styles.endDetails}>
+                          <summary>Akhiri</summary>
+                          <form action={endMembership} className={styles.formGrid}>
+                            <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} />
+                            <label>Alasan <select name="alasan" className={styles.select}><option value="pindah">Pindah sekolah</option><option value="lulus">Lulus</option><option value="keluar">Keluar</option></select></label>
+                            <label className={styles.checkRow}><input type="checkbox" name="yakin" value="ya" /> <span>Akses kelas, Google sekolah, kode terbuka, dan sesi siswa di sekolah ini akan dicabut. Progres pribadi tetap milik siswa.</span></label>
+                            <button type="submit" className={styles.miniDanger}>Akhiri keanggotaan</button>
+                          </form>
+                        </details>
+                      ) : s.membership === 'active' ? 'Aktif' : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+      <p className={styles.notice}>Prototipe dengan data fiktif. Kode hanya ditampilkan sekali saat diterbitkan; menerbitkan kode baru membatalkan kode lama dengan tujuan yang sama. Laporan perlindungan dan catatan konseling tidak terlihat di halaman ini.</p>
+    </>
+  );
+}

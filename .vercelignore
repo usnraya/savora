@@ -1,0 +1,18 @@
+# Never upload secrets, local demo data or test output to Vercel.
+.env*
+!.env.example
+*.local.*
+.*.local.*
+supabase/.temp
+supabase/*.local.txt
+supabase/.*.local.sql
+.claude
+.verify.local.json
+node_modules
+.next
+coverage
+playwright-report
+test-results
+*.tsbuildinfo
+archive
+archive.zip
