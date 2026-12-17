@@ -15,7 +15,7 @@ export type AppInfo = {
 
 export const apps: Record<AppId, AppInfo> = {
   sd: {
-    id: 'sd', name: 'SAVORA Play', level: 'SD', grades: 'Kelas 1–6',
+    id: 'sd', name: 'SAVORA SD', level: 'SD', grades: 'Kelas 1–6',
     tagline: 'Belajar, bermain, dan kumpulkan XP dengan aman.',
     theme: '#2b6cf0', background: '#EAF4FF',
     features: [
@@ -27,7 +27,7 @@ export const apps: Record<AppId, AppInfo> = {
     ],
   },
   smp: {
-    id: 'smp', name: 'SAVORA Connect', level: 'SMP', grades: 'Kelas 7–9',
+    id: 'smp', name: 'SAVORA SMP', level: 'SMP', grades: 'Kelas 7–9',
     tagline: 'Temukan ruangmu: bercerita dengan aman dan cari bantuan.',
     theme: '#1e5be0', background: '#EAF4FF',
     features: [
@@ -37,7 +37,7 @@ export const apps: Record<AppId, AppInfo> = {
     ],
   },
   sma: {
-    id: 'sma', name: 'SAVORA Rise', level: 'SMA', grades: 'Kelas 10–12',
+    id: 'sma', name: 'SAVORA SMA', level: 'SMA', grades: 'Kelas 10–12',
     tagline: 'Bangun masa depanmu di ruang yang aman.',
     theme: '#5F4BC4', background: '#F1EDFF',
     features: [

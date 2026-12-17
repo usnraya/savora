@@ -11,9 +11,9 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Pilih ruang — SAVORA" };
 
 const spaces = [
-  { role: "student_sd", href: studentHomes.student_sd, title: "SAVORA Play", note: "Ruang siswa SD", icon: <BookOpen size={20} /> },
-  { role: "student_smp", href: studentHomes.student_smp, title: "SAVORA Connect", note: "Ruang siswa SMP", icon: <Users size={20} /> },
-  { role: "student_sma", href: studentHomes.student_sma, title: "SAVORA Rise", note: "Ruang siswa SMA", icon: <Compass size={20} /> },
+  { role: "student_sd", href: studentHomes.student_sd, title: "SAVORA SD", note: "Ruang siswa SD", icon: <BookOpen size={20} /> },
+  { role: "student_smp", href: studentHomes.student_smp, title: "SAVORA SMP", note: "Ruang siswa SMP", icon: <Users size={20} /> },
+  { role: "student_sma", href: studentHomes.student_sma, title: "SAVORA SMA", note: "Ruang siswa SMA", icon: <Compass size={20} /> },
   { role: "school", href: "/sekolah/dashboard", title: "Ruang sekolah", note: "Portal untuk staf sekolah", icon: <School size={20} /> },
   { role: "government", href: "/pemerintah/dashboard", title: "Ruang pemerintah", note: "Portal untuk pemerintah daerah", icon: <Landmark size={20} /> },
 ] as const;

@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'Aktifkan akun SD — SAVORA' };
 export default async function SdActivationPage({ searchParams }: { searchParams: Promise<{ galat?: string }> }) {
   const message = activationMessage((await searchParams).galat);
   return (
-    <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="Play" kicker="Jenjang SD" title="Aktifkan akun SD"
+    <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="SD" kicker="Jenjang SD" title="Aktifkan akun SD"
       lede="Kerjakan bareng orang tua, di HP atau laptop yang akan kamu pakai di rumah.">
       {message && <p className={styles.error} role="alert">{message}</p>}
       <div className={e.card}>

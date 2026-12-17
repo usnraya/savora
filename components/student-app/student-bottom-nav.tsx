@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Compass, HeartHandshake, House, UserRound, UsersRound } from 'lucide-react';
+import { BookOpen, Compass, Gamepad2, HeartHandshake, House, Trophy, UserRound, UsersRound } from 'lucide-react';
 import { useUnread } from './unread';
 import styles from './app.module.css';
 
-export function BottomNav({ type }: { type: 'smp' | 'sma' }) {
+// Same five slots for every level; slots 3 and 4 follow the level's features.
+export function BottomNav({ type }: { type: 'sd' | 'smp' | 'sma' }) {
   const base = `/${type}/app`;
   const pathname = usePathname();
   const unread = useUnread();
@@ -14,10 +15,14 @@ export function BottomNav({ type }: { type: 'smp' | 'sma' }) {
   const items: { href: string; label: string; Icon: typeof House; exact?: boolean }[] = [
     { href: base, label: 'Beranda', Icon: House, exact: true },
     { href: `${base}/belajar`, label: 'Belajar', Icon: BookOpen },
-    { href: `${base}/safe-space`, label: 'Safe Space', Icon: HeartHandshake },
-    type === 'sma'
-      ? { href: `${base}/eksplorasi`, label: 'Eksplorasi', Icon: Compass }
-      : { href: `${base}/komunitas`, label: 'Komunitas', Icon: UsersRound },
+    ...(type === 'sd'
+      ? [{ href: `${base}/bermain`, label: 'Bermain', Icon: Gamepad2 }, { href: `${base}/prestasi`, label: 'Prestasi', Icon: Trophy }]
+      : [
+          { href: `${base}/safe-space`, label: 'Safe Space', Icon: HeartHandshake },
+          type === 'sma'
+            ? { href: `${base}/eksplorasi`, label: 'Eksplorasi', Icon: Compass }
+            : { href: `${base}/komunitas`, label: 'Komunitas', Icon: UsersRound },
+        ]),
     { href: `${base}/profil`, label: 'Profil', Icon: UserRound },
   ];
   return (

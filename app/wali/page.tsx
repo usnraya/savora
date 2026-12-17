@@ -36,7 +36,7 @@ export default async function GuardianPage({ searchParams }: { searchParams: Pro
 
   if (!guardian) {
     return (
-      <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="Play" kicker="Untuk orang tua"
+      <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="SD" kicker="Untuk orang tua"
         title="Kelola akun SD anak" lede="Untuk akun yang Anda daftarkan sendiri: pakai HP baru atau atur ulang PIN.">
         {error && <p className={styles.error} role="alert">{error}</p>}
         <div className={e.card}>
@@ -56,7 +56,7 @@ export default async function GuardianPage({ searchParams }: { searchParams: Pro
   const children = (!list || list.error || !Array.isArray(list.data) ? [] : list.data) as Child[];
 
   return (
-    <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="Play" kicker="Untuk orang tua"
+    <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="SD" kicker="Untuk orang tua"
       title="Akun anak" lede={`Masuk sebagai ${guardian.email ?? 'orang tua'}. Sesi ini berakhir sendiri dalam 15 menit.`}>
       {error && <p className={styles.error} role="alert">{error}</p>}
       {notice && <p className={styles.success} role="status">{notice}</p>}

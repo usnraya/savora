@@ -36,7 +36,7 @@ test('tiap jenjang hanya menampilkan cara masuk yang sesuai, dan bisa ganti jenj
   await page.goto('/app');
   await page.getByRole('link', { name: /^SD/ }).click();
   await expect(page).toHaveURL('/masuk?jenjang=sd');
-  await expect(page.getByRole('heading', { level: 1, name: 'Masuk SAVORA Play' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Masuk SAVORA SD' })).toBeVisible();
   await expect(page.getByLabel('PIN', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Pindai kartu siswa' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Google/ })).toHaveCount(0);
@@ -48,13 +48,13 @@ test('tiap jenjang hanya menampilkan cara masuk yang sesuai, dan bisa ganti jenj
   await page.getByRole('link', { name: 'Ganti jenjang' }).click();
   await expect(page).toHaveURL('/app');
   await page.getByRole('link', { name: /^SMP/ }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Masuk SAVORA Connect' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Masuk SAVORA SMP' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Masuk atau daftar dengan Google' })).toBeVisible();
   await expect(page.getByText('Belum punya akun? Pakai Google untuk daftar sendiri, tanpa kode sekolah.')).toHaveCount(0);
   await expect(page.getByLabel('Kata sandi', { exact: true })).toBeVisible();
 
   await page.goto('/masuk?jenjang=sma');
-  await expect(page.getByRole('heading', { level: 1, name: 'Masuk SAVORA Rise' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Masuk SAVORA SMA' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Masuk atau daftar dengan Google' })).toBeVisible();
   // A wrong password stays on the chosen level.
   await page.getByLabel('Nama pengguna').fill('awan274');

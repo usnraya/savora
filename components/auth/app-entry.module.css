@@ -6,8 +6,8 @@
 .stage { --accent: #1e5be0; --accent-dark: #1d4ed8; --accent-soft: #eef4fb; }
 /* Bright per-level colours. White text on the lighter stop is at least 4.5:1. */
 .sd { --tone: #2b6cf0; --tone-dark: #1d4ed8; --accent: #1e5be0; --accent-dark: #1d4ed8; --accent-soft: #eaf1ff; --blue: #1e5be0; }
-.smp { --tone: #7c4dff; --tone-dark: #5b2fd6; --accent: #6236e0; --accent-dark: #5b2fd6; --accent-soft: #f1ecff; --blue: #6236e0; }
-.sma { --tone: #00875a; --tone-dark: #047857; --accent: #047857; --accent-dark: #065f46; --accent-soft: #e6f6ee; --blue: #047857; }
+.smp { --tone: #2b6cf0; --tone-dark: #1d4ed8; --accent: #1e5be0; --accent-dark: #1d4ed8; --accent-soft: #eaf1ff; --blue: #1e5be0; }
+.sma { --tone: #2b6cf0; --tone-dark: #1d4ed8; --accent: #1e5be0; --accent-dark: #1d4ed8; --accent-soft: #eaf1ff; --blue: #1e5be0; }
 
 .inner { width: min(100%, 1040px); margin: 0 auto; padding-inline: 32px; }
 

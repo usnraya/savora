@@ -10,8 +10,8 @@ const report: Action = { href: "/lapor", title: "Pusat Laporan", text: "Laporkan
 const safeSpace: Action = { href: "/ruang-aman", title: "Ruang Aman", text: "Bercerita dengan nama samaran. Dibaca moderator sebelum terbit.", Icon: MessageCircleHeart };
 
 const actions: Record<WorkspaceRole, Action[]> = {
-  sd: [{ href: "/sd/app", title: "Aplikasi SAVORA Play", text: "Belajar, bermain, prestasi, profil, dan bantuan.", Icon: Archive }, report],
-  smp: [{ href: "/smp/app", title: "Aplikasi SAVORA Connect", text: "Safe Space, belajar, komunitas, profil, dan bantuan.", Icon: Archive }, safeSpace, report],
+  sd: [{ href: "/sd/app", title: "Aplikasi SAVORA SD", text: "Belajar, bermain, prestasi, profil, dan bantuan.", Icon: Archive }, report],
+  smp: [{ href: "/smp/app", title: "Aplikasi SAVORA SMP", text: "Safe Space, belajar, komunitas, profil, dan bantuan.", Icon: Archive }, safeSpace, report],
   sma: [safeSpace, report],
   sekolah: [{ href: "/sekolah/kasus", title: "Pusat Perlindungan Sekolah", text: "Kasus yang ditugaskan kepadamu.", Icon: Archive }],
   pemerintah: [{ href: "/pemerintah/dashboard", title: "SAVORA Protect", text: "Koordinasi kasus, rujukan, monitoring, dan analitik wilayah.", Icon: Archive }],

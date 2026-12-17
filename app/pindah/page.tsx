@@ -27,7 +27,7 @@ const errors: Record<string, string> = {
   'terlalu-sering': 'Terlalu banyak percobaan. Tunggu 15 menit lalu coba lagi.',
   gagal: 'Layanan sedang bermasalah. Coba lagi sebentar lagi.',
 };
-const levels = { sd: 'SD (SAVORA Play)', smp: 'SMP (SAVORA Connect)', sma: 'SMA (SAVORA Rise)' } as const;
+const levels = { sd: 'SAVORA SD', smp: 'SAVORA SMP', sma: 'SAVORA SMA' } as const;
 
 export default async function TransferPage({ searchParams }: { searchParams: Promise<{ galat?: string }> }) {
   const client = await createSupabaseClient(false);

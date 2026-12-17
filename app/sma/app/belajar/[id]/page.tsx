@@ -11,5 +11,5 @@ export default async function Lesson({ params }: { params: Promise<{ id: string 
   const lesson = smaLessonById((await params).id);
   if (!lesson) notFound();
   const done = await loadSmaDone(await authedClient(false));
-  return <LessonView app="Rise" back="/sma/app/belajar" lesson={lesson} done={done.has(lesson.id)} rewards={false} />;
+  return <LessonView app="SMA" back="/sma/app/belajar" lesson={lesson} done={done.has(lesson.id)} rewards={false} />;
 }

@@ -5,14 +5,14 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('next/navigation', () => ({ usePathname: () => '/sd/app/prestasi', redirect: vi.fn() }));
 vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => createElement('a', { href, ...rest }, children) }));
 
-import { BottomNav } from '../components/student-app/bottom-nav';
+import { BottomNav } from '../components/student-app/student-bottom-nav';
 import { XpCard, pick } from '../components/student-app/ui';
 import type { Progress } from '../lib/learning/content';
 
 const progress = (patch: Partial<Progress> = {}): Progress => ({ total_xp: 20, level: 2, level_min_xp: 15, next_level_xp: 30, completed_quizzes: [], claimed_challenges: [], claimable_challenges: [], ...patch });
 
 describe('bottom navigation', () => {
-  const html = renderToStaticMarkup(createElement(BottomNav));
+  const html = renderToStaticMarkup(createElement(BottomNav, { type: 'sd' }));
   it('has the five app destinations and marks the current one', () => {
     for (const [href, label] of [['/sd/app', 'Beranda'], ['/sd/app/belajar', 'Belajar'], ['/sd/app/bermain', 'Bermain'], ['/sd/app/prestasi', 'Prestasi'], ['/sd/app/profil', 'Profil']]) {
       expect(html).toContain(`href="${href}"`);

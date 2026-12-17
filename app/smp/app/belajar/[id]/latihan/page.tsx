@@ -18,7 +18,7 @@ export default async function Practice({ params }: { params: Promise<{ id: strin
   const following = [...smpLessons.slice(at + 1), ...smpLessons.slice(0, at)].find((l) => !done.has(l.id)) ?? null;
   const view = lessonViews[lesson.id];
   return (
-    <LessonQuiz app="Connect" lesson={lesson} title={view?.short ?? lesson.subject} display={view?.quiz}
+    <LessonQuiz app="SMP" lesson={lesson} title={view?.short ?? lesson.subject} display={view?.quiz}
       next={following ? { id: following.id, title: following.subject } : null} base="/smp/app/belajar" submit={submitSmpQuiz} rewards />
   );
 }

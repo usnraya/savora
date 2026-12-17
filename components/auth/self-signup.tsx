@@ -8,8 +8,8 @@ import { citiesByProvince } from '@/lib/regions';
 import { registerSma, registerSmp } from '@/app/daftar/actions';
 
 const levels = {
-  smp: { name: 'SMP', app: 'Connect', grades: ['7', '8', '9'], action: registerSmp },
-  sma: { name: 'SMA', app: 'Rise', grades: ['10', '11', '12'], action: registerSma },
+  smp: { name: 'SMP', app: 'SMP', grades: ['7', '8', '9'], action: registerSmp },
+  sma: { name: 'SMA', app: 'SMA', grades: ['10', '11', '12'], action: registerSma },
 } as const;
 
 const messages: Record<string, string> = {

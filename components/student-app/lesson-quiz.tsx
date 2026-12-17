@@ -16,7 +16,7 @@ export type QuizResult =
   | { ok: false; message: string };
 
 type Props = {
-  app: 'Connect' | 'Rise';
+  app: 'SMP' | 'SMA';
   lesson: { id: string; subject: string; questions: Question[] };
   title: string; // short practice name, e.g. "PLSV"
   display?: QuizDisplay[];

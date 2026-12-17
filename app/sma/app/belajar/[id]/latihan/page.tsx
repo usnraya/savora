@@ -17,7 +17,7 @@ export default async function Practice({ params }: { params: Promise<{ id: strin
   const following = [...smaLessons.slice(at + 1), ...smaLessons.slice(0, at)].find((l) => !done.has(l.id)) ?? null;
   const view = lessonViews[lesson.id];
   return (
-    <LessonQuiz app="Rise" lesson={lesson} title={view?.short ?? lesson.subject} display={view?.quiz}
+    <LessonQuiz app="SMA" lesson={lesson} title={view?.short ?? lesson.subject} display={view?.quiz}
       next={following ? { id: following.id, title: following.subject } : null} base="/sma/app/belajar" submit={submitSmaQuiz} rewards={false} />
   );
 }

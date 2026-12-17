@@ -36,7 +36,7 @@ export default async function SdSignupPage({ searchParams }: { searchParams: Pro
 
   if (!guardian) {
     return (
-      <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="Play" kicker="Jenjang SD"
+      <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="SD" kicker="Jenjang SD"
         title="Daftar bersama orang tua" lede="Ajak ayah, ibu, atau walimu. Cuma butuh 2 menit, tanpa kode sekolah.">
         {message && <p className={styles.error} role="alert">{message}</p>}
         <div className={e.card}>
@@ -59,7 +59,7 @@ export default async function SdSignupPage({ searchParams }: { searchParams: Pro
   }
 
   return (
-    <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="Play" kicker="Jenjang SD"
+    <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="SD" kicker="Jenjang SD"
       title="Sedikit lagi!" lede="Isi bersama anak. Nama dibuat otomatis, tanpa nama asli.">
       <div className={`${e.card} ${sd.card}`}>
         {message && <p className={`${styles.error} ${sd.serverError}`} role="alert">{message}</p>}

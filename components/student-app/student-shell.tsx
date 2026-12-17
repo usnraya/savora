@@ -1,25 +1,32 @@
 import Link from 'next/link';
+import { LifeBuoy } from 'lucide-react';
 import { BottomNav } from './student-bottom-nav';
 import { InboxBell, UnreadProvider } from './unread';
 import { Mark } from '@/components/landing/brand';
 import styles from './app.module.css';
 
+// Teen views (Safe Space, Komunitas, inbox, reports) are shared by SMP and SMA.
 export type StudentType = 'smp' | 'sma';
+export type StudentLevel = 'sd' | StudentType;
 
-export function StudentShell({ children, type }: { children: React.ReactNode; type: StudentType }) {
-  const name = type === 'smp' ? 'Connect' : 'Rise';
+// One frame for every level: same brand, header, help button, and menu. Only the content and the
+// text size (SD grade band) differ. Colours come from the shared student theme.
+export function StudentShell({ children, type, band }: { children: React.ReactNode; type: StudentLevel; band?: string }) {
+  const base = `/${type}/app`;
   return (
     <UnreadProvider>
-    <div className={`${styles.stage} ${styles.studentStage} ${type === 'sma' ? styles.smaTheme : styles.smpTheme}`}>
-      <div className={`${styles.phone} ${styles.studentPhone}`}>
+    <div className={`${styles.stage} ${styles.studentStage} ${styles.smpTheme}`} data-level={type}>
+      <div className={`${styles.phone} ${styles.studentPhone}`} data-band={band}>
         <div className={styles.scroll}>
           <a className={styles.skip} href="#konten">Lewati ke konten</a>
           <main id="konten" tabIndex={-1}>
             <header className={styles.studentHeader}>
-              <Link href={`/${type}/app`} className={styles.studentBrand} aria-label={`SAVORA ${name}, beranda`}><Mark size={34} /><span>savora<span className={styles.studentBrandAccent}>. {name}</span><small>{type.toUpperCase()}</small></span></Link>
+              <Link href={base} className={styles.studentBrand} aria-label={`SAVORA ${type.toUpperCase()}, beranda`}>
+                <Mark size={34} /><span>savora<small className={styles.levelBadge}>{type.toUpperCase()}</small></span>
+              </Link>
               <span className={styles.studentTools}>
-                <InboxBell href={`/${type}/app/kabar`} />
-                <Link href={`/${type}/app/bantuan`} className={styles.studentHelp} aria-label="Panduan bantuan">?</Link>
+                <InboxBell href={`${base}/kabar`} />
+                <Link href={`${base}/bantuan`} className={styles.studentHelp} aria-label="Bantuan"><LifeBuoy size={20} aria-hidden="true" /></Link>
               </span>
             </header>
             {children}

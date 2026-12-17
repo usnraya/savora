@@ -1,21 +1,18 @@
 import Link from 'next/link';
-import { ArrowLeft, LifeBuoy } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { flashFor } from '@/lib/protection/messages';
 import { levelTitle, type Progress } from '@/lib/learning/content';
-import { Mark } from '@/components/landing/brand';
-import { InboxBell } from './unread';
 import styles from './app.module.css';
 
+// Page title under the shared student header (brand, inbox, and help live in StudentShell).
+// The home page has its own greeting heading, so it shows nothing here.
 export function AppHeader({ title, back, home = false }: { title: string; back?: string; home?: boolean }) {
+  if (home) return null;
   return (
-    <header className={styles.top}>
-      {back && <Link href={back} className={styles.iconBtn} aria-label="Kembali"><ArrowLeft size={24} aria-hidden="true" /></Link>}
-      {home ? (
-        <p className={styles.brandMark}><Mark size={38} /> savora <small>Play</small></p>
-      ) : <h1>{title}</h1>}
-      <InboxBell href="/sd/app/kabar" kid />
-      <Link href="/sd/app/bantuan" className={styles.iconBtn} aria-label="Bantuan"><LifeBuoy size={24} aria-hidden="true" /></Link>
-    </header>
+    <div className={styles.pageTitle}>
+      {back && <Link href={back} className={styles.studentBack} aria-label="Kembali"><ArrowLeft size={22} aria-hidden="true" /></Link>}
+      <h1>{title}</h1>
+    </div>
   );
 }
 

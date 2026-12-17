@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'Daftarkan HP baru — SAVORA' };
 export default async function DevicePage({ searchParams }: { searchParams: Promise<{ galat?: string }> }) {
   const message = activationMessage((await searchParams).galat);
   return (
-    <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="Play" kicker="Jenjang SD" title="Daftarkan HP baru"
+    <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="SD" kicker="Jenjang SD" title="Daftarkan HP baru"
       lede="Untuk akun SD yang sudah aktif. Orang tua minta kode ke sekolah, lalu masukkan di HP atau laptop baru ini.">
       {message && <p className={styles.error} role="alert">{message}</p>}
       <div className={e.card}>

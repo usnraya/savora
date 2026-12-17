@@ -25,7 +25,7 @@ const messages: Record<string, string> = {
   gagal: 'Layanan sedang bermasalah. Coba lagi sebentar lagi.',
 };
 
-const homes = { smp: 'SAVORA Connect (SMP)', sma: 'SAVORA Rise (SMA)' } as const;
+const homes = { smp: 'SAVORA SMP', sma: 'SAVORA SMA' } as const;
 
 function GoogleAccount({ email }: { email: string | null }) {
   return (

@@ -12,5 +12,5 @@ export default async function Lesson({ params }: { params: Promise<{ id: string 
   if (!lesson) notFound();
   const progress = await loadSmpProgress(await authedClient(false));
   const done = new Set(progress?.completed_quizzes ?? []);
-  return <LessonView app="Connect" back="/smp/app/belajar" lesson={lesson} done={done.has(lesson.id)} rewards />;
+  return <LessonView app="SMP" back="/smp/app/belajar" lesson={lesson} done={done.has(lesson.id)} rewards />;
 }

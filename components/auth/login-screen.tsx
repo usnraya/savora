@@ -83,7 +83,7 @@ function LevelLogin({ level, message, notice, next }: { level: AppId; message: s
     </form>
   );
   return (
-    <AppEntry tone={level} raised footerHelp={false} back="/app" app={app.name.replace('SAVORA ', '')}
+    <AppEntry tone={level} raised footerHelp={false} back="/app" app={app.level}
       kicker={`Jenjang ${app.level}`} title={`Masuk ${app.name}`} lede={c.lede}>
       {message && <p className={styles.error} role="alert">{message}</p>}
       {notice && <p className={styles.success} role="status">{notice}</p>}

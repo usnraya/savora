@@ -37,7 +37,7 @@ const errors: Record<string, string> = {
 type Level = 'sd' | 'smp' | 'sma';
 const levelOf = (roles: string[]): Level | undefined =>
   roles.includes('student_sd') ? 'sd' : roles.includes('student_smp') ? 'smp' : roles.includes('student_sma') ? 'sma' : undefined;
-const apps: Record<Level, string> = { sd: 'Play', smp: 'Connect', sma: 'Rise' };
+const apps: Record<Level, string> = { sd: 'SD', smp: 'SMP', sma: 'SMA' };
 const perks = [
   { icon: Trophy, title: 'Peringkat sekolah', text: 'Bandingkan progres belajar dengan teman satu sekolah.' },
   { icon: CalendarHeart, title: 'Program sekolah', text: 'Kegiatan dan pengumuman dari sekolahmu.' },

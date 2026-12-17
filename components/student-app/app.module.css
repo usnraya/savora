@@ -346,26 +346,6 @@ a.row:active { transform: translateY(4px); box-shadow: 0 1px 0 #e3eefb; }
 @media (prefers-reduced-motion: reduce) { .studentMeter span { animation: none; } }
 
 /* SMA (Rise): same shell, lavender accent for the personal-growth experience. */
-.smaTheme { background: linear-gradient(150deg, #e7e1ff, #e4eeff); }
-.smaTheme .studentHero { background: linear-gradient(135deg, #e5e0ff, #dbe9ff); }
-.smaTheme .studentBrandAccent, .smaTheme .studentRowArrow { color: #5f4bc4; }
-.smaTheme .studentHelp, .smaTheme .studentBack { background: #ece8ff; color: #5f4bc4; }
-.smaTheme .studentButton { background: #5f4bc4; }
-.smaTheme .studentButtonQuiet { color: #5f4bc4; }
-.smaTheme .studentBadge { background: #ece8ff; color: #4a3a9e; }
-.smaTheme .studentNav a[aria-current='page'] { background: #ece8ff; color: #5f4bc4; }
-.smaTheme .studentMeter span { background: linear-gradient(90deg, #5f4bc4, #9a8cf0); }
-.smaTheme .studentTileIcon, .smaTheme .studentRowIcon { background: #ece8ff; color: #5f4bc4; }
-.smaTheme .studentTile:nth-child(2) .studentTileIcon { background: #e4eeff; color: #1e5be0; }
-.smaTheme .studentTile:nth-child(3) .studentTileIcon { background: #ddf5e8; color: #14643e; }
-.smaTheme .studentTile:nth-child(4) .studentTileIcon { background: #fff0d3; color: #875400; }
-.smaTheme .studentNotice { background: #f0edff; color: #3f3380; }
-.smaTheme .studentSafety { background: #fff8e6; color: #704500; }
-.smaTheme .nameNow { background: linear-gradient(120deg, #6a55d6, #4f3cb0); }
-.smaTheme .animalPick label:has(input:checked) { border-color: #5f4bc4; background: #f3f0ff; color: #4a3a9e; }
-.smaTheme .animalCheck { background: #5f4bc4; }
-.smaTheme .nameSave { background: #5f4bc4; }
-.smaTheme .nameSave:hover { background: #4d3aa8; }
 .studentChips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .studentChip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 99px; background: #ece8ff; color: #4a3a9e; font-size: 12px; font-weight: 700; }
 .studentScale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0; padding: 0; border: 0; }
@@ -802,10 +782,8 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .moreList > summary { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px dashed #b8c7d8; border-radius: 16px; color: #1e5be0; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
 .moreList > summary::-webkit-details-marker { display: none; }
 .moreList[open] > summary { margin-bottom: 10px; }
-.smaTheme .moreList > summary { color: #5f4bc4; }
 /* Accent colours shared by the SMP/SMA screens in teen.module.css (SMA switches to purple). */
 .studentStage { --accent: #1e5be0; --accent-soft: #eaf2fd; --accent-ink: #1d4ed8; }
-.smaTheme { --accent: #5f4bc4; --accent-soft: #ece8ff; --accent-ink: #4a3aa3; }
 
 /* Inbox bell and menu dots */
 .studentTools { display: flex; align-items: center; gap: 8px; }
@@ -827,8 +805,6 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .pushSwitch:disabled { cursor: not-allowed; opacity: .55; }
 .pushSwitch:focus-visible { outline: 3px solid #1d4fae; outline-offset: 3px; }
 .pushStatus { margin: 10px 0 0; color: #4f5f73; font-size: 13px; font-weight: 600; }
-.smaTheme .pushSwitch[aria-checked='true'] { background: #5f4bc4; }
-.smaTheme .pushSwitch:focus-visible { outline-color: #5f4bc4; }
 @media (prefers-reduced-motion: reduce) { .pushSwitch, .pushSwitch > span { transition: none; } }
 
 /* SD header bell: same round button as Bantuan, with the red count in the corner. */
@@ -857,7 +833,6 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .schoolBtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #1e5be0; color: #fff; font-weight: 800; text-decoration: none; }
 .schoolBtn:hover { background: #1d4ed8; }
 .schoolBtn:focus-visible { outline: 3px solid #1e5be0; outline-offset: 2px; }
-.smaTheme .schoolBtn { background: #5f4bc4; }
 .schoolKid { border-width: 2px; border-radius: 22px; }
 @media (max-width: 420px) { .schoolCard { grid-template-columns: auto 1fr; } .schoolBtn { grid-column: 1 / -1; justify-content: center; } }
 
@@ -890,7 +865,6 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 
 /* SMP and SMA: bold, colourful screens. White text on the hero is at least 4.6:1 (SMP) and 5:1 (SMA). */
 .smpTheme { --hero-from: #2b6cf0; --hero-to: #1d4ed8; }
-.smaTheme { --hero-from: #6f5ad8; --hero-to: #4a3aa3; }
 .studentStage .studentHero { position: relative; background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; box-shadow: 0 18px 34px -22px var(--hero-to); }
 .studentStage .studentHero::before { content: ''; position: absolute; left: -50px; bottom: -70px; width: 180px; height: 180px; border-radius: 50%; background: rgb(255 255 255 / .08); pointer-events: none; }
 .studentStage .studentHero::after { content: ''; position: absolute; right: -40px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgb(255 255 255 / .07); pointer-events: none; }
@@ -943,9 +917,10 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .studentStage .studentRow, .studentStage .studentTile { box-shadow: 0 10px 24px -22px var(--accent); }
 .studentStage .studentRowBody strong { font-size: 15px; }
 .studentStage .studentButton { min-height: 50px; border-radius: 14px; font-weight: 800; box-shadow: 0 10px 20px -12px var(--accent); }
-.smaTheme .studentNotice { border-color: #ddd5fb; }
-.smaTheme .studentSafety { border-color: #f0d59a; }
-.smaTheme .noticeIcon { color: #5f4bc4; }
-.smaTheme .studentSafety .noticeIcon { color: #b45309; }
-.smaTheme .studentFlash .noticeIcon { color: currentColor; }
 .studentStage .levelCard .growthIcon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; }
+
+/* One student design for SD, SMP, SMA: level badge next to the brand, one font family. */
+.studentBrand .levelBadge { display: inline-block; margin: 0 0 0 6px; padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .06em; line-height: 1.2; vertical-align: 3px; }
+.studentStage .brandMark, .studentStage .tile, .studentStage .btn, .studentStage .btnGhost, .studentStage .tab, .studentStage .tabOn, .studentStage .pill { font-family: 'Plus Jakarta Sans', sans-serif; }
+.pageTitle { display: flex; align-items: center; gap: 10px; min-height: 52px; margin: 12px 0 4px; }
+.pageTitle h1 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.2; }
