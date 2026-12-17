@@ -61,8 +61,8 @@ export default async function SdSignupPage({ searchParams }: { searchParams: Pro
   return (
     <AppEntry tone="sd" back="/masuk?jenjang=sd" backLabel="Kembali" app="Play" kicker="Jenjang SD"
       title="Sedikit lagi!" lede="Isi bersama anak. Nama dibuat otomatis, tanpa nama asli.">
-      {message && <p className={styles.error} role="alert">{message}</p>}
       <div className={`${e.card} ${sd.card}`}>
+        {message && <p className={`${styles.error} ${sd.serverError}`} role="alert">{message}</p>}
         <SdSignupForm action={registerSd} cities={cityOptions()} guardian={guardian.email ?? 'akun Google'} />
         <form action={leaveGuardian} className={styles.links}><button type="submit" className={styles.linkButton}>Bukan akun orang tua? Batal</button></form>
       </div>

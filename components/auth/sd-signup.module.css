@@ -1,5 +1,6 @@
 /* SD sign-up form ("Sedikit lagi!"). Blue Play theme, large touch targets. */
 .card { width: 100%; max-width: 520px; margin-inline: auto; }
+.serverError { margin: 0 0 18px; }
 .form { display: grid; gap: 22px; }
 .group { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .label { padding: 0; color: #0f172a; font-size: 15px; font-weight: 800; }
