@@ -28,14 +28,7 @@ export async function verifyPin(pin: string, stored: string) {
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
 
-// Six digits, not all the same and not a simple run up or down.
-export function pinProblem(pin: string): string | null {
-  if (!/^[0-9]{6}$/.test(pin)) return 'PIN harus 6 angka.';
-  if (/^(\d)\1{5}$/.test(pin) || '0123456789'.includes(pin) || '9876543210'.includes(pin)) {
-    return 'PIN terlalu mudah ditebak. Hindari angka yang sama atau berurutan.';
-  }
-  return null;
-}
+export { pinProblem } from './pin-rules';
 
 export function passwordProblem(password: string, username: string): string | null {
   if (password.length < 10) return 'Kata sandi minimal 10 karakter.';

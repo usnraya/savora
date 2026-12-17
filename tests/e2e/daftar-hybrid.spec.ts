@@ -26,11 +26,16 @@ test('dengan Google orang tua: pilih kelas, daerah, PIN, dan persetujuan', async
   await expect(page.getByRole('heading', { level: 1, name: 'Sedikit lagi!' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('wali.fiktif@contoh.example')).toBeVisible();
   for (const g of ['1', '2', '3', '4', '5', '6']) await expect(page.getByRole('radio', { name: `Kelas ${g}` })).toBeVisible();
-  await expect(page.getByLabel('Tinggal di mana?')).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Kota / Kabupaten' })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Kota / Kabupaten' }).fill('bandung');
+  await expect(page.getByRole('option').first()).toBeVisible();
+  await page.getByRole('option').first().click();
+  await expect(page.getByText('Dipilih')).toBeVisible();
   await expect(page.getByRole('checkbox')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Buat akun' })).toBeVisible();
   // Nothing is sent while required fields are empty.
   await page.getByRole('button', { name: 'Buat akun' }).click();
+  await expect(page.getByText('Pilih kelas anak dulu.')).toBeVisible();
   await expect(page).toHaveURL('/daftar/sd');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
