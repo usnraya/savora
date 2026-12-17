@@ -19,9 +19,9 @@ test('tanpa Google, halaman daftar SMP meminta memilih akun Google dulu', async 
   await expect(page.getByRole('link', { name: 'Kembali' })).toHaveAttribute('href', '/masuk?jenjang=smp');
 });
 
-test('dengan akun Google terpilih: cukup pilih kelas dan kota, lalu Mulai', async ({ page, context }) => {
+test('dengan akun Google terpilih: cukup pilih kelas dan kota, lalu Mulai', async ({ page, context, baseURL }) => {
   test.skip(secret.length < 32, 'SAVORA_AUTH_SECRET belum diisi.');
-  await context.addCookies([{ name: 'savora_aktivasi', value: seal({ id: 'e2e', issuer: 'https://accounts.google.com', subject: 'e2e-fiktif', email: 'siswa.fiktif@contoh.example', emailVerified: true, hostedDomain: null, kind: 'personal' }, 600), url: 'http://localhost:3000' }]);
+  await context.addCookies([{ name: 'savora_aktivasi', value: seal({ id: 'e2e', issuer: 'https://accounts.google.com', subject: 'e2e-fiktif', email: 'siswa.fiktif@contoh.example', emailVerified: true, hostedDomain: null, kind: 'personal' }, 600), url: baseURL ?? 'http://localhost:3000' }]);
   await page.goto('/aktivasi/google');
   await expect(page.getByRole('heading', { name: 'Akun Google ini belum terdaftar' })).toBeVisible({ timeout: 30_000 });
   await page.getByRole('link', { name: /^Siswa SMP tanpa kode/ }).click();

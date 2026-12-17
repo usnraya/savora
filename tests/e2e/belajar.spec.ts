@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('latihan lokal menilai, menjelaskan, dan mengulang tanpa menyimpan', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 900 });
-  await page.goto('http://localhost:3000/sd/belajar');
+  await page.goto('/sd/belajar');
   await expect(page.getByRole('heading', { name: 'Menjaga informasi pribadi' })).toBeVisible();
   await expect(page.getByText(/untuk mendapat XP/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
