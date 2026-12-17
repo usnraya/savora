@@ -252,3 +252,62 @@
 @media (max-width: 560px) { .lessonGrid { grid-template-columns: 1fr; } }
 .section > h2, .sectionHead h2 { font-size: 18px; font-weight: 800; }
 .section > .kicker { font-size: 12px; }
+
+/* Lesson page (materi): top bar, summary card, numbered steps, formula, balance, worked steps. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lessonBar { position: sticky; top: 66px; z-index: 10; display: flex; align-items: center; gap: 12px; margin: 0 calc(-1 * var(--g, 13px)); padding: 10px var(--g, 13px); border-bottom: 1px solid #e8eef6; background: rgb(255 255 255 / .96); backdrop-filter: blur(10px); }
+.lessonBack { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.lessonBack:focus-visible { outline: 3px solid #ffc93c; outline-offset: 2px; }
+.lessonBarTitle { flex: 1; min-width: 0; }
+.lessonBarTitle small { display: block; color: #6b7a8c; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.lessonBarTitle h1 { margin: 1px 0 0; overflow: hidden; font-size: 17px; font-weight: 800; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.lessonBarChips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.readChip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.readChip > span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.xp svg, .done svg { flex: none; }
+.lessonCard { display: flex; align-items: flex-start; gap: 16px; margin-top: 18px; padding: 20px; border: 1px solid #e3e9f4; border-radius: 22px; background: #fff; box-shadow: 0 12px 28px -24px var(--accent); }
+.lessonCard h2 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.lessonCard p { margin: 6px 0 0; color: #3d5068; font-size: 14px; line-height: 1.55; }
+.lessonCard p strong { color: var(--accent); }
+.lessonChips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid #e3e9f4; border-radius: 99px; background: #f6f8fc; color: #3d5068; font-size: 11px; font-weight: 700; }
+.stepList { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.stepCard { display: flex; gap: 14px; padding: 20px 18px; border: 1px solid #e3e9f4; border-radius: 22px; background: #fff; box-shadow: 0 10px 24px -24px var(--accent); }
+.stepNo { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800; }
+.stepBody { flex: 1; min-width: 0; }
+.stepBody h3 { margin: 3px 0 0; font-size: 16px; font-weight: 800; }
+.stepBody > p { margin: 8px 0 0; color: #3d5068; font-size: 14px; line-height: 1.65; }
+.stepBody > p strong { color: #172b4d; }
+.formulaBox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 14px 16px; border: 1px solid #d5e3fb; border-radius: 16px; background: #f2f7ff; }
+.formulaLabel { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.formula { display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid #dde6f2; border-radius: 12px; background: #fff; color: #172b4d; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.formula > span[aria-hidden] { display: inline-flex; align-items: center; gap: 7px; }
+.fVar { display: inline-grid; place-items: center; min-width: 22px; padding: 0 4px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.fEq { color: var(--accent); }
+.balance { margin-top: 14px; padding: 18px 14px 14px; border: 1px solid #e3e9f4; border-radius: 16px; background: #f8fafd; text-align: center; }
+.balanceArt { display: block; width: min(100%, 320px); height: auto; margin: 0 auto; }
+.balanceBeam, .balancePan { transition: transform .45s cubic-bezier(.3, .8, .3, 1); }
+.balanceText { fill: #172b4d; font-size: 12px; font-weight: 800; font-family: inherit; }
+.balanceButtons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.balanceButtons button { min-height: 36px; padding: 0 12px; border: 1px solid #d5dfec; border-radius: 10px; background: #fff; color: #172b4d; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.balanceButtons button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.balanceButtons button:focus-visible { outline: 3px solid #ffc93c; outline-offset: 2px; }
+.balanceCaption { margin: 10px 0 0; color: #52647a; font-size: 12.5px; line-height: 1.5; }
+.solve { margin-top: 14px; }
+.solve ol { position: relative; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.solve ol::before { content: ''; position: absolute; left: 25px; top: 24px; bottom: 24px; width: 2px; background: #dde6f2; }
+.solve li { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #e3e9f4; border-radius: 14px; background: #fff; }
+.solveNo { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border: 1px solid #d5dfec; border-radius: 7px; background: #fff; color: #172b4d; font-size: 12px; font-weight: 800; }
+.solve li:last-child .solveNo { border-color: var(--accent); background: var(--accent); color: #fff; }
+.solveText { flex: 1; min-width: 0; display: grid; }
+.solveText small { color: #6b7a8c; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.solveText strong { font-size: 13.5px; }
+.solve .formula { padding: 6px 10px; font-size: 14px; }
+.solveCheck { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: #e9f8ef; color: #14532d; font-size: 13px; font-weight: 700; }
+@media (max-width: 420px) {
+  .lessonBar { flex-wrap: wrap; }
+  .lessonBarChips { width: 100%; justify-content: flex-start; padding-left: 52px; }
+  .lessonCard { flex-direction: column; gap: 12px; padding: 18px; }
+  .stepCard { padding: 16px 14px; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .balanceBeam, .balancePan { transition: none; } }

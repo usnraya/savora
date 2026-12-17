@@ -61,7 +61,7 @@ test.describe('aplikasi SMA pada ponsel', () => {
     await expect(page.getByRole('heading', { name: 'Mata pelajaran' })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/Dalam rencana|Belum tersedia/)).toHaveCount(0);
     await page.getByRole('link', { name: /Fisika/ }).first().click();
-    await expect(page.getByRole('heading', { name: 'Gerak lurus' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: 'Gerak lurus', exact: true })).toBeVisible({ timeout: 30_000 });
     await page.getByRole('button', { name: 'Mulai latihan' }).click();
     for (const answer of ['5 m/s', 'Kecepatannya tetap', '10 m/s', 'm/s²']) {
       await page.getByRole('button', { name: answer, exact: true }).click();
