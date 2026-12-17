@@ -5,6 +5,8 @@ import { z } from 'zod';
 import { createSupabaseClient } from '@/lib/supabase/server';
 import { requireRole } from '@/lib/auth/authorize';
 import { challenges, quizzes, type ChallengeId, type QuizId } from '@/lib/learning/content';
+import { sdLessons } from '@/lib/learning/sd-lessons';
+import type { QuizResult as PracticeResult } from '@/components/student-app/lesson-quiz';
 
 const quizId = z.enum(Object.keys(quizzes) as [QuizId]);
 const challengeId = z.enum(Object.keys(challenges) as [ChallengeId]);
@@ -32,6 +34,19 @@ export async function submitQuiz(id: string, answers: number[]): Promise<QuizRes
   } catch {
     return { ok: false, message: 'Hasil belum tersimpan. Masuk dengan akun demo SD dan coba lagi.' };
   }
+}
+
+// Shared practice screen (LessonQuiz). Only a perfect run is sent to the database, as before; the
+// database re-grades it and decides the XP. Other runs are scored here from the same answer key.
+export async function submitSdPractice(id: string, answers: number[]): Promise<PracticeResult> {
+  const parsed = z.object({ id: quizId, answers: answersSchema }).safeParse({ id, answers });
+  if (!parsed.success) return { ok: false, message: 'Jawaban belum sesuai. Periksa kembali.' };
+  const questions = sdLessons[parsed.data.id].questions;
+  const score = parsed.data.answers.filter((a, i) => questions[i]?.correct === a).length;
+  if (score < questions.length) return { ok: true, score, completed: false, firstTime: false, xp: 0, bonus: [], totalXp: null };
+  const saved = await submitQuiz(parsed.data.id, parsed.data.answers);
+  if (!saved.ok) return saved;
+  return { ok: true, score: saved.score, completed: saved.completed, firstTime: saved.xp > 0, xp: saved.xp, bonus: [], totalXp: null };
 }
 
 // The landing page is chosen from a fixed list, never taken from the form.

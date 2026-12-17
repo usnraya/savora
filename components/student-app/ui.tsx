@@ -1,19 +1,16 @@
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { StudentTitle } from './student-ui';
 import { flashFor } from '@/lib/protection/messages';
 import { levelTitle, type Progress } from '@/lib/learning/content';
 import styles from './app.module.css';
 
 // Page title under the shared student header (brand, inbox, and help live in StudentShell).
 // The home page has its own greeting heading, so it shows nothing here.
+// Page title under the shared student header: the same StudentTitle as SMP and SMA.
+// The home page has its own greeting heading, so it shows nothing here.
 export function AppHeader({ title, back, home = false }: { title: string; back?: string; home?: boolean }) {
   if (home) return null;
-  return (
-    <div className={styles.pageTitle}>
-      {back && <Link href={back} className={styles.studentBack} aria-label="Kembali"><ArrowLeft size={22} aria-hidden="true" /></Link>}
-      <h1>{title}</h1>
-    </div>
-  );
+  return <StudentTitle title={title} back={back} />;
 }
 
 export function Tabs({ base, current, items }: { base: string; current: string; items: { id: string; label: string }[] }) {

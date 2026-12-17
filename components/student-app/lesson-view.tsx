@@ -9,7 +9,7 @@ import { lessonViews, stepsFor } from '@/lib/learning/lesson-steps';
 import styles from './teen.module.css';
 
 type Props = {
-  app: 'SMP' | 'SMA';
+  app: 'SD' | 'SMP' | 'SMA';
   back: string;
   lesson: { id: LessonId; title: string; subject: string; summary: string; material: string[]; questions: unknown[] };
   done: boolean;

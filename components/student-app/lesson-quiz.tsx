@@ -3,21 +3,23 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, ChevronRight, RotateCcw, Sparkles, Star, X } from 'lucide-react';
-import type { Question } from '@/lib/learning/smp-content';
 import type { QuizDisplay } from '@/lib/learning/lesson-steps';
 import { LessonBar } from './lesson-bar';
 import { Formula, Rich } from './formula';
 import styles from './teen.module.css';
 
 const letters = ['A', 'B', 'C', 'D'];
+// SD questions have three options, SMP and SMA four; the server checks the answers either way.
+type PracticeQuestion = { question: string; options: readonly string[]; correct: number; explanation: string };
 
 export type QuizResult =
   | { ok: true; score: number; completed: boolean; firstTime: boolean; xp: number; bonus: { title: string; xp: number }[]; totalXp: number | null }
   | { ok: false; message: string };
 
 type Props = {
-  app: 'SMP' | 'SMA';
-  lesson: { id: string; subject: string; questions: Question[] };
+  app: 'SD' | 'SMP' | 'SMA';
+  lesson: { id: string; subject: string; questions: PracticeQuestion[] };
+  intro?: { title: string; text: string }; // reading text shown with every question (SD stories)
   title: string; // short practice name, e.g. "PLSV"
   display?: QuizDisplay[];
   next: { id: string; title: string } | null;
@@ -29,7 +31,7 @@ type Props = {
 // Practice on its own screen: one question at a time with instant feedback, then a result card. When
 // the last answer is checked the answers go to the server, which scores and records them. XP shown
 // here is only what the server actually gave.
-export function LessonQuiz({ app, lesson, title, display, next, base, submit, rewards }: Props) {
+export function LessonQuiz({ app, lesson, intro, title, display, next, base, submit, rewards }: Props) {
   const total = lesson.questions.length;
   const materi = `${base}/${lesson.id}`;
   const [step, setStep] = useState(0);
@@ -128,6 +130,12 @@ export function LessonQuiz({ app, lesson, title, display, next, base, submit, re
       </div>
       <div className={styles.quizBar} aria-hidden="true"><span style={{ width: `${((step + 1) / total) * 100}%` }} /></div>
 
+      {intro && (
+        <section className={styles.quizExample} aria-label="Bacaan untuk kuis">
+          <p className={styles.quizIntroTitle}>{intro.title}</p>
+          <p>{intro.text}</p>
+        </section>
+      )}
       <section className={styles.quizCard} aria-labelledby="soal">
         <p className={styles.quizKind}>Pilihan ganda</p>
         <h2 id="soal" className={styles.quizPrompt}>{view?.prompt ?? question.question}</h2>
@@ -138,6 +146,7 @@ export function LessonQuiz({ app, lesson, title, display, next, base, submit, re
             <blockquote><Rich text={view.example.text} /></blockquote>
           </figure>
         )}
+        <div role="group" aria-labelledby="soal">
         <ul className={styles.quizOptions}>
           {question.options.map((option, index) => {
             const state = shown ? (index === question.correct ? styles.optRight : index === picked ? styles.optWrong : styles.optDim) : '';
@@ -150,6 +159,7 @@ export function LessonQuiz({ app, lesson, title, display, next, base, submit, re
             );
           })}
         </ul>
+        </div>
         {shown && (
           <div className={`${styles.quizFeedback} ${right ? styles.fbRight : styles.fbWrong}`} role="status">
             <span className={styles.fbIcon} aria-hidden="true">{right ? <Check size={14} strokeWidth={3} /> : <X size={14} strokeWidth={3} />}</span>

@@ -924,3 +924,8 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .studentStage .brandMark, .studentStage .tile, .studentStage .btn, .studentStage .btnGhost, .studentStage .tab, .studentStage .tabOn, .studentStage .pill { font-family: 'Plus Jakarta Sans', sans-serif; }
 .pageTitle { display: flex; align-items: center; gap: 10px; min-height: 52px; margin: 12px 0 4px; }
 .pageTitle h1 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.2; }
+.plainList { margin: 0; padding: 0; list-style: none; }
+.plainList > li { display: grid; }
+.featureGrid .studentTile { position: relative; }
+:global([data-band='awal']) .featureGrid .studentTile strong { font-size: 18px; }
+:global([data-band='awal']) .featureGrid .studentTile { min-height: 96px; }

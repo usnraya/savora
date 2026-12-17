@@ -47,22 +47,21 @@ test.describe('aplikasi SD pada ponsel', () => {
     await masukSd(page);
     await page.goto('/sd/app/belajar');
     await expect(page.getByText('Segera hadir')).toHaveCount(0, { timeout: 30_000 });
-    for (const name of ['Matematika', 'Bahasa Indonesia', 'IPA', 'IPS', 'PPKn']) await expect(page.getByRole('link', { name: new RegExp(name) })).toBeVisible();
-    await page.getByRole('link', { name: /IPA/ }).click();
+    for (const name of ['Matematika', 'Bahasa Indonesia', 'IPA', 'IPS', 'PPKn']) await expect(page.getByRole('link', { name: new RegExp(`^${name}`) }).first()).toBeVisible();
+    await page.getByRole('link', { name: /^IPA/ }).click();
     await expect(page).toHaveURL('/sd/app/belajar/ipa', { timeout: 30_000 });
     await expect(page.getByRole('heading', { name: 'Makhluk hidup dan lingkungan' })).toBeVisible();
-    await page.getByRole('link', { name: /Mulai kuis|Main kuis lagi/ }).click();
+    await page.getByRole('link', { name: /Mulai latihan|Latihan lagi/ }).click();
     await expect(page.getByText('Soal 1 dari 5')).toBeVisible({ timeout: 30_000 });
     await page.getByRole('group').getByRole('button').nth(1).click();
-    await expect(page.getByText('Belum tepat.')).toBeVisible();
-    await expect(page.getByText(/Jawaban yang benar: Produsen/)).toBeVisible();
+    await expect(page.getByText(/Belum tepat, jawabannya [A-C]/)).toBeVisible();
     for (let i = 0; i < 4; i++) {
       await page.getByRole('button', { name: 'Soal berikutnya' }).click();
       await page.getByRole('group').getByRole('button').first().click();
     }
     await page.getByRole('button', { name: 'Lihat hasil' }).click();
-    await expect(page.getByRole('heading', { name: /Ayo coba lagi|Hampir sempurna/ })).toBeVisible();
-    await expect(page.getByText('Jawab semua benar untuk mendapat 10 XP.', { exact: false })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Ayo coba lagi|Kerja bagus/ })).toBeVisible();
+    await expect(page.getByText('Coba ulangi supaya semua benar', { exact: false })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
@@ -141,7 +140,7 @@ test.describe('aplikasi SD pada ponsel', () => {
     expect(hrefs.length).toBeGreaterThan(0);
     for (const href of hrefs) {
       await page.goto(href ?? '');
-      await expect(page.getByRole('link', { name: /Mulai kuis|Main kuis lagi/ })).toBeVisible({ timeout: 30_000 });
+      await expect(page.getByRole('link', { name: /Mulai latihan|Latihan lagi/ })).toBeVisible({ timeout: 30_000 });
     }
     await page.goto('/sd/app/bantuan');
     await page.getByRole('link', { name: 'Lihat laporanku' }).click();

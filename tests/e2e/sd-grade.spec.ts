@@ -18,7 +18,7 @@ async function jawab(page: Page, keys: number[]) {
     await page.getByRole('button', { name: i === keys.length - 1 ? 'Lihat hasil' : 'Soal berikutnya' }).click();
   }
   await expect(page.getByRole('heading', { name: 'Sempurna!' })).toBeVisible();
-  await expect(page.getByText(/Hebat! Kamu mendapat 10 XP\.|sudah pernah menyelesaikan/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/XP sudah masuk ke akunmu|sudah pernah kamu selesaikan/)).toBeVisible({ timeout: 30_000 });
 }
 
 const noScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
@@ -40,11 +40,11 @@ test.describe('SD menyesuaikan kelas', () => {
 
     await page.goto('/sd/app/belajar');
     await expect(page.getByText('MATERI KELAS 1')).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByRole('link', { name: /Penjumlahan dan pengurangan/ })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Huruf dan suku kata/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Penjumlahan dan pengurangan/ }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /Huruf dan suku kata/ }).first()).toBeVisible();
     await expect(page.getByText(/Pecahan|Perkalian/)).toHaveCount(0);
     await page.goto('/sd/app/belajar?tab=pilihan');
-    await expect(page.getByRole('link', { name: /Tubuhku milikku/ })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('link', { name: /Tubuhku milikku/ }).first()).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('Menjaga informasi pribadi')).toHaveCount(0);
 
     await page.goto('/sd/app/belajar/berhitung/kuis');
@@ -74,10 +74,10 @@ test.describe('SD menyesuaikan kelas', () => {
 
     await page.goto('/sd/app/belajar');
     await expect(page.getByText('MATERI KELAS 3')).toBeVisible({ timeout: 30_000 });
-    for (const name of ['Perkalian dasar', 'Membaca cerita pendek', 'Wujud benda']) await expect(page.getByRole('link', { name: new RegExp(name) })).toBeVisible();
+    for (const name of ['Perkalian dasar', 'Membaca cerita pendek', 'Wujud benda']) await expect(page.getByRole('link', { name: new RegExp(name) }).first()).toBeVisible();
     await expect(page.getByText(/Pecahan|Huruf dan suku kata/)).toHaveCount(0);
     await page.goto('/sd/app/belajar?tab=pilihan');
-    await expect(page.getByRole('link', { name: /Keamanan digital/ })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('link', { name: /Keamanan digital/ }).first()).toBeVisible({ timeout: 30_000 });
 
     await page.goto('/sd/app/belajar/cerita/kuis');
     await expect(page.getByRole('region', { name: 'Bacaan untuk kuis' })).toContainText('Dina menemukan dompet');
