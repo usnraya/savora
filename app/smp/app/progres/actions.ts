@@ -9,7 +9,7 @@ import type { QuizResult } from '@/components/student-app/lesson-quiz';
 
 const quizId = z.enum(smpQuizIds as [SmpQuizId, ...SmpQuizId[]]);
 const challengeId = z.enum(Object.keys(smpChallenges) as [SmpChallengeId]);
-const answers = z.array(z.number().int().min(0).max(2)).length(4);
+const answers = z.array(z.number().int().min(0).max(3)).length(4);
 
 export type SmpQuizResult = QuizResult;
 

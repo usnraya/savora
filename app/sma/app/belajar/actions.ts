@@ -7,7 +7,7 @@ import { createSupabaseClient } from '@/lib/supabase/server';
 import type { QuizResult } from '@/components/student-app/lesson-quiz';
 
 const quizId = z.enum(smaQuizIds as [SmaQuizId, ...SmaQuizId[]]);
-const answers = z.array(z.number().int().min(0).max(2)).length(4);
+const answers = z.array(z.number().int().min(0).max(3)).length(4);
 
 // Only the lesson id and answer indexes cross the boundary; the server decides identity and score.
 export async function submitSmaQuiz(id: string, picked: number[]): Promise<QuizResult> {

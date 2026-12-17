@@ -14,10 +14,10 @@ export const smaLessons: SmaLesson[] = [
       'Titik potong dengan sumbu x didapat saat f(x) = 0. Contoh: 2x − 6 = 0, sehingga x = 3.',
     ],
     questions: [
-      { question: 'Jika f(x) = 2x + 3, berapa nilai f(4)?', options: ['8', '11', '14'], correct: 1, explanation: '2 × 4 + 3 = 11.' },
-      { question: 'Gradien garis y = −3x + 5 adalah ...', options: ['5', '−3', '3'], correct: 1, explanation: 'Gradien adalah koefisien x, yaitu −3.' },
-      { question: 'Gradien garis yang melalui (1, 2) dan (3, 8) adalah ...', options: ['3', '2', '6'], correct: 0, explanation: '(8 − 2) ÷ (3 − 1) = 6 ÷ 2 = 3.' },
-      { question: 'Garis y = 4x − 8 memotong sumbu x di ...', options: ['x = −2', 'x = 2', 'x = 8'], correct: 1, explanation: '4x − 8 = 0, jadi x = 2.' },
+      { question: 'Jika f(x) = 2x + 3, berapa nilai f(4)?', options: ['8', '14', '11', '5'], correct: 2, explanation: 'Ganti x dengan 4: f(4) = 2 × 4 + 3 = 8 + 3 = 11.' },
+      { question: 'Gradien garis y = −3x + 5 adalah ...', options: ['5', '3', '−5', '−3'], correct: 3, explanation: 'Pada bentuk y = mx + c, gradien adalah koefisien x, yaitu −3. Garisnya turun.' },
+      { question: 'Gradien garis yang melalui A(1, 2) dan B(3, 8) adalah ...', options: ['3', '2', '6', '4'], correct: 0, explanation: 'm = (8 − 2) ÷ (3 − 1) = 6 ÷ 2 = 3.' },
+      { question: 'Garis y = 4x − 8 memotong sumbu x di ...', options: ['x = −2', 'x = 2', 'x = 8', 'x = 4'], correct: 1, explanation: 'Di sumbu x, nilai y = 0: 4x − 8 = 0, jadi 4x = 8 dan x = 2.' },
     ],
   },
   {
@@ -28,10 +28,10 @@ export const smaLessons: SmaLesson[] = [
       'Satuan SI: jarak dalam meter (m), kecepatan dalam m/s, percepatan dalam m/s².',
     ],
     questions: [
-      { question: 'Sepeda menempuh 100 m dalam 20 s dengan kecepatan tetap. Kecepatannya ...', options: ['2 m/s', '5 m/s', '2000 m/s'], correct: 1, explanation: '100 ÷ 20 = 5 m/s.' },
-      { question: 'Ciri gerak lurus beraturan adalah ...', options: ['Kecepatannya tetap', 'Percepatannya bertambah', 'Bendanya selalu diam'], correct: 0, explanation: 'GLB bergerak dengan kecepatan tetap, tanpa percepatan.' },
-      { question: 'Mobil mulai dari diam dengan percepatan 2 m/s² selama 5 s. Kecepatan akhirnya ...', options: ['7 m/s', '10 m/s', '2,5 m/s'], correct: 1, explanation: 'v = 0 + 2 × 5 = 10 m/s.' },
-      { question: 'Satuan percepatan dalam SI adalah ...', options: ['m/s', 'm/s²', 'km/jam'], correct: 1, explanation: 'Percepatan adalah perubahan kecepatan per detik: m/s².' },
+      { question: 'Sepeda menempuh 100 m dalam 20 s dengan kecepatan tetap. Kecepatannya ...', options: ['2 m/s', '20 m/s', '5 m/s', '2000 m/s'], correct: 2, explanation: 'v = s ÷ t = 100 ÷ 20 = 5 m/s.' },
+      { question: 'Ciri gerak lurus beraturan adalah ...', options: ['Percepatannya bertambah', 'Kecepatannya tetap', 'Bendanya selalu diam', 'Arahnya selalu berubah'], correct: 1, explanation: 'GLB bergerak dengan kecepatan tetap, jadi jarak yang ditempuh tiap detik selalu sama.' },
+      { question: 'Mobil mulai dari diam dengan percepatan 2 m/s² selama 5 s. Kecepatan akhirnya ...', options: ['7 m/s', '2,5 m/s', '12 m/s', '10 m/s'], correct: 3, explanation: 'v = v₀ + a × t = 0 + 2 × 5 = 10 m/s.' },
+      { question: 'Satuan percepatan dalam SI adalah ...', options: ['m/s²', 'm/s', 'km/jam', 'm'], correct: 0, explanation: 'Percepatan adalah perubahan kecepatan (m/s) setiap detik, jadi satuannya m/s².' },
     ],
   },
   {
@@ -42,10 +42,10 @@ export const smaLessons: SmaLesson[] = [
       'Contoh di rumah: cuka dan air jeruk bersifat asam, air sabun bersifat basa, air murni netral.',
     ],
     questions: [
-      { question: 'Larutan dengan pH 3 bersifat ...', options: ['Basa', 'Netral', 'Asam'], correct: 2, explanation: 'pH di bawah 7 berarti asam.' },
-      { question: 'Lakmus merah berubah menjadi biru. Larutannya bersifat ...', options: ['Basa', 'Asam', 'Netral'], correct: 0, explanation: 'Basa membirukan lakmus merah.' },
-      { question: 'Bahan di rumah yang bersifat basa adalah ...', options: ['Cuka', 'Air sabun', 'Air jeruk'], correct: 1, explanation: 'Sabun bersifat basa; cuka dan jeruk asam.' },
-      { question: 'Air murni pada suhu ruang memiliki pH sekitar ...', options: ['1', '7', '14'], correct: 1, explanation: 'Air murni netral, pH sekitar 7.' },
+      { question: 'Larutan dengan pH 3 bersifat ...', options: ['Basa', 'Asam', 'Netral', 'Tidak dapat ditentukan'], correct: 1, explanation: 'pH di bawah 7 berarti asam. Makin kecil pH, makin kuat asamnya.' },
+      { question: 'Kertas lakmus merah dicelupkan ke larutan dan berubah menjadi biru. Larutannya bersifat ...', options: ['Asam', 'Netral', 'Tidak dapat ditentukan', 'Basa'], correct: 3, explanation: 'Basa mengubah lakmus merah menjadi biru.' },
+      { question: 'Bahan di rumah yang bersifat basa adalah ...', options: ['Air sabun', 'Cuka', 'Air jeruk', 'Air murni'], correct: 0, explanation: 'Sabun bersifat basa. Cuka dan air jeruk asam, air murni netral.' },
+      { question: 'Air murni pada suhu ruang memiliki pH sekitar ...', options: ['1', '14', '7', '3'], correct: 2, explanation: 'Air murni netral, pH-nya sekitar 7.' },
     ],
   },
   {
@@ -56,10 +56,10 @@ export const smaLessons: SmaLesson[] = [
       'Kata depan seperti "di" atau "dalam" di awal kalimat bisa membuat subjek kabur. "Di sekolah kami mengadakan lomba" lebih baik ditulis "Sekolah kami mengadakan lomba".',
     ],
     questions: [
-      { question: 'Kalimat yang efektif adalah ...', options: ['Para siswa-siswa berkumpul di aula.', 'Para siswa berkumpul di aula.', 'Para siswa-siswa sedang pada berkumpul di aula.'], correct: 1, explanation: '"Para" sudah bermakna jamak, jadi kata tidak perlu diulang.' },
-      { question: '"Kami naik ke atas panggung." Kata yang berlebihan adalah ...', options: ['Kami', 'atas', 'panggung'], correct: 1, explanation: 'Naik sudah berarti ke atas, cukup "naik ke panggung".' },
-      { question: 'Ciri kalimat efektif adalah ...', options: ['Memakai kata sebanyak mungkin', 'Hemat kata dan jelas maknanya', 'Selalu diawali kata sambung'], correct: 1, explanation: 'Kalimat efektif hemat dan jelas.' },
-      { question: 'Perbaikan untuk "Di sekolah kami mengadakan pentas seni." adalah ...', options: ['Sekolah kami mengadakan pentas seni.', 'Di sekolah kami pentas seni.', 'Di sekolah kami, mengadakan pentas.'], correct: 0, explanation: 'Tanpa "di", subjeknya menjadi jelas: sekolah kami.' },
+      { question: 'Kalimat yang efektif adalah ...', options: ['Para siswa-siswa berkumpul di aula.', 'Para siswa-siswa sedang pada berkumpul di aula.', 'Para siswa berkumpul di aula.', 'Para siswa-siswa pada berkumpul.'], correct: 2, explanation: '"Para" sudah bermakna jamak, jadi kata "siswa" tidak perlu diulang.' },
+      { question: '"Kami naik ke atas panggung." Kata yang berlebihan adalah ...', options: ['Kami', 'panggung', 'naik', 'atas'], correct: 3, explanation: 'Naik sudah berarti bergerak ke atas. Cukup tulis "Kami naik ke panggung."' },
+      { question: 'Ciri kalimat efektif adalah ...', options: ['Hemat kata dan jelas maknanya', 'Memakai kata sebanyak mungkin', 'Selalu diawali kata sambung', 'Memakai bahasa gaul'], correct: 0, explanation: 'Kalimat efektif hemat kata, jelas, logis, dan tidak bermakna ganda.' },
+      { question: 'Perbaikan yang tepat untuk "Di sekolah kami mengadakan pentas seni." adalah ...', options: ['Di sekolah kami pentas seni.', 'Sekolah kami mengadakan pentas seni.', 'Di sekolah kami, mengadakan pentas.', 'Di dalam sekolah kami mengadakan pentas seni.'], correct: 1, explanation: 'Tanpa kata "di", subjeknya menjadi jelas: sekolah kami.' },
     ],
   },
   {
@@ -70,10 +70,10 @@ export const smaLessons: SmaLesson[] = [
       'Beberapa V3 tidak beraturan: build → built, write → written, eat → eaten.',
     ],
     questions: [
-      { question: 'The passive form of "Rina writes a letter." is ...', options: ['A letter is written by Rina.', 'A letter writes by Rina.', 'A letter was write by Rina.'], correct: 0, explanation: 'Present passive: is + written.' },
-      { question: 'The windows ___ cleaned yesterday.', options: ['is', 'was', 'were'], correct: 2, explanation: 'Windows jamak dan lampau, jadi were.' },
-      { question: 'The V3 form of "build" is ...', options: ['builded', 'built', 'building'], correct: 1, explanation: 'Build tidak beraturan: build, built, built.' },
-      { question: 'Which sentence is passive?', options: ['They play football.', 'The cake was eaten.', 'She is eating cake.'], correct: 1, explanation: 'Was + eaten adalah pola pasif.' },
+      { question: 'The passive form of "Rina writes a letter." is ...', options: ['A letter writes by Rina.', 'A letter is written by Rina.', 'A letter was write by Rina.', 'A letter is write by Rina.'], correct: 1, explanation: 'Present passive: is + V3. Write → written.' },
+      { question: 'The windows ___ cleaned yesterday.', options: ['is', 'was', 'are', 'were'], correct: 3, explanation: 'Windows jamak dan kejadiannya kemarin (lampau), jadi pakai were.' },
+      { question: 'The V3 form of "build" is ...', options: ['built', 'builded', 'building', 'builds'], correct: 0, explanation: 'Build tidak beraturan: build, built, built.' },
+      { question: 'Which sentence is passive?', options: ['They play football.', 'She is eating cake.', 'The cake was eaten.', 'We eat cake.'], correct: 2, explanation: 'Was + eaten (be + V3) adalah pola kalimat pasif.' },
     ],
   },
   {
@@ -84,10 +84,10 @@ export const smaLessons: SmaLesson[] = [
       'Tanda bahaya sejak awal: akun baru yang cepat akrab, memuji berlebihan, meminta pindah ke aplikasi lain, lalu meminta foto pribadi. Apa pun yang dikirim bisa disalin dan disebar tanpa izinmu.',
     ],
     questions: [
-      { question: 'Seseorang mengancam menyebarkan fotomu kecuali kamu mengirim uang. Langkah yang tepat adalah ...', options: ['Langsung membayar supaya selesai', 'Simpan bukti, jangan menuruti, dan ceritakan ke orang dewasa tepercaya', 'Hapus semua pesan dan diam saja'], correct: 1, explanation: 'Menuruti pelaku biasanya membuat ancaman berlanjut. Bukti membantu orang dewasa menolongmu.' },
-      { question: 'Jika seseorang menjadi korban pemerasan online, siapa yang salah?', options: ['Pelaku yang mengancam', 'Korban karena pernah percaya', 'Teman yang mengetahuinya'], correct: 0, explanation: 'Yang salah selalu pelaku. Korban berhak dibantu tanpa disalahkan.' },
-      { question: 'Mengapa sebaiknya tidak mengirim foto pribadi, bahkan ke orang dekat?', options: ['Kualitas fotonya turun', 'Foto bisa disalin dan disebar tanpa izinmu', 'Kuota internet cepat habis'], correct: 1, explanation: 'Setelah terkirim, kamu tidak bisa mengendalikan foto itu lagi.' },
-      { question: 'Akun baru cepat akrab, lalu meminta pindah ke aplikasi lain dan meminta foto. Ini ...', options: ['Tanda bahaya: hentikan dan ceritakan', 'Hal biasa dalam pertemanan', 'Tanda dia tulus'], correct: 0, explanation: 'Pola ini sering dipakai pelaku. Hentikan percakapan dan cerita ke orang tepercaya.' },
+      { question: 'Seseorang mengirim pesan: "Kirim uang sekarang, atau fotomu kusebar." Langkah yang tepat adalah ...', options: ['Langsung membayar supaya selesai', 'Hapus semua pesan dan diam saja', 'Simpan bukti, jangan menuruti, dan ceritakan ke orang dewasa tepercaya', 'Membalas dengan ancaman'], correct: 2, explanation: 'Menuruti pelaku biasanya membuat ancaman berlanjut. Bukti membantu orang dewasa menolongmu.' },
+      { question: 'Jika seseorang menjadi korban pemerasan online, siapa yang salah?', options: ['Korban karena pernah percaya', 'Pelaku yang mengancam', 'Teman yang mengetahuinya', 'Korban dan pelaku sama-sama salah'], correct: 1, explanation: 'Yang salah selalu pelaku. Korban berhak dibantu tanpa disalahkan.' },
+      { question: 'Mengapa sebaiknya tidak mengirim foto pribadi, bahkan ke orang dekat?', options: ['Foto bisa disalin dan disebar tanpa izinmu', 'Kualitas fotonya turun', 'Kuota internet cepat habis', 'Foto akan terhapus otomatis'], correct: 0, explanation: 'Setelah terkirim, kamu tidak bisa mengendalikan foto itu lagi.' },
+      { question: 'Akun baru cepat akrab, lalu meminta pindah ke aplikasi lain dan meminta foto. Ini ...', options: ['Hal biasa dalam pertemanan', 'Tanda dia tulus', 'Kesempatan mendapat teman baru', 'Tanda bahaya: hentikan dan ceritakan'], correct: 3, explanation: 'Pola ini sering dipakai pelaku. Hentikan percakapan dan cerita ke orang tepercaya.' },
     ],
   },
   {
@@ -98,10 +98,10 @@ export const smaLessons: SmaLesson[] = [
       'Persetujuan harus sukarela dan bisa ditarik kapan saja. Diam, takut, atau terpaksa bukan persetujuan. Menolak hal yang membuatmu tidak nyaman adalah hakmu.',
     ],
     questions: [
-      { question: 'Tanda relasi yang tidak sehat adalah ...', options: ['Saling mendukung cita-cita', 'Memaksa meminta kata sandi media sosial', 'Menghargai waktu bersama teman'], correct: 1, explanation: 'Meminta kata sandi adalah bentuk kontrol, bukan tanda sayang.' },
-      { question: 'Persetujuan (consent) yang benar adalah ...', options: ['Diam berarti setuju', 'Sukarela dan bisa ditarik kapan saja', 'Sekali setuju berarti selamanya'], correct: 1, explanation: 'Persetujuan harus bebas dan boleh berubah.' },
-      { question: 'Temanmu bercerita pacarnya sering marah kalau ia bertemu teman lain. Respons yang mendukung adalah ...', options: ['"Itu wajar, tandanya sayang."', '"Kamu yang salah, jangan bikin dia marah."', '"Aku dengar. Itu tidak sehat. Mau cerita ke orang dewasa tepercaya bareng?"'], correct: 2, explanation: 'Dengarkan tanpa menyalahkan, lalu tawarkan bantuan mencari orang dewasa tepercaya.' },
-      { question: 'Menolak ajakan yang membuatmu tidak nyaman adalah ...', options: ['Hakmu', 'Tidak sopan', 'Tanda tidak sayang'], correct: 0, explanation: 'Batasan pribadimu layak dihormati.' },
+      { question: 'Tanda relasi yang tidak sehat adalah ...', options: ['Saling mendukung cita-cita', 'Menghargai waktu bersama teman', 'Jujur tentang perasaan', 'Memaksa meminta kata sandi media sosial'], correct: 3, explanation: 'Meminta kata sandi adalah bentuk kontrol, bukan tanda sayang.' },
+      { question: 'Persetujuan (consent) yang benar adalah ...', options: ['Diam berarti setuju', 'Sekali setuju berarti selamanya', 'Sukarela dan bisa ditarik kapan saja', 'Boleh dipaksa kalau sudah pacaran'], correct: 2, explanation: 'Persetujuan harus bebas, jelas, dan boleh berubah kapan saja.' },
+      { question: 'Temanmu bercerita pacarnya sering marah kalau ia bertemu teman lain dan minta memeriksa HP-nya. Respons yang mendukung adalah ...', options: ['"Itu wajar, tandanya sayang."', '"Aku dengar. Itu tidak sehat. Mau cerita ke orang dewasa tepercaya bareng?"', '"Kamu yang salah, jangan bikin dia marah."', '"Ya sudah, turuti saja biar aman."'], correct: 1, explanation: 'Dengarkan tanpa menyalahkan, lalu tawarkan bantuan mencari orang dewasa tepercaya.' },
+      { question: 'Menolak ajakan yang membuatmu tidak nyaman adalah ...', options: ['Hakmu', 'Tidak sopan', 'Tanda tidak sayang', 'Harus disertai alasan panjang'], correct: 0, explanation: 'Batasan pribadimu layak dihormati, tanpa perlu alasan panjang.' },
     ],
   },
 ];

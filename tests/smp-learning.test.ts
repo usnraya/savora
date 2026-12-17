@@ -14,7 +14,7 @@ beforeEach(() => { vi.clearAllMocks(); mocks.requireRole.mockResolvedValue({ use
 
 describe('SMP learning action', () => {
   it('rejects unknown lessons, wrong answer counts and out-of-range indexes', async () => {
-    for (const [id, answers] of [['unknown', [0, 1, 2, 0]], ['smp-matematika', [0, 1, 2]], ['smp-matematika', [0, 1, 2, 3]], ['smp-matematika', [0, 1, -1, 1]]] as const) {
+    for (const [id, answers] of [['unknown', [0, 1, 2, 0]], ['smp-matematika', [0, 1, 2]], ['smp-matematika', [0, 1, 2, 4]], ['smp-matematika', [0, 1, -1, 1]]] as const) {
       expect((await submitSmpQuiz(id, [...answers])).ok).toBe(false);
     }
     expect(mocks.rpc).not.toHaveBeenCalled();
@@ -51,11 +51,13 @@ describe('SMP learning action', () => {
 
 describe('SMP content and migration', () => {
   const sql = readFileSync('supabase/migrations/20261214000008_smp_learning.sql', 'utf8');
+  const keys = readFileSync('supabase/migrations/20261217000034_four_option_quizzes.sql', 'utf8');
   it('matches all six answer keys', () => {
     expect(smpLessons).toHaveLength(6);
     for (const lesson of smpLessons) {
       expect(lesson.questions).toHaveLength(4);
-      expect(sql, lesson.id).toContain(`('${lesson.id}', array[${lesson.questions.map((q) => q.correct).join(',')}]::smallint[], 10)`);
+      expect(keys, lesson.id).toContain(`('${lesson.id}', array[${lesson.questions.map((q) => q.correct).join(',')}]::smallint[])`);
+      for (const q of lesson.questions) expect(new Set(q.options).size).toBe(4);
     }
   });
   it('matches level thresholds and challenge XP', () => {

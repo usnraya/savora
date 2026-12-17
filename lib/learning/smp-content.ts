@@ -1,5 +1,6 @@
-// SMP (grade 7-9) lessons. Answer indexes must match private.learning_quizzes (checked in tests).
-export type Question = { question: string; options: [string, string, string]; correct: 0 | 1 | 2; explanation: string };
+// SMP (grade 7-9) lessons. Answer indexes must match private.smp_quizzes (checked in tests).
+// Four options (A–D); the server accepts answer indexes 0–3 for SMP and SMA (migration 34).
+export type Question = { question: string; options: [string, string, string, string]; correct: 0 | 1 | 2 | 3; explanation: string };
 export type Lesson = { id: SmpQuizId; title: string; subject: string; summary: string; material: string[]; questions: Question[] };
 
 export type SmpQuizId = 'smp-matematika' | 'smp-bahasa-indonesia' | 'smp-ipa' | 'smp-bahasa-inggris' | 'smp-keamanan-digital' | 'smp-empati';
@@ -13,10 +14,10 @@ export const smpLessons: Lesson[] = [
       'Contoh: 2x + 3 = 11. Kurangi 3 di kedua ruas, sehingga 2x = 8. Bagi kedua ruas dengan 2, sehingga x = 4. Cek: 2(4) + 3 = 11, benar.',
     ],
     questions: [
-      { question: 'Berapa nilai x pada x + 7 = 15?', options: ['6', '8', '22'], correct: 1, explanation: 'x = 15 − 7 = 8.' },
-      { question: 'Penyelesaian 3x = 18 adalah ...', options: ['x = 6', 'x = 15', 'x = 54'], correct: 0, explanation: '18 ÷ 3 = 6.' },
-      { question: 'Jika 2x − 5 = 9, maka x = ...', options: ['2', '7', '14'], correct: 1, explanation: '2x = 14, jadi x = 7.' },
-      { question: 'Mengapa kedua ruas harus diberi operasi yang sama?', options: ['Agar persamaan tetap seimbang', 'Agar angkanya lebih besar', 'Agar variabelnya hilang'], correct: 0, explanation: 'Operasi yang sama menjaga kesetaraan kedua ruas.' },
+      { question: 'Berapa nilai x pada x + 7 = 15?', options: ['6', '8', '15', '22'], correct: 1, explanation: 'Kurangi 7 di kedua ruas: x = 15 − 7 = 8. Cek: 8 + 7 = 15.' },
+      { question: 'Penyelesaian 3x = 18 adalah ...', options: ['x = 3', 'x = 15', 'x = 54', 'x = 6'], correct: 3, explanation: 'Bagi kedua ruas dengan 3: x = 18 ÷ 3 = 6. Cek: 3 × 6 = 18.' },
+      { question: 'Jika 2x − 5 = 9, maka x = ...', options: ['2', '4', '7', '14'], correct: 2, explanation: 'Tambah 5 di kedua ruas: 2x = 14. Bagi dengan 2: x = 7. Cek: 2(7) − 5 = 9.' },
+      { question: 'Pada langkah 2x + 3 − 3 = 11 − 3, mengapa kedua ruas dikurangi 3?', options: ['Agar persamaan tetap seimbang', 'Agar angkanya lebih besar', 'Agar variabelnya hilang', 'Agar hasilnya selalu genap'], correct: 0, explanation: 'Operasi yang sama di kedua ruas menjaga timbangan tetap seimbang, jadi nilai x tidak berubah.' },
     ],
   },
   {
@@ -26,10 +27,10 @@ export const smpLessons: Lesson[] = [
       'Kalimat utama memuat gagasan pokok paragraf, sedangkan kalimat penjelas memberi rincian. Gunakan kata penghubung seperti karena, oleh sebab itu, dan misalnya.',
     ],
     questions: [
-      { question: 'Bagian teks eksposisi yang berisi pendapat penulis disebut ...', options: ['Tesis', 'Argumentasi', 'Penegasan ulang'], correct: 0, explanation: 'Tesis memuat pernyataan pendapat penulis.' },
-      { question: '"Membaca setiap hari melatih konsentrasi karena otak terbiasa fokus." Kalimat ini berisi ...', options: ['Alasan yang mendukung pendapat', 'Perintah kepada pembaca', 'Cerita pengalaman pribadi'], correct: 0, explanation: 'Kalimat memberi alasan dengan kata karena.' },
-      { question: 'Kata hubung yang menunjukkan akibat adalah ...', options: ['karena', 'oleh sebab itu', 'misalnya'], correct: 1, explanation: '"Oleh sebab itu" menghubungkan sebab dengan akibatnya.' },
-      { question: 'Tujuan utama teks eksposisi adalah ...', options: ['Membuat pembaca tertawa', 'Menjelaskan gagasan dengan fakta dan alasan', 'Menceritakan kejadian berurutan'], correct: 1, explanation: 'Eksposisi menjelaskan dan meyakinkan dengan fakta.' },
+      { question: '"Sekolah sebaiknya menyediakan pojok baca di setiap kelas." Kalimat pembuka teks eksposisi ini disebut ...', options: ['Argumentasi', 'Tesis', 'Penegasan ulang', 'Orientasi'], correct: 1, explanation: 'Kalimat itu berisi pendapat penulis yang akan dibuktikan, jadi disebut tesis.' },
+      { question: '"Membaca setiap hari melatih konsentrasi karena otak terbiasa fokus." Kalimat ini berisi ...', options: ['Perintah kepada pembaca', 'Cerita pengalaman pribadi', 'Alasan yang mendukung pendapat', 'Penegasan ulang'], correct: 2, explanation: 'Ada kata "karena" yang memberi alasan untuk mendukung pendapat. Itu ciri argumentasi.' },
+      { question: '"Hujan turun deras sejak pagi. ___ upacara dipindahkan ke aula." Kata hubung yang tepat adalah ...', options: ['Karena', 'Misalnya', 'Selain itu', 'Oleh sebab itu'], correct: 3, explanation: 'Upacara dipindah adalah akibat dari hujan, jadi pakai kata hubung akibat: "Oleh sebab itu".' },
+      { question: 'Tujuan utama teks eksposisi adalah ...', options: ['Menjelaskan gagasan dengan fakta dan alasan', 'Membuat pembaca tertawa', 'Menceritakan kejadian berurutan', 'Menggambarkan benda secara rinci'], correct: 0, explanation: 'Eksposisi menjelaskan gagasan dengan fakta dan alasan supaya pembaca paham atau yakin.' },
     ],
   },
   {
@@ -39,10 +40,10 @@ export const smpLessons: Lesson[] = [
       'Energi potensial dimiliki benda karena kedudukannya, misalnya buku di rak. Energi kinetik dimiliki benda yang bergerak. Buku yang jatuh mengubah energi potensial menjadi kinetik.',
     ],
     questions: [
-      { question: 'Perubahan energi pada kipas angin yang menyala adalah ...', options: ['Listrik menjadi gerak', 'Gerak menjadi listrik', 'Cahaya menjadi panas'], correct: 0, explanation: 'Kipas memakai listrik untuk bergerak.' },
-      { question: 'Benda yang diam di tempat tinggi memiliki energi ...', options: ['Kinetik', 'Potensial', 'Bunyi'], correct: 1, explanation: 'Kedudukan tinggi menyimpan energi potensial.' },
-      { question: 'Pernyataan benar tentang hukum kekekalan energi:', options: ['Energi dapat hilang sepenuhnya', 'Energi berubah bentuk tetapi jumlahnya tetap', 'Energi hanya ada pada benda bergerak'], correct: 1, explanation: 'Energi hanya berubah bentuk.' },
-      { question: 'Lampu pijar menghasilkan cahaya dan juga ...', options: ['Panas', 'Suara keras', 'Air'], correct: 0, explanation: 'Sebagian energi listrik berubah menjadi panas.' },
+      { question: 'Kipas angin menyala setelah steker dicolokkan. Perubahan energinya adalah ...', options: ['Gerak menjadi listrik', 'Listrik menjadi gerak', 'Cahaya menjadi panas', 'Panas menjadi bunyi'], correct: 1, explanation: 'Energi yang masuk adalah listrik, lalu baling-baling berputar. Jadi listrik berubah menjadi gerak.' },
+      { question: 'Buku diam di atas rak setinggi 2 meter. Energi yang dimiliki buku itu adalah energi ...', options: ['Kinetik', 'Bunyi', 'Potensial', 'Cahaya'], correct: 2, explanation: 'Buku diam, tetapi berada di tempat tinggi. Kedudukan itu menyimpan energi potensial.' },
+      { question: 'Pernyataan yang benar tentang hukum kekekalan energi adalah ...', options: ['Energi dapat hilang sepenuhnya', 'Energi hanya ada pada benda bergerak', 'Energi bisa dibuat dari ketiadaan', 'Energi berubah bentuk tetapi jumlahnya tetap'], correct: 3, explanation: 'Energi tidak dapat diciptakan atau dimusnahkan, hanya berubah bentuk.' },
+      { question: 'Lampu pijar mengubah energi listrik menjadi cahaya dan juga ...', options: ['Air', 'Panas', 'Suara keras', 'Angin'], correct: 1, explanation: 'Udara di sekitar lampu pijar terasa hangat karena sebagian energi listrik berubah menjadi panas.' },
     ],
   },
   {
@@ -52,10 +53,10 @@ export const smpLessons: Lesson[] = [
       'Untuk kalimat negatif dan tanya gunakan do atau does: "He does not like noodles." "Do you study at night?" Kata keterangan frekuensi: always, usually, sometimes, never.',
     ],
     questions: [
-      { question: 'Choose the correct sentence.', options: ['She go to school at 6.30.', 'She goes to school at 6.30.', 'She going to school at 6.30.'], correct: 1, explanation: 'Subjek she memakai kata kerja dengan -es: goes.' },
-      { question: 'Complete: He ___ not like spicy food.', options: ['do', 'does', 'is'], correct: 1, explanation: 'Subjek he memakai does untuk negatif.' },
-      { question: 'The word "always" means ...', options: ['selalu', 'tidak pernah', 'kadang-kadang'], correct: 0, explanation: 'Always berarti selalu.' },
-      { question: 'Which question is correct?', options: ['Does she plays the piano?', 'Do she play the piano?', 'Does she play the piano?'], correct: 2, explanation: 'Setelah does, kata kerja kembali ke bentuk dasar: play.' },
+      { question: 'Choose the correct sentence.', options: ['She go to school at 6.30.', 'She going to school at 6.30.', 'She goes to school at 6.30.', 'She gos to school at 6.30.'], correct: 2, explanation: 'Subjek she memakai kata kerja + -es untuk kata yang berakhiran o: go → goes.' },
+      { question: 'Complete: He ___ not like spicy food.', options: ['do', 'is', 'are', 'does'], correct: 3, explanation: 'Subjek he, she, it memakai does untuk kalimat negatif: He does not like spicy food.' },
+      { question: '"I always brush my teeth before bed." The word "always" means ...', options: ['tidak pernah', 'selalu', 'kadang-kadang', 'biasanya'], correct: 1, explanation: 'Always berarti selalu, yaitu dilakukan setiap kali.' },
+      { question: 'Which question is correct?', options: ['Does she play the piano?', 'Does she plays the piano?', 'Do she play the piano?', 'Is she play the piano?'], correct: 0, explanation: 'Pakai does untuk subjek she, lalu kata kerja kembali ke bentuk dasar: play.' },
     ],
   },
   {
@@ -66,10 +67,10 @@ export const smpLessons: Lesson[] = [
       'Jaga privasi: jangan membagikan alamat, nomor telepon, lokasi, atau kata sandi.',
     ],
     questions: [
-      { question: 'Yang termasuk jejak digital adalah ...', options: ['Komentar dan foto yang kamu unggah', 'Hanya pesan yang sudah dihapus', 'Hanya kata sandimu'], correct: 0, explanation: 'Unggahan dan komentar meninggalkan jejak.' },
-      { question: 'Sebelum membagikan kabar yang mengejutkan, langkah terbaik adalah ...', options: ['Langsung membagikan agar teman tahu', 'Memeriksa sumber dan tanggalnya', 'Menambahkan kata-kata yang lebih seram'], correct: 1, explanation: 'Periksa sumber dan tanggal sebelum membagikan.' },
-      { question: 'Informasi yang sebaiknya tidak dibagikan secara publik adalah ...', options: ['Hobi umum', 'Alamat rumah dan lokasi saat ini', 'Warna favorit'], correct: 1, explanation: 'Alamat dan lokasi dapat membahayakan keselamatan.' },
-      { question: 'Akun asing meminta foto pribadimu. Sebaiknya kamu ...', options: ['Mengirimnya agar tidak dimusuhi', 'Tidak membalas, menyimpan bukti, dan bercerita kepada orang dewasa tepercaya', 'Meminta imbalan dulu'], correct: 1, explanation: 'Jangan mengirim foto pribadi; minta bantuan orang dewasa tepercaya.' },
+      { question: 'Yang termasuk jejak digital adalah ...', options: ['Hanya pesan yang sudah dihapus', 'Hanya kata sandimu', 'Komentar dan foto yang kamu unggah', 'Tidak ada, karena internet selalu lupa'], correct: 2, explanation: 'Unggahan, komentar, dan tanda suka meninggalkan jejak yang bisa bertahan lama.' },
+      { question: 'Kamu menerima pesan berantai yang membuat panik. Langkah terbaik sebelum membagikannya adalah ...', options: ['Langsung membagikan agar teman tahu', 'Memeriksa sumber dan tanggalnya', 'Menambahkan kata-kata yang lebih seram', 'Membagikan ke grup kelas saja'], correct: 1, explanation: 'Huruf kapital, desakan menyebar, dan tanpa sumber adalah tanda hoaks. Periksa sumber dan tanggal dulu.' },
+      { question: 'Informasi yang sebaiknya tidak dibagikan secara publik adalah ...', options: ['Hobi umum', 'Warna favorit', 'Judul buku kesukaan', 'Alamat rumah dan lokasi saat ini'], correct: 3, explanation: 'Alamat dan lokasi saat ini bisa dipakai orang asing untuk menemukanmu.' },
+      { question: 'Akun asing meminta foto pribadimu. Sebaiknya kamu ...', options: ['Mengirimnya agar tidak dimusuhi', 'Meminta imbalan dulu', 'Tidak membalas, menyimpan bukti, dan bercerita kepada orang dewasa tepercaya', 'Menghapus akunmu lalu diam saja'], correct: 2, explanation: 'Jangan mengirim foto pribadi. Simpan bukti dan minta bantuan orang dewasa tepercaya. Kamu tidak salah.' },
     ],
   },
   {
@@ -79,10 +80,10 @@ export const smpLessons: Lesson[] = [
       'Saksi punya peran penting: tidak ikut menertawakan, menemani temanmu, dan melapor kepada orang dewasa tepercaya. Kamu tidak harus melawan pelaku sendirian; keselamatanmu juga penting.',
     ],
     questions: [
-      { question: 'Perilaku yang termasuk perundungan adalah ...', options: ['Bercanda yang disukai semua orang', 'Mengejek berulang kepada teman yang tidak nyaman', 'Berbeda pendapat dengan sopan'], correct: 1, explanation: 'Perundungan bersifat menyakiti dan berulang.' },
-      { question: 'Temanmu diejek di grup chat. Langkah yang baik adalah ...', options: ['Ikut mengirim stiker ejekan', 'Keluar grup tanpa berbuat apa-apa', 'Tidak ikut, menemani temanmu, dan melapor ke orang dewasa tepercaya'], correct: 2, explanation: 'Dukung korban dan cari bantuan orang dewasa tepercaya.' },
-      { question: 'Empati artinya ...', options: ['Berusaha memahami perasaan orang lain', 'Merasa lebih baik dari orang lain', 'Menghindari semua orang'], correct: 0, explanation: 'Empati adalah memahami perasaan orang lain.' },
-      { question: 'Jika menolong langsung terasa berbahaya, kamu sebaiknya ...', options: ['Menghadapi sendirian', 'Diam dan melupakannya', 'Mencari bantuan orang dewasa'], correct: 2, explanation: 'Keselamatanmu penting; minta bantuan orang dewasa.' },
+      { question: 'Perilaku yang termasuk perundungan adalah ...', options: ['Bercanda yang disukai semua orang', 'Berbeda pendapat dengan sopan', 'Mengejek berulang kepada teman yang tidak nyaman', 'Bermain bersama saat istirahat'], correct: 2, explanation: 'Perundungan menyakiti, dilakukan berulang, dan korbannya sulit membela diri.' },
+      { question: 'Di grup kelas, beberapa anak terus mengirim stiker ejekan untuk foto temanmu. Langkah yang baik adalah ...', options: ['Ikut mengirim stiker ejekan', 'Keluar grup tanpa berbuat apa-apa', 'Membalas dengan ejekan ke pelaku', 'Tidak ikut, menemani temanmu, dan melapor ke orang dewasa tepercaya'], correct: 3, explanation: 'Saksi yang baik tidak ikut menyakiti, mendukung korban, dan mencari bantuan orang dewasa tepercaya.' },
+      { question: 'Empati artinya ...', options: ['Berusaha memahami perasaan orang lain', 'Merasa lebih baik dari orang lain', 'Menghindari semua orang', 'Selalu setuju dengan teman'], correct: 0, explanation: 'Empati adalah berusaha memahami apa yang dirasakan orang lain.' },
+      { question: 'Jika menolong langsung terasa berbahaya, kamu sebaiknya ...', options: ['Menghadapi sendirian', 'Mencari bantuan orang dewasa', 'Diam dan melupakannya', 'Merekam lalu menyebarkannya'], correct: 1, explanation: 'Keselamatanmu juga penting. Orang dewasa tepercaya bisa membantu dengan aman.' },
     ],
   },
 ];

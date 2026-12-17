@@ -19,7 +19,7 @@ type Props = {
   app: 'Connect' | 'Rise';
   lesson: { id: string; subject: string; questions: Question[] };
   title: string; // short practice name, e.g. "PLSV"
-  display?: (QuizDisplay | null)[];
+  display?: QuizDisplay[];
   next: { id: string; title: string } | null;
   base: string; // e.g. /smp/app/belajar
   submit: (id: string, answers: number[]) => Promise<QuizResult>;
@@ -132,6 +132,12 @@ export function LessonQuiz({ app, lesson, title, display, next, base, submit, re
         <p className={styles.quizKind}>Pilihan ganda</p>
         <h2 id="soal" className={styles.quizPrompt}>{view?.prompt ?? question.question}</h2>
         {view?.formula && <div className={styles.quizFormula}><Formula value={view.formula} className={styles.formulaPlain} /></div>}
+        {view?.example && (
+          <figure className={styles.quizExample}>
+            <figcaption>{view.example.label}</figcaption>
+            <blockquote>{view.example.text}</blockquote>
+          </figure>
+        )}
         <ul className={styles.quizOptions}>
           {question.options.map((option, index) => {
             const state = shown ? (index === question.correct ? styles.optRight : index === picked ? styles.optWrong : styles.optDim) : '';

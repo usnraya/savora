@@ -384,3 +384,123 @@
   .quizNext .go { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .resultCard { animation: none; } .quizBar > span, .lessonBarLine > span { transition: none; } }
+
+/* Lesson visual blocks: examples, comparisons, diagrams, tables and checklists */
+.formula { white-space: normal; max-width: 100%; }
+.formula > span[aria-hidden] { flex-wrap: wrap; justify-content: center; row-gap: 4px; }
+.formula > span[aria-hidden] > span { white-space: nowrap; }
+.blockBox { margin: 14px 0 0; padding: 14px 16px; border: 1px solid #e3e9f4; border-radius: 16px; background: #f8fafd; }
+.blockLabel { margin: 0 0 10px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.blockCaption { margin: 10px 0 0; color: #52647a; font-size: 12.5px; line-height: 1.5; }
+.exampleList { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.exampleList li { padding: 10px 12px; border: 1px solid #e3e9f4; border-left: 4px solid var(--accent); border-radius: 12px; background: #fff; }
+.exampleList p { margin: 6px 0 0; color: #172b4d; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.exampleList small { display: block; margin-top: 4px; color: #52647a; font-size: 12.5px; line-height: 1.45; }
+.exampleTag { display: inline-block; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11px; font-weight: 800; }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.compare section { padding: 12px 14px; border-radius: 14px; }
+.compare h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13px; font-weight: 800; }
+.compare ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.compare li { padding: 7px 10px; border-radius: 10px; background: rgb(255 255 255 / .8); font-size: 13px; font-weight: 600; line-height: 1.45; }
+.compareBad { border: 1px solid #f5c2c2; background: #fdeeee; color: #8a1c1c; }
+.compareGood { border: 1px solid #b7e4c7; background: #eaf8ef; color: #14532d; }
+.flowList { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.flowList li { display: grid; gap: 6px; }
+.flowList strong { font-size: 13px; font-weight: 800; }
+.flowChain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flowPart { display: inline-flex; align-items: center; gap: 6px; }
+.flowArrow { color: var(--accent); }
+.flowChip { padding: 5px 11px; border: 1px solid #d5e3fb; border-radius: 99px; background: #fff; color: #172b4d; font-size: 12.5px; font-weight: 700; }
+.flowPart:last-child .flowChip { border-color: var(--accent); background: var(--accent); color: #fff; }
+.energyList { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.energyList li { display: flex; align-items: center; gap: 12px; }
+.energyList li > div { flex: 1; display: grid; gap: 5px; min-width: 0; }
+.energyList strong { font-size: 13px; font-weight: 800; }
+.energyBall { width: 22px; height: 22px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff 0 12%, var(--accent) 45%); box-shadow: 0 4px 8px -4px var(--accent); }
+.energyBar { display: grid; grid-template-columns: 64px 1fr 38px; align-items: center; gap: 8px; font-size: 11.5px; }
+.energyBar small { color: #52647a; font-weight: 700; }
+.energyBar > span { height: 8px; overflow: hidden; border-radius: 99px; background: #e3e9f2; }
+.energyBar > span > span { display: block; height: 100%; border-radius: inherit; }
+.energyBar b { color: #172b4d; text-align: right; }
+.energyEp { background: #f59e0b; }
+.energyEk { background: var(--accent); }
+.phScale { position: relative; padding-top: 26px; }
+.phBar { height: 16px; border-radius: 99px; background: linear-gradient(90deg, #d7263d, #f46036 18%, #f6c445 36%, #2fb36b 50%, #2b8ff0 68%, #4f46e5 84%, #6b21a8); }
+.phPin { position: absolute; top: 0; transform: translateX(-50%); display: grid; place-items: center; min-width: 22px; height: 20px; padding: 0 4px; border-radius: 6px; background: #172b4d; color: #fff; font-size: 11px; font-weight: 800; }
+.phPin::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-bottom: 0; border-top-color: #172b4d; }
+.phTicks, .phZones { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; font-weight: 700; }
+.phTicks { color: #52647a; }
+.phZones span:first-child { color: #b42318; }
+.phZones span:nth-child(2) { color: #157347; }
+.phZones span:last-child { color: #4338ca; }
+.phLegend { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.phLegend li { padding: 5px 10px; border: 1px solid #e3e9f4; border-radius: 99px; background: #fff; font-size: 12px; }
+.phLegend span { color: #52647a; }
+.graphArt { display: block; width: min(100%, 340px); height: auto; margin: 0 auto; }
+.graphGrid { stroke: #e3e9f2; stroke-width: 1; }
+.graphAxis { stroke: #8695a8; stroke-width: 1.5; }
+.graphTick { fill: #52647a; font-size: 10px; font-weight: 700; font-family: inherit; }
+.graphName { fill: #172b4d; font-size: 11px; font-weight: 800; font-family: inherit; }
+.graphLine line, .graphLineAlt line { stroke-width: 3; stroke-linecap: round; }
+.graphLine line { stroke: var(--accent); }
+.graphLine circle { fill: var(--accent); }
+.graphLineAlt line { stroke: #e0573f; }
+.graphLineAlt circle { fill: #e0573f; }
+.graphLegend { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12px; font-weight: 700; }
+.graphLegend li { display: inline-flex; align-items: center; gap: 6px; }
+.swatch, .swatchAlt { width: 14px; height: 4px; border-radius: 2px; background: var(--accent); }
+.swatchAlt { background: #e0573f; }
+.motionTrack { stroke: #c9d4e3; stroke-width: 2; stroke-dasharray: 4 4; }
+.motionMain circle { fill: var(--accent); }
+.motionAlt circle { fill: #e0573f; }
+.motionNo { fill: #fff; font-size: 11px; font-weight: 800; font-family: inherit; }
+.tableWrap { margin-top: 14px; overflow-x: auto; border: 1px solid #e3e9f4; border-radius: 14px; background: #fff; }
+.lessonTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lessonTable caption { padding: 12px 14px 8px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+.lessonTable th, .lessonTable td { padding: 9px 12px; border-top: 1px solid #edf1f7; text-align: left; vertical-align: top; line-height: 1.45; }
+.lessonTable thead th { background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; }
+.lessonTable tbody th { color: #172b4d; font-weight: 800; white-space: nowrap; }
+.lessonTable td { color: #3d5068; }
+.checkList { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.checkList li { display: flex; gap: 10px; padding: 10px 12px; border: 1px solid #e3e9f4; border-radius: 12px; background: #fff; }
+.checkList strong { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.4; }
+.checkList p { margin: 3px 0 0; color: #52647a; font-size: 12.5px; line-height: 1.45; }
+.checkIcon { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; background: #e3f6ea; color: #157347; }
+.meterList { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.meterList li { display: grid; grid-template-columns: 86px 1fr 100px; align-items: center; gap: 10px; font-size: 13px; }
+.meterList strong { font-weight: 800; }
+.meterList li > span:last-child { color: #52647a; font-weight: 600; }
+.meterBar { height: 10px; overflow: hidden; border-radius: 99px; background: #e3e9f2; }
+.meterBar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.chatBox { margin-top: 14px; padding: 14px; border: 1px solid #e3e9f4; border-radius: 18px; background: #f3f5f9; }
+.chatList { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.chatList li { display: grid; max-width: 85%; gap: 5px; }
+.chatList p { margin: 0; padding: 9px 13px; font-size: 13.5px; line-height: 1.45; }
+.chatThem { justify-self: start; }
+.chatThem p { border-radius: 4px 16px 16px 16px; background: #fff; color: #172b4d; box-shadow: 0 1px 0 #e3e9f4; }
+.chatMe { justify-self: end; }
+.chatMe p { border-radius: 16px 4px 16px 16px; background: var(--accent); color: #fff; }
+.chatFlag { display: inline-flex; align-items: center; gap: 5px; justify-self: start; padding: 3px 9px; border-radius: 99px; background: #fdeeee; color: #a61b1b; font-size: 11.5px; font-weight: 800; }
+.tipBox { display: flex; gap: 10px; margin: 14px 0 0; padding: 12px 14px; border: 1px solid #f6dd8c; border-radius: 14px; background: #fff8de; color: #5c4300; font-size: 13.5px; line-height: 1.55; }
+.tipBox svg { flex: none; margin-top: 1px; color: #b7791f; }
+.tipBox strong { color: #3d2c00; }
+.quizExample { margin: 18px 0 0; padding: 16px 18px; border: 1px solid #d5e3fb; border-left: 5px solid var(--accent); border-radius: 16px; background: #f2f7ff; }
+.quizExample figcaption { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.quizExample blockquote { margin: 6px 0 0; color: #172b4d; font-size: 17px; font-weight: 700; line-height: 1.5; }
+@media (max-width: 520px) {
+  .compare { grid-template-columns: 1fr; }
+  .meterList li { grid-template-columns: 76px 1fr; }
+  .meterList li > span:last-child { grid-column: 2; margin-top: -4px; font-size: 12px; }
+  .quizExample blockquote { font-size: 15.5px; }
+}
+.stepList { grid-template-columns: minmax(0, 1fr); }
+.stepCard { min-width: 0; }
+.solve li { flex-wrap: wrap; }
+.solveText { min-width: 130px; }
+.solve li > .formula { margin-left: auto; }
+.lessonTable tbody th { white-space: normal; }
+@media (max-width: 520px) {
+  .meterList li { grid-template-columns: 74px 1fr 92px; }
+  .meterList li > span:last-child { grid-column: auto; margin-top: 0; font-size: 12px; }
+}
+.motionLabel { fill: #172b4d; font-size: 13px; font-weight: 800; font-family: inherit; }

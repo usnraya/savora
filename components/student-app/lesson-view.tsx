@@ -1,33 +1,12 @@
 import Link from 'next/link';
-import { Check, CircleCheck, Clock3, FileText, Play, Star } from 'lucide-react';
+import { Check, Clock3, FileText, Play, Star } from 'lucide-react';
 import { LessonIcon, minutesFor, type LessonId } from './lesson-meta';
-import { LessonBalance } from './lesson-balance';
+import { LessonBlock } from './lesson-blocks';
 import { ReadProgress } from './read-progress';
 import { LessonBar } from './lesson-bar';
-import { Formula, Rich } from './formula';
-import { lessonViews, stepsFor, type StepBlock } from '@/lib/learning/lesson-steps';
+import { Rich } from './formula';
+import { lessonViews, stepsFor } from '@/lib/learning/lesson-steps';
 import styles from './teen.module.css';
-
-function Block({ block }: { block: StepBlock }) {
-  if (block.kind === 'formula') {
-    return <div className={styles.formulaBox}><span className={styles.formulaLabel}>{block.label}</span><Formula value={block.formula} /></div>;
-  }
-  if (block.kind === 'balance') return <LessonBalance />;
-  return (
-    <div className={styles.solve}>
-      <ol>
-        {block.steps.map((step, i) => (
-          <li key={step.title}>
-            <span className={styles.solveNo} aria-hidden="true">{i + 1}</span>
-            <span className={styles.solveText}><small>Langkah {i + 1}</small><strong>{step.title}</strong></span>
-            <Formula value={step.formula} />
-          </li>
-        ))}
-      </ol>
-      <p className={styles.solveCheck}><CircleCheck size={18} aria-hidden="true" /> {block.check}</p>
-    </div>
-  );
-}
 
 type Props = {
   app: 'Connect' | 'Rise';
@@ -71,7 +50,7 @@ export function LessonView({ app, back, lesson, done, rewards }: Props) {
               <div className={styles.stepBody}>
                 <h3>{step.title}</h3>
                 <p><Rich text={step.text} /></p>
-                {step.block && <Block block={step.block} />}
+                {step.blocks?.map((block, j) => <LessonBlock key={j} block={block} />)}
               </div>
             </li>
           ))}

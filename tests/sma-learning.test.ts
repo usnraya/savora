@@ -12,7 +12,7 @@ beforeEach(() => { vi.clearAllMocks(); mocks.requireRole.mockResolvedValue({ use
 
 describe('SMA learning action', () => {
   it('rejects unknown lessons, wrong answer counts and out-of-range indexes without calling the database', async () => {
-    for (const [id, answers] of [['unknown', [0, 1, 2, 0]], ['smp-matematika', [1, 0, 1, 0]], ['sma-matematika', [0, 1, 2]], ['sma-matematika', [0, 1, 2, 3]]] as const) {
+    for (const [id, answers] of [['unknown', [0, 1, 2, 0]], ['smp-matematika', [1, 0, 1, 0]], ['sma-matematika', [0, 1, 2]], ['sma-matematika', [0, 1, 2, 4]], ['sma-matematika', [0, 1, -1, 3]]] as const) {
       expect((await submitSmaQuiz(id, [...answers])).ok).toBe(false);
     }
     expect(mocks.rpc).not.toHaveBeenCalled();
@@ -35,16 +35,23 @@ describe('SMA learning action', () => {
 
 describe('SMA content and migration', () => {
   const sql = readFileSync('supabase/migrations/20261217000029_sma_learning.sql', 'utf8');
+  const keys = readFileSync('supabase/migrations/20261217000034_four_option_quizzes.sql', 'utf8');
   it('matches every answer key and has an icon for every lesson', () => {
     expect(smaLessons).toHaveLength(7);
     for (const lesson of smaLessons) {
       expect(lesson.questions).toHaveLength(4);
-      expect(sql, lesson.id).toContain(`('${lesson.id}', array[${lesson.questions.map((q) => q.correct).join(',')}]::smallint[])`);
+      expect(keys, lesson.id).toContain(`('${lesson.id}', array[${lesson.questions.map((q) => q.correct).join(',')}]::smallint[])`);
       expect(lessonMeta[lesson.id], lesson.id).toBeDefined();
-      for (const q of lesson.questions) expect(new Set(q.options).size).toBe(3);
+      for (const q of lesson.questions) expect(new Set(q.options).size).toBe(4);
     }
   });
   it('keeps SMA free of XP and ranking', () => {
     expect(sql.replace(/--.*$/gm, '')).not.toMatch(/\bxp\b|rank/i);
+    const sma = keys.slice(keys.indexOf('create or replace function public.submit_sma_quiz'));
+    expect(sma.slice(0, sma.indexOf('end $$;'))).not.toMatch(/\bxp\b|rank/i);
+  });
+  it('accepts answers 0-3 only in the SMP and SMA submit functions', () => {
+    expect(keys.match(/not between 0 and 3/g)).toHaveLength(2);
+    expect(keys).not.toMatch(/submit_quiz|submit_sd/);
   });
 });
