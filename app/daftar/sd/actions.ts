@@ -45,7 +45,12 @@ export async function registerSd(formData: FormData) {
     p_device_hash: await ensureDeviceHash(), p_label: deviceLabel((await headers()).get('user-agent')),
   });
   const result = (data ?? {}) as { ok?: boolean; reason?: string; account_id?: string; username?: string };
-  if (error || !result.ok || !result.account_id) fail(error ? 'gagal' : result.reason ?? 'gagal');
+  if (error || !result.ok || !result.account_id) {
+    const reason = error ? 'gagal' : result.reason ?? 'gagal';
+    // These Google accounts can never act as a guardian, so sign them out and offer the Google button again.
+    if (reason === 'guardian_is_student' || reason === 'email_unverified') await clearGuardian();
+    fail(reason);
+  }
   await clearGuardian();
   if (!(await startStudentSession(result.account_id))) redirect('/masuk?jenjang=sd&info=aktif');
   // Shown once on the next screen so the parent can write it down.

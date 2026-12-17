@@ -17,7 +17,7 @@ const messages: Record<string, string> = {
   'pin-lemah': 'PIN harus 6 angka dan tidak mudah ditebak (bukan 111111 atau 123456).',
   'pin-beda': 'Kedua PIN belum sama. Coba ketik ulang.',
   email_unverified: 'Email akun Google ini belum terverifikasi oleh Google. Pakai akun Google lain.',
-  guardian_is_student: 'Akun Google ini terdaftar sebagai akun siswa. Pakai akun Google milik orang tua atau wali.',
+  guardian_is_student: 'Akun Google tadi sudah dipakai sebagai akun siswa, jadi tidak bisa memberi izin. Masuk lagi dengan akun Google milik orang tua atau wali (pilih akun yang berbeda).',
   device_in_use: 'HP atau laptop ini sudah dipakai akun SD lain. Daftar di perangkat lain, atau kelola akun anak lewat Untuk orang tua.',
   too_many_children: 'Satu akun orang tua bisa mendaftarkan paling banyak 5 anak.',
   invalid_city: 'Pilih daerah dari daftar.',
