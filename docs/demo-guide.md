@@ -12,6 +12,7 @@ Aplikasi: https://savora-id.vercel.app. Semua akun dan kasus di proyek demo fikt
 
 1. Masuk dari `/masuk`. Pelajar SMP dan SMA bisa mendaftar sendiri dengan Google di `/daftar`.
 2. Coba belajar dan latihan sampai XP bertambah, lalu lihat progres atau prestasi.
+   Buka Tanding (SD: Prestasi › Rank › Tanding sekarang; SMP/SMA: Progres › Tanding sekarang), tantang pemain, jawab 5 soal, lalu lihat poin dan tier di papan Sekolah/Kota/Provinsi/Nasional. Lawan adalah pemain contoh fiktif dari `scripts/seed-duel-demo.sql`; jalankan ulang skrip itu bila tanding terbuka habis.
 3. Buat laporan fiktif dari menu Lapor, lalu buka laporan itu untuk melihat statusnya.
 
 ## Sekolah

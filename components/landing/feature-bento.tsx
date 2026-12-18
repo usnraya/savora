@@ -50,10 +50,10 @@ export function FeatureBento() {
 
         <article className={`${styles.cell} ${styles.cellLeague}`}>
           <div className={styles.trophy} aria-hidden="true"><Trophy /></div>
-          <Tag status="rencana" />
-          <h3>SAVORA League</h3>
-          <p>Turnamen akademik opsional yang menyenangkan dan tidak memaksa. Belum tersedia.</p>
-          <p className={styles.demoNote}>Contoh: kuis pekanan, boleh dilewati kapan saja.</p>
+          <Tag status="tersedia" />
+          <h3>Tanding cerdas cermat</h3>
+          <p>Tantang pemain sekelas setiap hari. Menang menambah poin, kalah mengurangi. Makin tinggi peringkat, makin besar tantangannya.</p>
+          <p className={styles.demoNote}>Leaderboard sekolah sampai nasional, nama samaran, maks. 10 tanding per hari.</p>
         </article>
 
         <article className={`${styles.cell} ${styles.cellCircle}`}>

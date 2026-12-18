@@ -39,7 +39,7 @@ export const experiences: Experience[] = [
       ok("XP, level, dan prestasi belajar"),
       ok("Edukasi keamanan diri dan anti-perundungan"),
       ok("Bantuan dengan bahasa sederhana dan lapor"),
-      planned("Kompetisi akademik ramah anak"),
+      ok("Tanding cerdas cermat harian dan peringkat"),
     ],
     tryHref: "/sd/belajar",
     tryLabel: "Coba latihan SD",
@@ -58,7 +58,6 @@ export const experiences: Experience[] = [
       ok("Komunitas belajar yang dimoderasi"),
       ok("Safe Space dengan moderasi manusia"),
       ok("Pelaporan rahasia dan orang tepercaya"),
-      planned("Kompetisi SAVORA League"),
     ],
   },
   {
@@ -75,7 +74,7 @@ export const experiences: Experience[] = [
       ok("Jelajah jurusan dan karier"),
       ok("Rencana masa depan, kampus, dan beasiswa"),
       ok("Komunitas belajar dan Safe Space"),
-      planned("SAVORA Academic League"),
+      ok("Tanding cerdas cermat harian dan peringkat"),
     ],
   },
   {

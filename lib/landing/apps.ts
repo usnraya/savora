@@ -23,7 +23,7 @@ export const apps: Record<AppId, AppInfo> = {
       { text: 'Prestasi dan badge pribadi', available: true },
       { text: 'Lapor Bantuan dan panduan bantuan', available: true },
       { text: 'Kuis IPA, IPS, dan PPKn', available: true },
-      { text: 'Rank kelas per kota, provinsi, nasional', available: true },
+      { text: 'Tanding cerdas cermat dan rank sekolah sampai nasional', available: true },
     ],
   },
   smp: {
