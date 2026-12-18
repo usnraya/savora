@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, ChevronRight, Clock3, Gamepad2, HandHeart, LifeBuoy, Star, Target, Trophy } from 'lucide-react';
-import { HomeScene } from '@/components/student-app/kids';
+import { LevelHero } from '@/components/student-app/level-hero';
 import { LessonIcon } from '@/components/student-app/lesson-icon';
 import { minutesFor } from '@/components/student-app/lesson-meta';
 import { StudentNotice } from '@/components/student-app/student-ui';
@@ -38,10 +38,7 @@ export default async function Home() {
 
   return (
     <>
-      <section className={styles.studentHero} aria-labelledby="halo">
-        <div><h1 id="halo">{info.greeting}</h1><p>{young ? info.lead : 'Belajar, bermain, dan kumpulkan prestasimu bersama Asha.'}</p></div>
-        <div className={styles.studentHeroArt}><HomeScene /></div>
-      </section>
+      <LevelHero level="sd" title={info.greeting} lead={young ? info.lead : 'Belajar, bermain, dan kumpulkan prestasimu bersama Asha.'} />
 
       {progress ? (
         <section className={styles.levelCard} aria-label="Level dan XP">

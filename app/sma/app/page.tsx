@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, ChevronRight, Clock3, Compass, HeartHandshake, LifeBuoy, School, UsersRound } from 'lucide-react';
-import { TeenScene } from '@/components/student-app/teen-art';
+import { LevelHero } from '@/components/student-app/level-hero';
 import { StudentNotice } from '@/components/student-app/student-ui';
 import { LessonIcon, minutesFor } from '@/components/student-app/lesson-meta';
 import teen from '@/components/student-app/teen.module.css';
@@ -29,10 +29,7 @@ export default async function Home() {
   const next = smaLessons.find((l) => !done.has(l.id)) ?? null;
   return (
     <>
-      <section className={styles.studentHero} aria-labelledby="halo">
-        <div><h1 id="halo">Langkah kecil hari ini, untuk masa depanmu.</h1><p>Ruang belajar, berbagi, dan bertumbuh sesuai ritmemu.</p></div>
-        <div className={styles.studentHeroArt}><TeenScene grade="sma" kind="explore" /></div>
-      </section>
+      <LevelHero level="sma" title="Langkah kecil hari ini, untuk masa depanmu." lead="Ruang belajar, berbagi, dan bertumbuh sesuai ritmemu." />
       {summary && (
         <section className={styles.levelCard} aria-label="Eksplorasi masa depan">
           <span className={`${styles.studentRowIcon} ${styles.growthIcon}`} aria-hidden="true"><Compass size={26} /></span>

@@ -5,7 +5,7 @@ import { smpLessons, smpLevels, smpLevelTitle } from '@/lib/learning/smp-content
 import { LessonIcon, minutesFor } from '@/components/student-app/lesson-meta';
 import teen from '@/components/student-app/teen.module.css';
 import { authedClient } from '@/lib/protection/rpc';
-import { TeenScene } from '@/components/student-app/teen-art';
+import { LevelHero } from '@/components/student-app/level-hero';
 import { StudentNotice } from '@/components/student-app/student-ui';
 import { Activity } from '@/components/student-app/activity';
 import styles from '@/components/student-app/app.module.css';
@@ -33,10 +33,7 @@ export default async function Home() {
   const pct = progress ? levelProgress(progress.total_xp, progress.level) : 0;
   return (
     <>
-      <section className={styles.studentHero} aria-labelledby="halo">
-        <div><h1 id="halo">Halo, Sahabat Savora! <span aria-hidden="true">👋</span></h1><p>Ruang untuk belajar, terhubung, dan bertumbuh bersama.</p></div>
-        <div className={styles.studentHeroArt}><TeenScene /></div>
-      </section>
+      <LevelHero level="smp" title={<>Halo, Sahabat Savora! <span aria-hidden="true">👋</span></>} lead="Ruang untuk belajar, terhubung, dan bertumbuh bersama." />
       {progress && (
         <section className={styles.levelCard} aria-label="Level dan XP">
           <span className={styles.levelRing} style={{ '--pct': `${pct}%` } as React.CSSProperties} aria-hidden="true"><span>LV. {progress.level}</span></span>
