@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { caseStatuses, formatDate, label, reportCategories, riskLevels, caseCode } from '@/lib/protection/labels';
-import { schoolCases } from './school-data';
+import { schoolCases, schoolReferrals } from './school-data';
 import styles from './school.module.css';
 
 const tabs = [
@@ -19,11 +19,13 @@ const validTab = (value: string | undefined): Tab => tabs.some((tab) => tab.id =
 
 export async function SchoolCases({ searchParams, flash }: { searchParams: Promise<{ tab?: string }>; flash?: React.ReactNode }) {
   const selected = validTab((await searchParams).tab);
-  const cases = await schoolCases();
+  const [cases, referrals] = await Promise.all([schoolCases(), schoolReferrals()]);
+  // A referred case stays under Dirujuk while the government handles it, whatever its status.
+  const referred = (item: { case_id: string; status: string }) => referrals ? referrals.has(item.case_id) : item.status === 'referred';
   const visible = (cases ?? []).filter((item) => {
     if (selected === 'aktif') return item.status !== 'closed';
     if (selected === 'perlu-tindakan') return item.status === 'action_required';
-    if (selected === 'rujukan') return item.status === 'referred';
+    if (selected === 'rujukan') return referred(item);
     if (selected === 'selesai') return item.status === 'closed';
     return true;
   }).sort((a, b) =>
@@ -47,7 +49,7 @@ export async function SchoolCases({ searchParams, flash }: { searchParams: Promi
             <thead><tr><th scope="col">Referensi</th><th scope="col">Kategori</th><th scope="col">Status</th><th scope="col">Risiko</th><th scope="col">Diperbarui</th><th scope="col">Tindakan</th></tr></thead>
             <tbody>{visible.map((item) => <tr key={item.case_id} className={urgent(item) ? styles.urgentRow : undefined}>
               <td><strong>{caseCode(item.case_reference)}</strong>{item.status !== 'closed' && item.needs_immediate_help ? <><br /><span className={`${styles.badge} ${styles.badgeWarn}`}>Butuh bantuan segera</span></> : urgent(item) && <><br /><span className={`${styles.badge} ${styles.badgeWarn}`}>Risiko tinggi</span></>}</td>
-              <td>{label(reportCategories, item.category)}</td><td>{label(caseStatuses, item.status)}</td><td>{label(riskLevels, item.risk_level)}</td><td>{formatDate(item.updated_at)}</td>
+              <td>{label(reportCategories, item.category)}</td><td>{label(caseStatuses, item.status)}{referrals?.has(item.case_id) && <><br /><span className={styles.badge}>{referrals.get(item.case_id)!.assigned ? 'Ditangani Pusat Perlindungan' : 'Menunggu petugas Pusat Perlindungan'}</span></>}</td><td>{label(riskLevels, item.risk_level)}</td><td>{formatDate(item.updated_at)}</td>
               <td><Link href={`/sekolah/kasus/${item.case_id}`}>Buka kasus</Link></td>
             </tr>)}</tbody>
           </table></div>

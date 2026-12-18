@@ -14,7 +14,7 @@ export function ProtectProfileMenu() {
       </summary>
       <div className={styles.profileDropdown}>
         <p>Peran dan akses ditetapkan oleh operator demo. Menu ini tidak mengubah hak akses.</p>
-        <Link href="/pemerintah/keamanan">Keamanan data</Link>
+        <Link href="/bantuan?dari=portal">Bantuan</Link>
         <form action={logout}><button type="submit"><LogOut size={17} aria-hidden="true" /> Keluar</button></form>
       </div>
     </details>

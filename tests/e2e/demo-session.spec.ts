@@ -1,3 +1,4 @@
+import { sdLessons } from '../../lib/learning/sd-lessons';
 import { expect, test, type Page } from '@playwright/test';
 import { doorFor, signIn } from './helpers/sign-in';
 
@@ -55,11 +56,13 @@ test('guru BK melihat kasus yang ditugaskan, bukan halaman pemerintah', async ({
   await expect(page).toHaveURL('/akses-ditolak');
 });
 
-test('supervisor pemerintah melihat triase dan statistik', async ({ page }) => {
+test('supervisor pemerintah melihat triase dan rujukan', async ({ page }) => {
   await masuk(page, 'PEMERINTAH_SUPERVISOR');
+  await page.goto('/pemerintah/triase');
+  await expect(page.getByRole('heading', { level: 1, name: 'Rujukan menunggu petugas' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Belum ditugaskan' })).toBeVisible();
   await page.goto('/pemerintah/kasus');
-  await expect(page.getByRole('heading', { level: 1, name: 'Inbox dan rujukan' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Rujukan yang ditugaskan kepadamu' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Rujukan dari sekolah' })).toBeVisible();
   await page.goto('/sekolah/kasus');
   await expect(page).toHaveURL('/akses-ditolak');
 });
@@ -75,10 +78,11 @@ test('moderator membuka antrean tanpa identitas penulis', async ({ page }) => {
 test.describe.serial('SD: XP, level, dan tantangan dengan akun demo', () => {
   test('menyimpan hasil sempurna memberi XP sekali dan progres tampil', async ({ page }) => {
     await masuk(page, 'SISWA_SD');
-    await page.goto('/sd/belajar/pertemanan');
+    // The demo SD account is kelas 5; since migration 36 each grade has its own lessons.
+    await page.goto('/sd/belajar/matematika');
     await page.getByRole('radio').first().waitFor();
-    // Jawaban benar: indeks 0, 1, 2 (opsi ke-1, ke-2, ke-3 tiap soal).
-    for (let i = 0; i < 3; i++) await page.locator('input[name="question-' + i + '"]').nth(i).check();
+    const key = sdLessons.matematika.questions.map((q) => q.correct);
+    for (const [i, correct] of key.entries()) await page.locator('input[name="question-' + i + '"]').nth(correct).check();
     await page.getByRole('button', { name: 'Periksa jawaban' }).click();
     await page.getByRole('button', { name: 'Simpan hasil dan XP' }).click();
     await expect(page.getByText(/Kamu mendapat 10 XP|XP tidak ditambah lagi/)).toBeVisible({ timeout: 30_000 });

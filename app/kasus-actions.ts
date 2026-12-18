@@ -55,10 +55,6 @@ export async function requestInfo(formData: FormData) {
   await act(areas.pemerintah, "gov_request_info", { p_referral_id: data.id, p_message: data.message }, "tersimpan");
 }
 
-export async function assignOfficer(formData: FormData) {
-  const { data } = read(z.object({ area, id, officer: id }), formData, ["area", "id", "officer"]);
-  await act(areas.pemerintah, "government_assign_officer", { p_referral_id: data.id, p_officer: data.officer }, "tersimpan");
-}
 
 export async function assignCase(formData: FormData) {
   const { data } = read(z.object({ area, id, officer: id }), formData, ["area", "id", "officer"]);

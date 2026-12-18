@@ -1,0 +1,11 @@
+.box{margin-top:18px;padding:18px;border:1px solid #e2e8f0;border-radius:13px;background:#fff}
+.box h2{margin:0;font-size:17px}
+.note{margin:6px 0 0;color:#52647a;font-size:13px}
+.list{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.item{display:grid;gap:4px;padding:11px 13px;border:1px solid #e2e8f0;border-left-width:4px;border-radius:10px;background:#fbfcfe;font-size:13px;line-height:1.55}
+.school{border-left-color:#1e5be0}.government{border-left-color:#0f766e}.other{border-left-color:#94a3b8}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:#52647a;font-size:12px}
+.actor{font-weight:800;color:#172b4d}
+.body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.message{margin:0;padding:7px 10px;border-radius:8px;background:#eef6ff;color:#1e3a8a;font-size:12px}
+.empty{margin:12px 0 0;color:#52647a;font-size:13px}

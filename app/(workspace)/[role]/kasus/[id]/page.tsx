@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { z } from 'zod';
 import { CaseCard, type CaseView } from '@/components/protection/case-card';
+import { CaseTimeline } from '@/components/protection/case-timeline';
 import { schoolCases } from '@/components/school/school-data';
 import styles from '@/components/school/school.module.css';
 import { caseCode } from '@/lib/protection/labels';
@@ -27,6 +28,7 @@ export default async function CaseDetail({ params }: { params: Promise<{ role: s
       <p className={styles.intro}>Hanya informasi yang dapat diakses oleh petugas yang ditugaskan. Pesan untuk pelajar terpisah dari catatan internal.</p>
       <p className={styles.notice}>Ini simulasi dengan data fiktif. Jangan memasukkan informasi pribadi atau kejadian nyata.</p>
       <ul style={{ listStyle: 'none', padding: 0, margin: '20px 0 0' }}><CaseCard area="sekolah" view={view} canRefer={['under_assessment', 'action_required', 'in_progress', 'reopened'].includes(view.status)} /></ul>
+      <CaseTimeline caseId={item.case_id} />
     </>
   );
 }

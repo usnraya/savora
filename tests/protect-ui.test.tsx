@@ -1,44 +1,77 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+const referral = (over: Record<string, unknown>) => ({
+  referral_id: '11111111-1111-4111-8111-111111111111', case_id: '22222222-2222-4222-8222-222222222222',
+  case_reference: 'ASG-DEMO-000001', category: 'bullying', needs_immediate_help: false, contact_preference: 'aplikasi_saja',
+  status: 'in_progress', risk_level: 'medium', description: 'Laporan fiktif.', reason: 'Alasan rujukan fiktif.', referred_at: '2026-12-01T03:00:00Z', ...over,
+});
+const state = vi.hoisted(() => ({ mine: [] as unknown[], supervisor: false }));
 const query = vi.hoisted(() => vi.fn(async (_client: unknown, fn: string) => {
-  if (fn === 'gov_referrals') return { ok: true, data: [] };
-  if (fn === 'gov_unassigned_referrals') return { ok: false, reason: 'tolak' };
+  if (fn === 'gov_referrals') return { ok: true, data: state.mine };
+  if (fn === 'gov_unassigned_referrals') return state.supervisor ? { ok: true, data: [] } : { ok: false, reason: 'tolak' };
   return { ok: false, reason: 'gagal' };
 }));
-vi.mock('next/navigation', () => ({ usePathname: () => '/pemerintah/kasus', useSearchParams: () => new URLSearchParams(), notFound: () => { throw new Error('404'); } }));
+vi.mock('react', async (original) => ({ ...(await original<typeof import('react')>()), cache: <T,>(fn: T) => fn }));
+vi.mock('next/navigation', () => ({ usePathname: () => '/pemerintah/kasus/11111111-1111-4111-8111-111111111111', notFound: () => { throw new Error('404'); }, redirect: () => { throw new Error('redirect'); } }));
 vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => createElement('a', { href, ...rest }, children) }));
-vi.mock('@/lib/protection/rpc', () => ({ authedClient: async () => ({}), guard: (x: { ok: boolean; data?: unknown }) => x.ok ? x.data : null, call: query }));
+vi.mock('@/lib/protection/rpc', () => ({ authedClient: async () => ({}), guard: (x: { ok: boolean; data?: unknown }) => x.ok ? x.data : null, call: query, act: vi.fn() }));
 
 import { ProtectNav } from '../components/government/protect-nav';
 import { ProtectDashboard } from '../components/government/protect-dashboard';
 import { ProtectCases } from '../components/government/protect-cases';
+import { ProtectTriage } from '../components/government/protect-triage';
+
+beforeEach(() => { state.mine = []; state.supervisor = false; });
 
 describe('SAVORA Protect interface', () => {
-  it('marks current navigation item and lists workspace areas', () => {
-    const html = renderToStaticMarkup(createElement(ProtectNav));
-    expect(html).toContain('aria-current="page"');
-    expect(html).toContain('href="/pemerintah/kasus?tab=assigned"');
-    expect(html).not.toContain('href="/pemerintah/kasus?tab=school"');
-    for (const word of ['Dashboard wilayah', 'Inbox rujukan', 'Manajemen kasus', 'Koordinasi lintas lembaga', 'Analitik wilayah', 'Program pencegahan', 'Tim &amp; hak akses', 'Keamanan data']) expect(html).toContain(word);
+  it('has three real menus; triage only for supervisors; detail pages mark Rujukan', () => {
+    const officer = renderToStaticMarkup(createElement(ProtectNav, { isSupervisor: false, attention: 2, waiting: 0 }));
+    expect(officer).toContain('href="/pemerintah/dashboard"');
+    expect(officer).toMatch(/href="\/pemerintah\/kasus" aria-current="page"/);
+    expect(officer).toContain('2 perlu perhatian');
+    expect(officer).not.toContain('/pemerintah/triase');
+    for (const gone of ['Koordinasi lintas lembaga', 'Analitik wilayah', 'Program pencegahan', 'Tim &amp; hak akses', 'Keamanan data', 'Monitoring']) expect(officer).not.toContain(gone);
+    const supervisor = renderToStaticMarkup(createElement(ProtectNav, { isSupervisor: true, attention: 0, waiting: 3 }));
+    expect(supervisor).toContain('href="/pemerintah/triase"');
+    expect(supervisor).toContain('3 perlu perhatian');
   });
-  it('shows only authorized-scope counts and explicitly disables global analytics', async () => {
+
+  it('dashboard counts only this account and lists new and urgent referrals first', async () => {
+    state.mine = [
+      referral({ referral_id: 'a', case_reference: 'ASG-DEMO-000002', status: 'in_progress' }),
+      referral({ referral_id: 'b', case_reference: 'ASG-DEMO-000003', status: 'referred' }),
+      referral({ referral_id: 'c', case_reference: 'ASG-DEMO-000004', status: 'in_progress', needs_immediate_help: true }),
+    ];
     const html = renderToStaticMarkup(await ProtectDashboard());
-    expect(html).toContain('Hanya cakupan aksesmu');
-    expect(html).toContain('Jumlah rujukan akunmu bukan statistik wilayah');
-    expect(html).toContain('Dinonaktifkan sampai cakupan organisasi');
-    expect(html).not.toContain('Kasus wilayah: 24');
-    expect(html).not.toContain('TREN KASUS 6 BULAN');
+    expect(html).toContain('bukan statistik wilayah');
+    expect(html).toContain('Baru dari sekolah');
+    expect(html.indexOf('000004')).toBeLessThan(html.indexOf('000003'));
+    expect(html).not.toContain('000002');
+    expect(html).not.toContain('Menunggu penugasan');
   });
-  it('does not expose unsupported institution-source filters', async () => {
-    const html = renderToStaticMarkup(await ProtectCases({ searchParams: Promise.resolve({ tab: 'all' }) }));
-    expect(html).toContain('Ditugaskan');
-    expect(html).not.toContain('Dari Sekolah');
-    expect(html).not.toContain('Independen (');
+
+  it('list sorts urgent first, filters by tab and links to the detail page', async () => {
+    state.mine = [
+      referral({ referral_id: 'a', case_reference: 'ASG-DEMO-000005' }),
+      referral({ referral_id: 'b', case_reference: 'ASG-DEMO-000006', risk_level: 'critical' }),
+      referral({ referral_id: 'c', case_reference: 'ASG-DEMO-000007', status: 'closed' }),
+    ];
+    const active = renderToStaticMarkup(await ProtectCases({}));
+    expect(active.indexOf('000006')).toBeLessThan(active.indexOf('000005'));
+    expect(active).not.toContain('000007');
+    expect(active).toContain('href="/pemerintah/kasus/b"');
+    expect(active).toContain('Risiko tinggi');
+    const closed = renderToStaticMarkup(await ProtectCases({ tab: 'ditutup' }));
+    expect(closed).toContain('000007');
+    expect(closed).not.toContain('000005');
+    expect(renderToStaticMarkup(await ProtectCases({ pesan: 'tersimpan' }))).toContain('Perubahan tersimpan.');
   });
-  it('does not render triage when current role lacks supervisor access', async () => {
-    const html = renderToStaticMarkup(await ProtectCases({ searchParams: Promise.resolve({ tab: 'unassigned' }) }));
-    expect(html).toContain('Triase hanya tersedia bagi supervisor');
+
+  it('triage refuses non-supervisors', async () => {
+    expect(renderToStaticMarkup(await ProtectTriage({}))).toContain('Triase hanya tersedia bagi supervisor');
+    state.supervisor = true;
+    expect(renderToStaticMarkup(await ProtectTriage({}))).toContain('Tidak ada rujukan yang menunggu penugasan');
   });
 });

@@ -89,7 +89,8 @@ export function CaseCard({ area, view, canRefer = false, canRequestInfo = false 
         <form action={addNote} className={styles.form}>
           {hidden}<input type="hidden" name="id" value={view.caseId} />
           <label htmlFor={`nt-${key}`}>Catatan (tidak terlihat pelajar)</label>
-          <textarea id={`nt-${key}`} name="note" className={styles.textarea} required maxLength={2000} rows={3} />
+          <textarea id={`nt-${key}`} name="note" className={styles.textarea} required maxLength={2000} rows={3} aria-describedby={`nh-${key}`} />
+          <p id={`nh-${key}`} className={styles.hint}>Terlihat oleh petugas lain yang menangani kasus ini (misalnya Pusat Perlindungan setelah dirujuk), tidak oleh pelapor.</p>
           <div className={styles.actions}><button type="submit" className={styles.btnQuiet}>Simpan catatan</button></div>
         </form>
       </details>

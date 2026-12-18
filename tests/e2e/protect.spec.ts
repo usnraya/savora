@@ -1,20 +1,20 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doorFor, signIn } from './helpers/sign-in';
 
-const paths = [
-  '/pemerintah/dashboard', '/pemerintah/kasus', '/pemerintah/monitoring', '/pemerintah/koordinasi',
-  '/pemerintah/sekolah', '/pemerintah/lembaga', '/pemerintah/analitik', '/pemerintah/pemetaan',
-  '/pemerintah/program', '/pemerintah/laporan', '/pemerintah/tim', '/pemerintah/audit',
-  '/pemerintah/keamanan', '/pemerintah/pengaturan',
-];
+const paths = ['/pemerintah/dashboard', '/pemerintah/kasus', '/pemerintah/triase'];
+// Former placeholder modules now open the page that does the job.
+const moved: Record<string, string> = {
+  monitoring: '/pemerintah/kasus', koordinasi: '/pemerintah/kasus', sekolah: '/pemerintah/kasus', lembaga: '/pemerintah/kasus',
+  analitik: '/pemerintah/dashboard', pemetaan: '/pemerintah/dashboard', program: '/pemerintah/dashboard', laporan: '/pemerintah/dashboard',
+  tim: '/pemerintah/dashboard', audit: '/pemerintah/dashboard', keamanan: '/pemerintah/dashboard', pengaturan: '/pemerintah/dashboard',
+};
 
-for (const path of paths) {
+for (const path of [...paths, ...Object.keys(moved).map((m) => `/pemerintah/${m}`)]) {
   test(`${path} menolak tamu tanpa sesi`, async ({ page }) => {
     await page.goto(path);
     await expect(page).toHaveURL('/portal');
   });
 }
-
 test('/pemerintah/kasus/id menolak tamu', async ({ page }) => {
   await page.goto('/pemerintah/kasus/11111111-1111-4111-8111-111111111111');
   await expect(page).toHaveURL('/portal');
@@ -30,45 +30,58 @@ test.describe('SAVORA Protect — data scope akun', () => {
   test.skip(!email, 'Akun demo pemerintah belum disiapkan.');
   test.setTimeout(120_000);
 
-  test('petugas melihat cakupan sendiri; statistik global dinonaktifkan', async ({ page }) => {
+  test('petugas: tiga menu nyata, rujukan dan detail, tanpa triase', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await masuk(page, 'PEMERINTAH_PETUGAS');
+    const nav = page.getByRole('navigation', { name: 'Navigasi SAVORA Protect' });
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ['/pemerintah/dashboard', '/pemerintah/kasus']) {
+        const response = await page.goto(path);
+        expect(response?.status(), path).toBe(200);
+        await expect(nav.locator('a[aria-current="page"]')).toHaveAttribute('href', path);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${path} @ ${width}`).toBe(true);
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(nav.getByRole('link')).toHaveCount(2);
     await page.goto('/pemerintah/dashboard');
     await expect(page.getByRole('heading', { name: 'Dashboard SAVORA Protect' })).toBeVisible();
-    await expect(page.getByText('Hanya cakupan aksesmu').first()).toBeVisible();
-    await expect(page.getByText(/jumlah rujukan akunmu bukan statistik wilayah/i)).toBeVisible();
-    await expect(page.getByText(/dinonaktifkan sampai cakupan organisasi/i)).toBeVisible();
-    await expect(page.getByText('Kasus wilayah: 24')).toHaveCount(0);
-
-    for (const path of paths) {
-      await page.goto(path);
-      await expect(page.getByRole('navigation', { name: 'Navigasi SAVORA Protect' })).toBeVisible();
-      const selected = page.getByRole('navigation', { name: 'Navigasi SAVORA Protect' }).locator('a[aria-current="page"]');
-      await expect(selected).toHaveCount(1);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), path).toBe(true);
+    await expect(page.getByText(/bukan statistik wilayah/)).toBeVisible();
+    for (const [section, target] of Object.entries(moved)) {
+      await page.goto(`/pemerintah/${section}`);
+      await expect(page).toHaveURL(target);
+      await expect(page.getByText('Belum tersedia')).toHaveCount(0);
     }
-
-    await page.goto('/pemerintah/kasus?tab=unassigned');
+    await page.goto('/pemerintah/triase');
     await expect(page.getByText('Triase hanya tersedia bagi supervisor.')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Triase rujukan yang belum ditugaskan' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Tugaskan petugas' })).toHaveCount(0);
+    await page.goto('/pemerintah/kasus?tab=unassigned');
+    await expect(page).toHaveURL('/pemerintah/triase');
 
-    await page.goto('/pemerintah/analitik');
-    await expect(page.getByText(/cakupan organisasi/i)).toBeVisible();
-    await expect(page.getByText(/tidak akan menampilkan hitungan seluruh proyek/i)).toBeVisible();
+    await page.goto('/pemerintah/kasus');
+    await expect(page.getByRole('heading', { level: 1, name: 'Rujukan dari sekolah' })).toBeVisible();
+    const open = page.getByRole('link', { name: 'Buka rujukan' }).first();
+    if (await open.count()) {
+      await open.click();
+      await expect(page.getByRole('heading', { name: 'Dari sekolah' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Alasan rujukan' })).toBeVisible();
+      for (const name of ['Simpan penilaian', 'Simpan catatan', 'Kirim permintaan']) await expect(page.getByRole('button', { name })).toBeVisible();
+      await expect(nav.locator('a[aria-current="page"]')).toHaveAttribute('href', '/pemerintah/kasus');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    }
+    const missing = await page.goto('/pemerintah/kasus/11111111-1111-4111-8111-111111111111');
+    expect(missing?.status()).toBe(404);
   });
 
-  test('supervisor mendapat triase minim dan snapshot hanya metadata yang diizinkan', async ({ page }) => {
+  test('supervisor: triase tanpa isi laporan atau sekolah', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await masuk(page, 'PEMERINTAH_SUPERVISOR');
-    await page.goto('/pemerintah/kasus?tab=unassigned');
-    await expect(page.getByRole('heading', { name: 'Triase rujukan yang belum ditugaskan' })).toBeVisible();
+    await page.goto('/pemerintah/triase');
+    await expect(page.getByRole('heading', { level: 1, name: 'Rujukan menunggu petugas' })).toBeVisible();
     await expect(page.getByText(/tidak memuat isi laporan, nama pelapor, sekolah, atau institusi/i)).toBeVisible();
-    await expect(page.getByText(/Ringkasan laporan/)).toHaveCount(0);
-    await page.goto('/pemerintah/kasus');
-    await expect(page.getByRole('heading', { name: 'Snapshot terbatas' })).toBeVisible();
-    await expect(page.getByText(/tanpa uraian bebas, identitas, institusi asal, catatan internal, atau kontak/i)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Unduh CSV' })).toBeVisible();
+    await expect(page.getByText(/Alasan rujukan|Laporan pelajar/)).toHaveCount(0);
+    await expect(page.getByRole('navigation', { name: 'Navigasi SAVORA Protect' }).locator('a[aria-current="page"]')).toHaveAttribute('href', '/pemerintah/triase');
   });
 
   test('akun SMP tidak mendapat akses Protect', async ({ page }) => {
