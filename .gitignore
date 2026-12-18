@@ -41,3 +41,4 @@ supabase/.temp/
 /*.html
 tsconfig.tsbuildinfo
 test-results/
+/hero/
