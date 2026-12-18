@@ -72,16 +72,17 @@ describe('content stays in sync with the database seed', () => {
   const sql = readFileSync('supabase/migrations/20261214000007_learning_xp_levels_challenges.sql', 'utf8');
   const foundation = readFileSync('supabase/migrations/20261214000003_learning_foundation.sql', 'utf8');
   const bands = readFileSync('supabase/migrations/20261216000026_sd_grade_bands.sql', 'utf8');
+  const perGrade = readFileSync('supabase/migrations/20261218000036_sd_per_grade_curriculum.sql', 'utf8');
   it('every quiz id exists in the seed', () => {
     const more = readFileSync('supabase/migrations/20261216000019_sd_more_quizzes.sql', 'utf8');
-    for (const id of Object.keys(quizzes)) expect(sql + foundation + more + bands, id).toContain(`'${id}'`);
+    for (const id of Object.keys(quizzes)) expect(sql + foundation + more + bands + perGrade, id).toContain(`'${id}'`);
   });
   it('every challenge id and XP value matches the seed', () => {
-    for (const [id, c] of Object.entries(challenges)) expect(sql + bands, id).toMatch(new RegExp(`\\('${id}', ${c.xp},`));
+    for (const [id, c] of Object.entries(challenges)) expect(sql + bands + perGrade, id).toMatch(new RegExp(`\\('${id}', ${c.xp},`));
   });
   it('quiz answer keys in the browser match the server seed', () => {
     const more = readFileSync('supabase/migrations/20261216000019_sd_more_quizzes.sql', 'utf8');
-    const all = sql + foundation + more + bands;
+    const all = sql + foundation + more + bands + perGrade;
     for (const lesson of Object.values(sdLessons)) {
       const key = lesson.questions.map((q) => q.correct).join(',');
       expect(all, lesson.id).toContain(`('${lesson.id}', array[${key}]::smallint[], 10`);
@@ -124,7 +125,7 @@ describe('grade bands (migration 26)', () => {
     expect(toPlan(null)).toEqual({ grade: null, band: 'atas', quizzes: [], challenges: [] });
     expect(toPlan({ grade: 9, quizzes: 'matematika' })).toEqual({ grade: null, band: 'atas', quizzes: [], challenges: [] });
   });
-  it('every new quiz carries a grade range and the server checks the grade', () => {
+  it('every quiz carries a grade range and the server checks the grade', () => {
     for (const [id, min, max] of [['berhitung', 1, 2], ['membaca', 1, 2], ['tubuhku', 1, 2], ['berbagi', 1, 2], ['perkalian', 3, 4], ['cerita', 3, 4], ['wujud-benda', 3, 4]] as const) {
       expect(bands, id).toMatch(new RegExp(`\\('${id}', array\\[[0-9,]+\\]::smallint\\[\\], 10, ${min}, ${max}\\)`));
     }
@@ -136,5 +137,53 @@ describe('grade bands (migration 26)', () => {
   });
   it('every lesson belongs to a subject or special list', () => {
     expect([...subjectOrder, ...specialOrder].sort()).toEqual(Object.keys(sdLessons).sort());
+  });
+});
+
+describe('per-grade curriculum (migration 36)', () => {
+  const perGrade = readFileSync('supabase/migrations/20261218000036_sd_per_grade_curriculum.sql', 'utf8');
+  const curriculum: Record<number, string[]> = {
+    1: ['berhitung', 'membaca', 'panca-indra', 'tubuhku', 'perasaanku'],
+    2: ['nilai-tempat', 'kalimat', 'aturan', 'berbagi', 'rahasia'],
+    3: ['perkalian', 'cerita', 'wujud-benda', 'minta-tolong', 'aman-online'],
+    4: ['pembagian', 'sinonim', 'gaya', 'keragaman', 'pertemanan', 'keamanan-digital'],
+    5: ['matematika', 'bahasa-indonesia', 'ipa', 'jejak-digital', 'berani-bersuara'],
+    6: ['bangun-ruang', 'fakta-opini', 'tata-surya', 'ips', 'ppkn', 'kenalan-online'],
+  };
+  // The grade a quiz ends up in after migration 36: a one-grade insert or a one-grade update.
+  const gradeOf = (id: string) => {
+    const insert = perGrade.match(new RegExp(`\\('${id}', array\\[[0-9,]+\\]::smallint\\[\\], 10, (\\d), (\\d)\\)`));
+    if (insert) return insert[1] === insert[2] ? Number(insert[1]) : null;
+    for (const line of perGrade.split('\n')) {
+      const m = line.match(/^update private\.learning_quizzes set grade_min = (\d), grade_max = (\d) where id in \((.*)\);$/);
+      if (m && m[3].split(', ').includes(`'${id}'`)) return m[1] === m[2] ? Number(m[1]) : null;
+    }
+    return null;
+  };
+  it('places every lesson in exactly one grade, as planned', () => {
+    const all = Object.values(curriculum).flat();
+    expect([...all].sort()).toEqual(Object.keys(sdLessons).sort());
+    for (const [grade, ids] of Object.entries(curriculum)) for (const id of ids) expect(gradeOf(id), id).toBe(Number(grade));
+  });
+  it('gives every grade its own subjects and at least one safety lesson', () => {
+    for (const ids of Object.values(curriculum)) {
+      expect(ids.filter((id) => subjectOrder.includes(id as never)).length).toBeGreaterThanOrEqual(3);
+      expect(ids.filter((id) => specialOrder.includes(id as never)).length).toBeGreaterThanOrEqual(1);
+    }
+  });
+  it('keeps every challenge inside one grade and asks only for that grade\'s lessons', () => {
+    const rows = [...perGrade.matchAll(/\('([a-z0-9-]+)', \d+, array\[([^\]]+)\], (\d+), (\d), (\d)\)/g)];
+    const updates = [...perGrade.matchAll(/set grade_min = (\d), grade_max = (\d), min_count = (\d+),\s+required_quizzes = array\[([^\]]+)\] where id = '([a-z-]+)'/g)];
+    const list = [
+      ...rows.map((r) => ({ id: r[1], quizzes: r[2], count: Number(r[3]), min: Number(r[4]), max: Number(r[5]) })),
+      ...updates.map((u) => ({ id: u[5], quizzes: u[4], count: Number(u[3]), min: Number(u[1]), max: Number(u[2]) })),
+    ];
+    expect(list.map((c) => c.id).sort()).toEqual(Object.keys(challenges).filter((id) => id !== 'mulai-hebat').sort());
+    for (const c of list) {
+      expect(c.min, c.id).toBe(c.max);
+      const ids = c.quizzes.split(', ').map((q) => q.replace(/'/g, ''));
+      expect(c.count, c.id).toBe(ids.length);
+      for (const id of ids) expect(curriculum[c.min], `${c.id}:${id}`).toContain(id);
+    }
   });
 });

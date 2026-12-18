@@ -7,10 +7,12 @@ import { Sticker } from './kids';
 // Lessons without a matching illustration keep their drawn sticker. Decorative: the label sits next to it.
 const images: Partial<Record<QuizId, string>> = {
   matematika: '/sd-mapel/matematika.webp', berhitung: '/sd-mapel/matematika.webp', perkalian: '/sd-mapel/matematika.webp',
+  'nilai-tempat': '/sd-mapel/matematika.webp', pembagian: '/sd-mapel/matematika.webp', 'bangun-ruang': '/sd-mapel/matematika.webp',
   'bahasa-indonesia': '/sd-mapel/bahasa-indonesia.webp', membaca: '/sd-mapel/bahasa-indonesia.webp', cerita: '/sd-mapel/bahasa-indonesia.webp',
-  ipa: '/sd-mapel/ipa.webp', 'wujud-benda': '/sd-mapel/ipa.webp',
-  ips: '/sd-mapel/ips.webp',
-  ppkn: '/sd-mapel/ppkn.webp',
+  kalimat: '/sd-mapel/bahasa-indonesia.webp', sinonim: '/sd-mapel/bahasa-indonesia.webp', 'fakta-opini': '/sd-mapel/bahasa-indonesia.webp',
+  ipa: '/sd-mapel/ipa.webp', 'wujud-benda': '/sd-mapel/ipa.webp', 'panca-indra': '/sd-mapel/ipa.webp', gaya: '/sd-mapel/ipa.webp', 'tata-surya': '/sd-mapel/ipa.webp',
+  ips: '/sd-mapel/ips.webp', keragaman: '/sd-mapel/ips.webp',
+  ppkn: '/sd-mapel/ppkn.webp', aturan: '/sd-mapel/ppkn.webp',
   pertemanan: '/sd-icon/berteman.webp', berbagi: '/sd-icon/berteman.webp',
 };
 

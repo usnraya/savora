@@ -57,7 +57,7 @@ select public.zz_assert(not exists (
   select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
   where n.nspname = 'private' and c.relkind = 'r' and not c.relrowsecurity
     and c.relname like 'learning\_%'), 'RLS on learning tables');
-select public.zz_assert((select count(*) from private.learning_quizzes) = 14, 'fourteen quizzes seeded (migration 26)');
+select public.zz_assert((select count(*) from private.learning_quizzes) = 32, 'thirty-two quizzes seeded (migrations 26 and 36)');
 select public.zz_assert(has_function_privilege('authenticated', 'public.my_learning_plan()', 'execute')
   and not has_function_privilege('anon', 'public.my_learning_plan()', 'execute')
   and not has_function_privilege('authenticated', 'private.sd_grade(uuid)', 'execute'), 'plan granted, grade helper closed');
@@ -88,10 +88,10 @@ select public.zz_expect($q$select * from private.learning_levels$q$, '42501', 'p
 
 -- invalid input
 select public.zz_expect($q$select * from public.submit_learning_quiz('tidak-ada', array[0,1,2]::smallint[])$q$, '22023', 'Invalid quiz or answers');
-select public.zz_expect($q$select * from public.submit_learning_quiz('pertemanan', array[0,1,null]::smallint[])$q$, '22023', 'Invalid quiz or answers');
-select public.zz_expect($q$select * from public.submit_learning_quiz('pertemanan', array[0,1]::smallint[])$q$, '22023', 'Invalid quiz or answers');
-select public.zz_expect($q$select * from public.submit_learning_quiz('pertemanan', array[0,1,3]::smallint[])$q$, '22023', 'Invalid quiz or answers');
-select public.zz_expect($q$select * from public.submit_learning_quiz('pertemanan', null)$q$, '22023', 'Invalid quiz or answers');
+select public.zz_expect($q$select * from public.submit_learning_quiz('berani-bersuara', array[1,0,null]::smallint[])$q$, '22023', 'Invalid quiz or answers');
+select public.zz_expect($q$select * from public.submit_learning_quiz('berani-bersuara', array[1,0]::smallint[])$q$, '22023', 'Invalid quiz or answers');
+select public.zz_expect($q$select * from public.submit_learning_quiz('berani-bersuara', array[1,0,3]::smallint[])$q$, '22023', 'Invalid quiz or answers');
+select public.zz_expect($q$select * from public.submit_learning_quiz('berani-bersuara', null)$q$, '22023', 'Invalid quiz or answers');
 select public.zz_expect($q$select public.claim_learning_challenge('tidak-ada')$q$, '22023', 'Invalid challenge');
 
 -- starting point
@@ -101,11 +101,11 @@ select public.zz_assert((select string_agg(k, ',' order by k) from jsonb_object_
   = 'claimable_challenges,claimed_challenges,completed_quizzes,level,level_min_xp,next_level_xp,total_xp', 'progress shape');
 
 -- grading
-select public.zz_assert((select score = 2 and not completed and xp_awarded = 0 from public.submit_learning_quiz('pertemanan', array[0,0,2]::smallint[])), 'wrong answer gives no XP');
+select public.zz_assert((select score = 2 and not completed and xp_awarded = 0 from public.submit_learning_quiz('berani-bersuara', array[1,0,0]::smallint[])), 'wrong answer gives no XP');
 select public.zz_assert((select total_xp = 0 from public.my_learning_progress()), 'still zero');
-select public.zz_assert((select score = 3 and completed and xp_awarded = 10 from public.submit_learning_quiz('pertemanan', array[0,1,2]::smallint[])), 'first completion awards XP');
-select public.zz_assert((select score = 3 and completed and xp_awarded = 0 from public.submit_learning_quiz('pertemanan', array[0,1,2]::smallint[])), 'retry awards nothing');
-select public.zz_assert((select total_xp = 10 and level = 1 and completed_quizzes = array['pertemanan'] from public.my_learning_progress()), '10 XP after one quiz');
+select public.zz_assert((select score = 3 and completed and xp_awarded = 10 from public.submit_learning_quiz('berani-bersuara', array[1,0,2]::smallint[])), 'first completion awards XP');
+select public.zz_assert((select score = 3 and completed and xp_awarded = 0 from public.submit_learning_quiz('berani-bersuara', array[1,0,2]::smallint[])), 'retry awards nothing');
+select public.zz_assert((select total_xp = 10 and level = 1 and completed_quizzes = array['berani-bersuara'] from public.my_learning_progress()), '10 XP after one quiz');
 
 -- challenges
 select public.zz_expect($q$select public.claim_learning_challenge('mulai-hebat')$q$, '22023', 'Challenge not complete');
@@ -113,48 +113,55 @@ select public.zz_expect($q$select public.claim_learning_challenge('semua-latihan
 select public.zz_assert((select xp_awarded = 10 from public.submit_learning_quiz('bahasa-indonesia', array[0,1,2]::smallint[])), 'second quiz');
 select public.zz_assert((select total_xp = 20 and level = 2 and level_min_xp = 15 and next_level_xp = 30
   and claimable_challenges = array['mulai-hebat'] from public.my_learning_progress()), 'level 2 and one challenge claimable');
-select public.zz_expect($q$select public.claim_learning_challenge('teman-aman')$q$, '22023', 'Challenge not complete');
+select public.zz_expect($q$select public.claim_learning_challenge('teman-aman')$q$, '22023', 'Invalid challenge');
+select public.zz_expect($q$select public.claim_learning_challenge('aman-k5')$q$, '22023', 'Challenge not complete');
 select public.zz_assert(public.claim_learning_challenge('mulai-hebat') = 10, 'claim awards challenge XP');
 select public.zz_expect($q$select public.claim_learning_challenge('mulai-hebat')$q$, '23505', 'Challenge already claimed');
 select public.zz_assert((select total_xp = 30 and level = 3 and claimed_challenges = array['mulai-hebat'] and claimable_challenges = '{}' from public.my_learning_progress()), 'no double XP');
-select public.zz_assert((select xp_awarded = 10 from public.submit_learning_quiz('keamanan-digital', array[1,2,0]::smallint[])), 'third quiz');
-select public.zz_assert((select claimable_challenges = array['teman-aman'] from public.my_learning_progress()), 'teman-aman claimable');
-select public.zz_assert(public.claim_learning_challenge('teman-aman') = 15, 'teman-aman XP');
+select public.zz_assert((select xp_awarded = 10 from public.submit_learning_quiz('jejak-digital', array[1,0,2,1]::smallint[])), 'third quiz');
+select public.zz_assert((select claimable_challenges = array['aman-k5'] from public.my_learning_progress()), 'aman-k5 claimable');
+select public.zz_assert(public.claim_learning_challenge('aman-k5') = 15, 'aman-k5 XP');
 select public.zz_assert((select total_xp = 55 and level = 4 and next_level_xp = 70 from public.my_learning_progress()), 'level 4');
 select public.zz_expect($q$select public.claim_learning_challenge('semua-latihan')$q$, '22023', 'Challenge not complete');
 select public.zz_assert((select xp_awarded = 10 from public.submit_learning_quiz('matematika', array[1,0,1]::smallint[])), 'fourth quiz');
+select public.zz_expect($q$select public.claim_learning_challenge('semua-latihan')$q$, '22023', 'Challenge not complete');
+select public.zz_assert((select xp_awarded = 10 from public.submit_learning_quiz('ipa', array[0,0,1,1,2]::smallint[])), 'fifth quiz');
 select public.zz_assert(public.claim_learning_challenge('semua-latihan') = 25, 'all-quizzes XP');
-select public.zz_assert((select total_xp = 90 and level = 6 and next_level_xp is null and claimable_challenges = '{}' and cardinality(completed_quizzes) = 4 from public.my_learning_progress()), 'maximum');
+select public.zz_assert((select total_xp = 100 and level = 6 and next_level_xp is null and claimable_challenges = '{}' and cardinality(completed_quizzes) = 5 from public.my_learning_progress()), 'maximum');
 
 -- isolation: another SD student is unaffected, and cannot see or claim these
 select public.zz_as(5);
 select public.zz_assert((select total_xp = 0 and level = 1 and completed_quizzes = '{}' from public.my_learning_progress()), 'other student has no progress');
 select public.zz_expect($q$select public.claim_learning_challenge('mulai-hebat')$q$, '22023', 'Challenge not complete');
 
--- grade bands (migration 26): kelas 1 sees and submits only kelas 1–2 quizzes and challenges
+-- one grade each (migration 36): kelas 1 sees and submits only kelas 1 quizzes and challenges
 select public.zz_assert(public.my_learning_plan() = jsonb_build_object('grade', 1,
-  'quizzes', jsonb_build_array('berbagi', 'berhitung', 'membaca', 'tubuhku'),
+  'quizzes', jsonb_build_array('berhitung', 'membaca', 'panca-indra', 'perasaanku', 'tubuhku'),
   'challenges', jsonb_build_array('aman-awal', 'jelajah-awal', 'mulai-hebat')), 'kelas 1 plan');
 select public.zz_expect($q$select * from public.submit_learning_quiz('pertemanan', array[0,1,2]::smallint[])$q$, '42501', 'Quiz not for this grade');
 select public.zz_expect($q$select * from public.submit_learning_quiz('matematika', array[1,0,1]::smallint[])$q$, '42501', 'Quiz not for this grade');
 select public.zz_expect($q$select public.claim_learning_challenge('teman-aman')$q$, '22023', 'Invalid challenge');
 select public.zz_assert((select xp_awarded = 10 from public.submit_learning_quiz('tubuhku', array[1,0,2]::smallint[])), 'kelas 1 quiz');
-select public.zz_assert((select xp_awarded = 10 from public.submit_learning_quiz('berbagi', array[0,1,2]::smallint[])), 'kelas 1 second quiz');
+select public.zz_expect($q$select * from public.submit_learning_quiz('berbagi', array[0,1,2]::smallint[])$q$, '42501', 'Quiz not for this grade');
+select public.zz_expect($q$select public.claim_learning_challenge('aman-k2')$q$, '22023', 'Invalid challenge');
+select public.zz_assert((select xp_awarded = 10 from public.submit_learning_quiz('perasaanku', array[0,1,0]::smallint[])), 'kelas 1 second quiz');
 select public.zz_assert((select claimable_challenges = array['aman-awal', 'mulai-hebat'] from public.my_learning_progress()), 'kelas 1 challenges claimable');
 select public.zz_assert(public.claim_learning_challenge('aman-awal') = 15, 'aman-awal XP');
 
--- kelas 5 cannot submit kelas 1–2 quizzes; its plan lists the seven older quizzes
+-- kelas 5 cannot submit kelas 1 or kelas 4 quizzes; its plan lists its own five
 select public.zz_as(1);
 select public.zz_expect($q$select * from public.submit_learning_quiz('berhitung', array[0,1,2]::smallint[])$q$, '42501', 'Quiz not for this grade');
-select public.zz_assert((public.my_learning_plan() ->> 'grade')::int = 5 and jsonb_array_length(public.my_learning_plan() -> 'quizzes') = 7
-  and public.my_learning_plan() -> 'challenges' = jsonb_build_array('mulai-hebat', 'semua-latihan', 'teman-aman'), 'kelas 5 plan');
+select public.zz_expect($q$select * from public.submit_learning_quiz('pertemanan', array[0,1,2]::smallint[])$q$, '42501', 'Quiz not for this grade');
+select public.zz_assert(public.my_learning_plan() = jsonb_build_object('grade', 5,
+  'quizzes', jsonb_build_array('bahasa-indonesia', 'berani-bersuara', 'ipa', 'jejak-digital', 'matematika'),
+  'challenges', jsonb_build_array('aman-k5', 'mulai-hebat', 'semua-latihan')), 'kelas 5 plan');
 reset role;
 
-select public.zz_assert((select count(*) from private.learning_xp_events where user_id = public.zz_u(1)) = 4 and (select count(*) from private.learning_challenge_claims where user_id = public.zz_u(1)) = 3
-  and (select sum(xp) from private.learning_xp_events where user_id = public.zz_u(1)) = 40 and (select sum(xp) from private.learning_challenge_claims where user_id = public.zz_u(1)) = 50, 'ledger totals');
+select public.zz_assert((select count(*) from private.learning_xp_events where user_id = public.zz_u(1)) = 5 and (select count(*) from private.learning_challenge_claims where user_id = public.zz_u(1)) = 3
+  and (select sum(xp) from private.learning_xp_events where user_id = public.zz_u(1)) = 50 and (select sum(xp) from private.learning_challenge_claims where user_id = public.zz_u(1)) = 50, 'ledger totals');
 select public.zz_assert(not exists (select 1 from private.learning_completions where user_id in (public.zz_u(2), public.zz_u(3), public.zz_u(4))), 'other fixtures have no completions');
-select public.zz_assert((select count(*) from private.learning_completions where user_id = public.zz_u(5)) = 2, 'kelas 1 completions only from its band');
-select public.zz_assert((select count(*) from private.audit_log where actor_id = public.zz_u(1) and action in ('learning_quiz_xp', 'learning_challenge_xp')) = 7, 'XP events audited');
+select public.zz_assert((select count(*) from private.learning_completions where user_id = public.zz_u(5)) = 2, 'kelas 1 completions only from its grade');
+select public.zz_assert((select count(*) from private.audit_log where actor_id = public.zz_u(1) and action in ('learning_quiz_xp', 'learning_challenge_xp')) = 8, 'XP events audited');
 select public.zz_assert(not exists (select 1 from private.audit_log where action like 'learning%' and detail::text ~* 'answer|jawab'), 'answers never logged');
 
 rollback;

@@ -43,11 +43,13 @@ test.describe('aplikasi SD pada ponsel', () => {
     }
   });
 
-  test('Belajar: semua mapel terbuka, materi lalu kuis satu per satu dengan umpan balik', async ({ page }) => {
+  test('Belajar: mapel kelasnya terbuka, materi lalu kuis satu per satu dengan umpan balik', async ({ page }) => {
     await masukSd(page);
     await page.goto('/sd/app/belajar');
     await expect(page.getByText('Segera hadir')).toHaveCount(0, { timeout: 30_000 });
-    for (const name of ['Matematika', 'Bahasa Indonesia', 'IPA', 'IPS', 'PPKn']) await expect(page.getByRole('link', { name: new RegExp(`^${name}`) }).first()).toBeVisible();
+    // Demo account is kelas 5 (migration 36: one set of lessons per grade).
+    for (const name of ['Matematika', 'Bahasa Indonesia', 'IPA', 'Keamanan digital', 'Pertemanan']) await expect(page.getByRole('link', { name: new RegExp(`^${name}`) }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /^(IPS|PPKn)/ })).toHaveCount(0);
     await page.getByRole('link', { name: /^IPA/ }).click();
     await expect(page).toHaveURL('/sd/app/belajar/ipa', { timeout: 30_000 });
     await expect(page.getByRole('heading', { name: 'Makhluk hidup dan lingkungan' })).toBeVisible();
@@ -69,11 +71,11 @@ test.describe('aplikasi SD pada ponsel', () => {
     await masukSd(page);
     await page.goto('/sd/app/bermain/aman-atau-tidak');
     await page.getByRole('button', { name: 'Mulai' }).click();
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 12; i++) {
       await page.getByRole('button', { name: 'Tidak aman' }).click();
       await page.getByRole('button', { name: /Kartu berikutnya|Lihat hasil/ }).click();
     }
-    await expect(page.getByText('dari 8 tepat')).toBeVisible();
+    await expect(page.getByText('dari 12 tepat')).toBeVisible();
     await page.goto('/sd/app/bermain/kuis-kilat');
     await page.getByRole('button', { name: 'Mulai' }).click();
     for (let i = 0; i < 5; i++) {
