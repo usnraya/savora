@@ -38,8 +38,8 @@ export async function SchoolDashboard() {
           <ul className={styles.list}>
             <li><FileText size={17} aria-hidden="true" /> <Link className={styles.panelLink} href="/sekolah/kasus">Laporan yang ditugaskan</Link></li>
             <li><ShieldCheck size={17} aria-hidden="true" /> <Link className={styles.panelLink} href="/sekolah/rujukan">Rujukan kasus</Link></li>
-            <li><BookOpen size={17} aria-hidden="true" /> <Link className={styles.panelLink} href="/sekolah/edukasi">Program edukasi</Link></li>
-            <li><ClipboardCheck size={17} aria-hidden="true" /> <Link className={styles.panelLink} href="/sekolah/verifikasi">Verifikasi pelajar</Link></li>
+            <li><BookOpen size={17} aria-hidden="true" /> <Link className={styles.panelLink} href="/sekolah/akun-siswa/fitur">Program, tugas &amp; BK</Link></li>
+            <li><ClipboardCheck size={17} aria-hidden="true" /> <Link className={styles.panelLink} href="/sekolah/akun-siswa">Siswa &amp; akun</Link></li>
           </ul>
         </section>
         <section className={`${styles.panel} ${styles.span12}`} aria-labelledby="batas"><h2 id="batas">Batas akses dan keselamatan</h2><p>Hanya kasus jalur sekolah yang ditugaskan kepada akun ini yang ditampilkan. Kasus independen tidak terlihat oleh sekolah. Jika staf sekolah terlibat, laporan dapat diarahkan melalui jalur independen. Prototipe ini bukan layanan darurat.</p></section>

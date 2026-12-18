@@ -10,7 +10,6 @@ export function SchoolShell({ children }: { children: React.ReactNode }) {
       <a href="#konten" className={styles.skip}>Lewati ke konten</a>
       <aside className={styles.sidebar}>
         <Link href="/sekolah/dashboard" className={styles.brand}><span className={styles.logo}><School size={22} aria-hidden="true" /></span><span>savora.<small>School</small></span></Link>
-        <p className={styles.navCaption}>SCHOOL PROTECTION CENTER</p>
         <SchoolNav />
         <form action={logout} className={styles.logout}><button type="submit"><LogOut size={18} aria-hidden="true" /> Keluar</button></form>
       </aside>

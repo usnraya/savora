@@ -1,10 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doorFor, signIn } from './helpers/sign-in';
 
-const sections = ['dashboard', 'kasus', 'verifikasi', 'pelajar', 'tindak-lanjut', 'rujukan', 'edukasi', 'analitik', 'tim', 'audit', 'pengaturan'];
-const planned = ['verifikasi', 'pelajar', 'edukasi', 'analitik', 'tim', 'audit', 'pengaturan'];
+const sections = ['dashboard', 'kasus', 'tindak-lanjut', 'rujukan'];
+// Former sample-data menus now open the real page that does the job.
+const moved: Record<string, string> = {
+  verifikasi: '/sekolah/akun-siswa', pelajar: '/sekolah/akun-siswa', edukasi: '/sekolah/akun-siswa/fitur',
+  tim: '/sekolah/akun-siswa/staf', pengaturan: '/sekolah/akun-siswa/kebijakan', analitik: '/sekolah/dashboard', audit: '/sekolah/dashboard',
+};
 
-for (const section of sections) {
+for (const section of [...sections, ...Object.keys(moved)]) {
   test(`/sekolah/${section} menolak tamu`, async ({ page }) => {
     await page.goto(`/sekolah/${section}`);
     await expect(page).toHaveURL('/portal');
@@ -38,9 +42,18 @@ test.describe('School Protection Center', () => {
         await expect(navigation.locator('a[aria-current="page"]')).toHaveCount(1);
         await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute('href', `/sekolah/${section}`);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${section} @ ${width}`).toBe(true);
-        if (planned.includes(section)) await expect(page.getByText(/Semua data di halaman ini fiktif/)).toBeVisible();
       }
     }
+    // No menu shows sample data any more; old addresses land on the real page.
+    for (const [section, target] of Object.entries(moved)) {
+      await page.goto(`/sekolah/${section}`);
+      await expect(page).toHaveURL(target);
+      await expect(page.getByText(/Semua data di halaman ini fiktif|Pelajar contoh/)).toHaveCount(0);
+    }
+    const navigation = page.getByRole('navigation', { name: 'Navigasi sekolah' });
+    await page.goto('/sekolah/akun-siswa/fitur');
+    await expect(navigation.locator('a[aria-current="page"]')).toHaveCount(1);
+    await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute('href', '/sekolah/akun-siswa/fitur');
   });
 
   test('daftar hanya kasus ditugaskan; detail dari server, penyaringan dan 404', async ({ page }) => {
@@ -60,17 +73,8 @@ test.describe('School Protection Center', () => {
     expect(missing?.status()).toBe(404);
   });
 
-  test('simulasi verifikasi dan filter hanya berlaku sementara', async ({ page }) => {
+  test('direktori rujukan simulasi tetap tampil', async ({ page }) => {
     await masuk(page, 'GURU_BK');
-    await page.goto('/sekolah/verifikasi');
-    await page.getByRole('button', { name: 'Simulasikan persetujuan' }).first().click();
-    await expect(page.getByText('Disetujui dalam simulasi')).toBeVisible();
-    await page.reload();
-    await expect(page.getByText('Disetujui dalam simulasi')).toHaveCount(0);
-    await page.goto('/sekolah/pelajar');
-    await page.getByLabel('Filter jenjang').selectOption('SMA');
-    await expect(page.getByText('Pelajar contoh C')).toBeVisible();
-    await expect(page.getByText('Pelajar contoh A')).toHaveCount(0);
     await page.goto('/sekolah/rujukan');
     await expect(page.getByRole('heading', { name: 'Direktori mitra simulasi' })).toBeVisible();
     await expect(page.getByText(/Alamat tidak aktif/)).toBeVisible();

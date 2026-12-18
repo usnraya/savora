@@ -99,3 +99,7 @@
 .featureList p { margin: 6px 0 0; }
 .featureActions { display: grid; gap: 6px; }
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.navGroup { display: grid; gap: 3px; }
+.navGroup + .navGroup { margin-top: 6px; }
+.navGroup .navCaption { margin: 22px 10px 8px; }
