@@ -17,7 +17,7 @@ const urgent = (item: { needs_immediate_help: boolean; risk_level: string; statu
   item.status !== 'closed' && (item.needs_immediate_help || item.risk_level === 'high' || item.risk_level === 'critical');
 const validTab = (value: string | undefined): Tab => tabs.some((tab) => tab.id === value) ? value as Tab : 'semua';
 
-export async function SchoolCases({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+export async function SchoolCases({ searchParams, flash }: { searchParams: Promise<{ tab?: string }>; flash?: React.ReactNode }) {
   const selected = validTab((await searchParams).tab);
   const cases = await schoolCases();
   const visible = (cases ?? []).filter((item) => {
@@ -37,6 +37,7 @@ export async function SchoolCases({ searchParams }: { searchParams: Promise<{ ta
       <p className={styles.eyebrow}>LAPORAN KASUS</p>
       <h1 className={styles.title}>Laporan yang ditugaskan</h1>
       <p className={styles.intro}>Kasus jalur sekolah yang ditugaskan kepadamu, termasuk tindak lanjut dan rujukan. Yang butuh bantuan segera atau berisiko tinggi tampil paling atas. Identitas pelapor tidak ditampilkan; risiko hanya ditetapkan oleh petugas.</p>
+      {flash}
       <p className={styles.notice}>Simulasi dengan data fiktif. Laporan yang melibatkan staf sekolah dapat diarahkan melalui jalur independen dan tidak otomatis ditampilkan kepada sekolah.</p>
       <nav aria-label="Filter status kasus" className={styles.actions}>{tabs.map((tab) => <Link key={tab.id} href={tab.id === 'semua' ? '/sekolah/kasus' : `/sekolah/kasus?tab=${tab.id}`} className={selected === tab.id ? styles.button : styles.buttonQuiet} aria-current={selected === tab.id ? 'page' : undefined}>{tab.label}</Link>)}</nav>
       <section className={styles.panel} style={{ marginTop: 16 }} aria-labelledby="daftar"><div className={styles.panelHead}><h2 id="daftar">Daftar kasus</h2><span className={styles.badge}>{cases === null ? 'Belum dimuat' : `${visible.length} kasus ditampilkan`}</span></div>

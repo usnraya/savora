@@ -30,12 +30,13 @@ export async function call<T>(supabase: SupabaseClient, fn: string, args?: Recor
 }
 
 // Runs an action RPC and redirects with a flash key; redirect() must stay outside try/catch.
-export async function act(path: string, fn: string, args: Record<string, unknown>, success: string): Promise<never> {
+export async function act(path: string, fn: string, args: Record<string, unknown>, success: string,
+  failures: Partial<Record<string, string>> = {}): Promise<never> {
   const supabase = await authedClient(true);
   const result = await call<unknown>(supabase, fn, args);
   // Database triggers queue push notifications for affected students; send them after the response.
   if (result.ok) after(async () => { await (await import("@/lib/push/send")).flushPush(); });
-  redirect(`${path}?pesan=${result.ok ? success : result.reason}`);
+  redirect(`${path}?pesan=${result.ok ? success : failures[result.reason] ?? result.reason}`);
 }
 
 // Pages: no access redirects; any other failure is shown as a safe message by the caller.

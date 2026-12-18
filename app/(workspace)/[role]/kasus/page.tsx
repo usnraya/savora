@@ -29,7 +29,8 @@ export default async function Cases({ params, searchParams }: {
   const flash = flashFor(pesan);
   const flashEl = flash && <p role={flash.tone === "error" ? "alert" : "status"} className={`${styles.flash} ${flash.tone === "ok" ? styles.flashOk : styles.flashError}`}>{flash.text}</p>;
 
-  if (role === "sekolah") return <SchoolCases searchParams={searchParams} />;
+  // School staff land here after every case action; the result message must be shown to them too.
+  if (role === "sekolah") return <SchoolCases searchParams={searchParams} flash={flashEl} />;
 
   const result = await call<GovRow[]>(supabase, "gov_referrals");
   const rows = guard(result);

@@ -36,7 +36,8 @@ export async function updateCase(formData: FormData) {
 
 export async function referCase(formData: FormData) {
   const { data } = read(z.object({ area, id, reason }), formData, ["area", "id", "reason"]);
-  await act(areas.sekolah, "refer_case", { p_case_id: data.id, p_reason: data.reason }, "tersimpan");
+  // A case is referred once; say that plainly instead of the generic "already done".
+  await act(areas.sekolah, "refer_case", { p_case_id: data.id, p_reason: data.reason }, "tersimpan", { "sudah-ada": "sudah-dirujuk" });
 }
 
 export async function setRisk(formData: FormData) {
