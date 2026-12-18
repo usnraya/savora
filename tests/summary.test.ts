@@ -5,7 +5,7 @@ const line = (reference: string, patch: Partial<CaseLine> = {}): CaseLine => ({ 
 
 describe("summarize", () => {
   it("returns zeros for no cases", () => {
-    expect(summarize([])).toEqual({ total: 0, active: 0, urgent: 0, highRisk: 0, needsAction: 0, referred: 0, attention: [] });
+    expect(summarize([])).toEqual({ total: 0, active: 0, urgent: 0, highRisk: 0, needsAction: 0, attention: [] });
   });
   it("excludes closed cases from active counts and the attention list", () => {
     const s = summarize([line("A", { status: "closed", urgent: true, risk: "critical" }), line("B")]);
@@ -22,10 +22,10 @@ describe("summarize", () => {
     expect(s.attention.map((l) => l.reference)).toEqual(["urgent", "old-high", "new-high", "old-low"]);
     expect(s.highRisk).toBe(2);
   });
-  it("counts action-required and referred, and caps the list", () => {
+  it("counts action-required and caps the list", () => {
     const many = Array.from({ length: 9 }, (_, i) => line(`C${i}`, { status: i < 2 ? "action_required" : i === 2 ? "referred" : "in_progress" }));
     const s = summarize(many);
-    expect(s).toMatchObject({ needsAction: 2, referred: 1 });
+    expect(s).toMatchObject({ needsAction: 2 });
     expect(s.attention).toHaveLength(5);
     expect(summarize(many, 2).attention).toHaveLength(2);
   });

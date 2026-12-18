@@ -6,7 +6,7 @@ Setiap jenis akun diperiksa lewat Supabase, dan perannya dibaca dari fungsi data
 | --- | --- | --- |
 | Pelajar | Profil dan kemajuan sendiri; laporan dan pembaruan kasus sendiri; konten yang disetujui sesuai usia dan jenjang | Identitas privat pelajar lain, catatan internal, data moderasi atau kasus pihak lain |
 | Petugas sekolah | Kasus yang secara eksplisit ditugaskan dalam cakupan institusinya | Rujukan independen yang tidak ditugaskan, kasus institusi lain, pemetaan identitas Safe Space |
-| Petugas pemerintah | Rujukan yang ditugaskan kepadanya; supervisor juga melihat rujukan yang belum punya petugas (metadata minimal) | Akses otomatis seluruh siswa atau seluruh kasus |
+| Petugas pemerintah | Jumlah laporan per sekolah per jenjang (`gov_school_case_ranking`), tanpa isi laporan, pelapor, atau nomor kasus | Akses otomatis seluruh siswa atau seluruh kasus |
 | Moderator | Konten yang ditugaskan untuk moderasi | Catatan kasus dan identitas privat yang tidak diperlukan |
 
 Perubahan hak memerlukan aktor tepercaya. Pemilihan peran saat pendaftaran tidak memberikan hak akses. Pengujian akses harus menggunakan sesi pengguna berbeda, termasuk lintas institusi, tanpa service role; uji juga fungsi, tampilan, storage, dan kolom sensitif.

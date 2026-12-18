@@ -10,7 +10,6 @@ export const failureMessages = {
   petugas: "Petugas tersebut tidak memenuhi syarat untuk kasus ini.",
   jalur: "Tetapkan jalur kasus terlebih dahulu sebelum menugaskan petugas.",
   "sudah-ada": "Tindakan ini sudah pernah dilakukan.",
-  "sudah-dirujuk": "Kasus ini sudah pernah dirujuk ke Pusat Perlindungan Anak. Rujukan hanya dibuat sekali; lanjutkan tindak lanjut lewat Ubah status atau Catatan internal.",
   gagal: "Permintaan tidak berhasil. Coba lagi nanti.",
   "nama-format": "Nama harus 3–16 huruf atau angka (boleh spasi), dan paling banyak 3 angka.",
   "nama-dipakai": "Nama itu sudah dipakai teman lain. Coba nama lain.",

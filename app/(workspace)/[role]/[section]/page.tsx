@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 // Laporan kasus; the sample-data menus were removed.
 const moved: Record<string, string> = {
   'tindak-lanjut': '/sekolah/kasus?tab=aktif',
-  rujukan: '/sekolah/kasus?tab=rujukan',
+  rujukan: '/sekolah/kasus',
   verifikasi: '/sekolah/akun-siswa',
   pelajar: '/sekolah/akun-siswa',
   edukasi: '/sekolah/akun-siswa/fitur',

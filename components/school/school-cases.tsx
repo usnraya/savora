@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { caseStatuses, formatDate, label, reportCategories, riskLevels, caseCode } from '@/lib/protection/labels';
-import { schoolCases, schoolReferrals } from './school-data';
+import { schoolCases } from './school-data';
 import styles from './school.module.css';
 
 const tabs = [
   { id: 'semua', label: 'Semua' },
   { id: 'aktif', label: 'Aktif' },
   { id: 'perlu-tindakan', label: 'Perlu tindakan' },
-  { id: 'rujukan', label: 'Dirujuk' },
   { id: 'selesai', label: 'Ditutup' },
 ] as const;
 
@@ -20,13 +19,10 @@ const validTab = (value: string | undefined): Tab => tabs.some((tab) => tab.id =
 
 export async function SchoolCases({ searchParams, flash }: { searchParams: Promise<{ tab?: string }>; flash?: React.ReactNode }) {
   const selected = validTab((await searchParams).tab);
-  const [cases, referrals] = await Promise.all([schoolCases(), schoolReferrals()]);
-  // A referred case stays under Dirujuk while the government handles it, whatever its status.
-  const referred = (item: { case_id: string; status: string }) => referrals ? referrals.has(item.case_id) : item.status === 'referred';
+  const cases = await schoolCases();
   const visible = (cases ?? []).filter((item) => {
     if (selected === 'aktif') return item.status !== 'closed';
     if (selected === 'perlu-tindakan') return item.status === 'action_required';
-    if (selected === 'rujukan') return referred(item);
     if (selected === 'selesai') return item.status === 'closed';
     return true;
   }).sort((a, b) =>
@@ -39,7 +35,7 @@ export async function SchoolCases({ searchParams, flash }: { searchParams: Promi
     <>
       <p className={styles.eyebrow}>LAPORAN KASUS</p>
       <h1 className={styles.title}>Laporan yang ditugaskan</h1>
-      <p className={styles.intro}>Kasus jalur sekolah yang ditugaskan kepadamu, termasuk tindak lanjut dan rujukan. Yang butuh bantuan segera atau berisiko tinggi tampil paling atas. Identitas pelapor tidak ditampilkan; risiko hanya ditetapkan oleh petugas.</p>
+      <p className={styles.intro}>Kasus jalur sekolah yang ditugaskan kepadamu, termasuk tindak lanjutnya. Yang butuh bantuan segera atau berisiko tinggi tampil paling atas. Identitas pelapor tidak ditampilkan; risiko hanya ditetapkan oleh petugas.</p>
       {flash}
       <p className={styles.notice}>Simulasi dengan data fiktif. Laporan yang melibatkan staf sekolah dapat diarahkan melalui jalur independen dan tidak otomatis ditampilkan kepada sekolah.</p>
       <nav aria-label="Filter status kasus" className={styles.tabs}>{tabs.map((tab) => <Link key={tab.id} href={tab.id === 'semua' ? '/sekolah/kasus' : `/sekolah/kasus?tab=${tab.id}`} aria-current={selected === tab.id ? 'page' : undefined}>{tab.label}</Link>)}</nav>
@@ -51,7 +47,7 @@ export async function SchoolCases({ searchParams, flash }: { searchParams: Promi
             <tbody>{visible.map((item) => <tr key={item.case_id} className={urgent(item) ? styles.urgentRow : undefined}>
               <td className={styles.cellStack}><strong>{caseCode(item.case_reference)}</strong>{item.status !== 'closed' && item.needs_immediate_help ? <span className={`${styles.badge} ${styles.badgeWarn}`}>Butuh bantuan segera</span> : urgent(item) && <span className={`${styles.badge} ${styles.badgeWarn}`}>Risiko tinggi</span>}</td>
               <td>{label(reportCategories, item.category)}</td>
-              <td className={styles.cellStack}><span>{label(caseStatuses, item.status)}</span>{referrals?.has(item.case_id) && <small>{referrals.get(item.case_id)!.assigned ? 'Ditangani Pusat Perlindungan' : 'Menunggu petugas Pusat Perlindungan'}</small>}</td>
+              <td>{label(caseStatuses, item.status)}</td>
               <td><span className={`${styles.riskChip} ${styles[`risk_${item.risk_level}`] ?? ''}`}>{label(riskLevels, item.risk_level)}</span></td>
               <td className={styles.nowrap}>{formatDate(item.updated_at)}</td>
               <td><Link href={`/sekolah/kasus/${item.case_id}`} className={styles.openLink} aria-label={`Buka kasus ${caseCode(item.case_reference)}`}>Buka <ChevronRight size={15} aria-hidden="true" /></Link></td>

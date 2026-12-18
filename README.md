@@ -51,8 +51,8 @@ Keberhasilan SAVORA tidak diukur dari lamanya anak berada di aplikasi, tetapi da
 | **SAVORA Play**: *Learn, Play, and Explore* | SD kelas 1–6 | Materi dan kuis per kelas, permainan edukatif (Aman atau Tidak, Kuis Kilat), XP dan prestasi, edukasi keamanan diri dan anti-perundungan, bantuan dengan bahasa sederhana, lapor, ditemani Asha |
 | **SAVORA Connect**: *Connect, Discover, and Grow* | SMP kelas 7–9 | Materi dan latihan per mapel, XP dan peringkat, progres belajar, komunitas belajar yang dimoderasi, Safe Space, lapor, orang tepercaya |
 | **SAVORA Rise**: *Achieve, Lead, and Shape Your Future* | SMA kelas 10–12 | Materi dan latihan SMA, refleksi minat, jelajah jurusan dan karier, rencana masa depan (kampus dan beasiswa), komunitas, Safe Space, lapor |
-| **SAVORA School**: *Educate, Support, and Protect* | Guru BK dan admin sekolah | Laporan kasus (status, risiko, catatan), rujukan ke Pusat Perlindungan, riwayat koordinasi, akun siswa (impor `.xlsx`, kode aktivasi, kartu QR SD), program, tugas, dan layanan BK, tim dan pengaturan |
-| **SAVORA Protect**: *Respond, Coordinate, and Safeguard* | Pusat Perlindungan anak | Rujukan dari sekolah, triase dan penugasan petugas (supervisor), status, penilaian risiko, catatan internal, permintaan informasi kepada pelapor, riwayat koordinasi |
+| **SAVORA School**: *Educate, Support, and Protect* | Guru BK dan admin sekolah | Laporan kasus (status, risiko, catatan), riwayat penanganan, akun siswa (impor `.xlsx`, kode aktivasi, kartu QR SD), program, tugas, dan layanan BK, tim dan pengaturan |
+| **SAVORA Protect**: *Monitor, Prioritize, and Prevent* | Pemerintah daerah | Pilihan jenjang SD, SMP, SMA; urutan sekolah dari laporan siswa terbanyak; saran sekolah yang perlu sosialisasi segera. Hanya jumlah, tanpa isi laporan atau identitas |
 
 Selain itu ada moderator yang meninjau cerita Safe Space tanpa melihat identitas penulis.
 
@@ -61,15 +61,15 @@ Selain itu ada moderator yang meninjau cerita Safe Space tanpa melihat identitas
 ## Alur perlindungan anak
 
 1. **Pelajar** membuat laporan dari aplikasinya. Pelapor tidak tampil ke publik dan bisa memantau status laporannya sendiri.
-2. **Sekolah** menerima kasus, menilai risiko, mencatat tindak lanjut, dan bila perlu merujuk kasus ke Pusat Perlindungan. Jika sekolah sendiri terlibat, laporan bisa diarahkan ke peninjau independen.
-3. **Pemerintah** menerima rujukan. Supervisor menugaskan petugas. Petugas memperbarui status, menilai risiko, meminta informasi dari pelapor, dan menulis catatan.
-4. Sekolah dan pemerintah melihat **riwayat koordinasi** yang sama: siapa mengubah apa dan kapan. Pelapor hanya melihat status dan pesan yang ditujukan kepadanya.
+2. **Sekolah** menerima kasus, menilai risiko, dan mencatat tindak lanjut. Jika sekolah sendiri terlibat, laporan bisa diarahkan ke peninjau independen.
+3. Petugas yang menangani melihat **riwayat kasus**: siapa mengubah apa dan kapan. Pelapor hanya melihat status dan pesan yang ditujukan kepadanya.
+4. **Pemerintah** tidak menerima laporan atau rujukan. Pemerintah hanya melihat jumlah laporan per sekolah untuk SD, SMP, dan SMA, diurutkan dari yang terbanyak, supaya sosialisasi pencegahan tepat sasaran.
 
 ## Keunggulan
 
 - **One App, One Account, Multiple Experiences.** Satu akun dari SD sampai SMA. Tampilan, bahasa, materi, dan fitur menyesuaikan jenjang, dan akun tetap sama saat naik kelas atau pindah jenjang.
 - **Age-adaptive.** SD, SMP, dan SMA punya tampilan dan bahasa masing-masing. Safe Space hanya untuk SMP dan SMA.
-- **Pencegahan sekaligus penanganan.** Edukasi untuk mencegah masalah, dan jalur lapor sampai rujukan ketika masalah terjadi.
+- **Pencegahan sekaligus penanganan.** Edukasi untuk mencegah masalah, jalur lapor ketika masalah terjadi, dan sosialisasi tepat sasaran dari jumlah laporan.
 - **Akses inklusif.** Kode sekolah tidak wajib. Pelajar tetap bisa belajar dan mencari bantuan meskipun sekolahnya belum terhubung.
 - **Privacy by design.** Hak akses ditentukan oleh penugasan di database, bukan oleh pilihan peran di layar. Tabel sensitif tidak bisa diakses langsung dari browser. Moderator tidak melihat identitas penulis, dan pelapor tidak melihat catatan internal.
 

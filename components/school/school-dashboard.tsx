@@ -13,7 +13,7 @@ export async function SchoolDashboard() {
     ['Kasus aktif ditugaskan', summary.active],
     ['Butuh bantuan segera', summary.urgent],
     ['Perlu tindakan atau informasi', summary.needsAction],
-    ['Status saat ini: dirujuk', summary.referred],
+    ['Risiko tinggi atau kritis', summary.highRisk],
   ] as const : [];
   return (
     <>

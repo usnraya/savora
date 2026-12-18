@@ -32,8 +32,7 @@ Supabase
 1. Pelajar mengirim laporan (`/lapor`, atau versi aplikasi SD/SMP/SMA).
 2. Tim penerimaan memilih jalur: sekolah, atau peninjau independen bila ada konflik kepentingan.
 3. Sekolah menangani kasus: status, penilaian risiko, catatan internal, dan pesan untuk pelapor.
-4. Bila perlu, sekolah merujuk kasus ke Pusat Perlindungan (`refer_case`).
-5. Supervisor pemerintah menugaskan petugas (`government_assign_officer`). Petugas lalu memperbarui kasus (`gov_update_case`, `set_case_risk`, `add_case_internal_note`, `gov_request_info`).
-6. Sekolah dan petugas melihat riwayat yang sama (`case_timeline`). Pelapor hanya melihat pesan yang memang ditujukan kepadanya.
+4. Petugas yang menangani melihat riwayat kasus (`case_timeline`). Pelapor hanya melihat pesan yang memang ditujukan kepadanya.
+5. Pemerintah tidak menerima laporan atau rujukan. Pemerintah hanya membaca jumlah laporan per sekolah per jenjang (`gov_school_case_ranking`) untuk merencanakan sosialisasi.
 
 Rincian fungsi dan transisi status ada di [protection-workflow.md](protection-workflow.md).

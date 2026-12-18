@@ -5,7 +5,7 @@ import { verifyStaffMfa } from './helpers/totp';
 const sections = ['dashboard', 'kasus'];
 // Former menus now open the real page that does the job.
 const moved: Record<string, string> = {
-  'tindak-lanjut': '/sekolah/kasus?tab=aktif', rujukan: '/sekolah/kasus?tab=rujukan',
+  'tindak-lanjut': '/sekolah/kasus?tab=aktif', rujukan: '/sekolah/kasus',
   verifikasi: '/sekolah/akun-siswa', pelajar: '/sekolah/akun-siswa', edukasi: '/sekolah/akun-siswa/fitur',
   tim: '/sekolah/akun-siswa/staf', pengaturan: '/sekolah/akun-siswa/kebijakan', analitik: '/sekolah/dashboard', audit: '/sekolah/dashboard',
 };

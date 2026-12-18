@@ -8,7 +8,7 @@ import styles from './portal.module.css';
 
 const audiences = [
   { icon: School, title: 'Sekolah', text: 'Kelola akun siswa, kelas, dan laporan yang masuk ke sekolah.' },
-  { icon: Landmark, title: 'Pemerintah daerah', text: 'Pantau kasus, program, dan data agregat di wilayah.' },
+  { icon: Landmark, title: 'Pemerintah daerah', text: 'Lihat sekolah yang paling membutuhkan sosialisasi.' },
   { icon: Building2, title: 'Peninjau independen', text: 'Tangani laporan yang tidak boleh ditangani sekolah, lewat penugasan.' },
 ];
 

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { act } from "@/lib/protection/rpc";
 
 // Fixed list of landing pages; a form field can never choose an arbitrary redirect.
-const areas = { sekolah: "/sekolah/kasus", independen: "/independen", pemerintah: "/pemerintah/kasus", penerimaan: "/penerimaan" } as const;
+const areas = { sekolah: "/sekolah/kasus", independen: "/independen", penerimaan: "/penerimaan" } as const;
 type Area = keyof typeof areas;
 
 const field = (formData: FormData, key: string) => {
@@ -30,14 +30,7 @@ export async function updateCase(formData: FormData) {
   const args = { p_status: data.status, p_internal_reason: data.reason, p_student_update: data.student || null };
   if (a === "sekolah") await act(areas[a], "school_update_case", { p_case_id: data.id, ...args }, "tersimpan");
   if (a === "independen") await act(areas[a], "independent_update_case", { p_case_id: data.id, ...args }, "tersimpan");
-  if (a === "pemerintah") await act(areas[a], "gov_update_case", { p_referral_id: data.id, ...args }, "tersimpan");
   redirect("/akun");
-}
-
-export async function referCase(formData: FormData) {
-  const { data } = read(z.object({ area, id, reason }), formData, ["area", "id", "reason"]);
-  // A case is referred once; say that plainly instead of the generic "already done".
-  await act(areas.sekolah, "refer_case", { p_case_id: data.id, p_reason: data.reason }, "tersimpan", { "sudah-ada": "sudah-dirujuk" });
 }
 
 export async function setRisk(formData: FormData) {
@@ -49,12 +42,6 @@ export async function addNote(formData: FormData) {
   const { data, area: a } = read(z.object({ area, id, note: z.string().trim().min(1).max(2000) }), formData, ["area", "id", "note"]);
   await act(areas[a], "add_case_internal_note", { p_case_id: data.id, p_note: data.note }, "tersimpan");
 }
-
-export async function requestInfo(formData: FormData) {
-  const { data } = read(z.object({ area, id, message: z.string().trim().min(1).max(500) }), formData, ["area", "id", "message"]);
-  await act(areas.pemerintah, "gov_request_info", { p_referral_id: data.id, p_message: data.message }, "tersimpan");
-}
-
 
 export async function assignCase(formData: FormData) {
   const { data } = read(z.object({ area, id, officer: id }), formData, ["area", "id", "officer"]);

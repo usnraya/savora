@@ -56,13 +56,14 @@ test('guru BK melihat kasus yang ditugaskan, bukan halaman pemerintah', async ({
   await expect(page).toHaveURL('/akses-ditolak');
 });
 
-test('supervisor pemerintah melihat triase dan rujukan', async ({ page }) => {
+test('supervisor pemerintah hanya melihat urutan sosialisasi, tanpa triase atau rujukan', async ({ page }) => {
   await masuk(page, 'PEMERINTAH_SUPERVISOR');
-  await page.goto('/pemerintah/triase');
-  await expect(page.getByRole('heading', { level: 1, name: 'Rujukan menunggu petugas' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Belum ditugaskan' })).toBeVisible();
-  await page.goto('/pemerintah/kasus');
-  await expect(page.getByRole('heading', { level: 1, name: 'Rujukan dari sekolah' })).toBeVisible();
+  for (const old of ['/pemerintah/triase', '/pemerintah/kasus']) {
+    await page.goto(old);
+    await expect(page).toHaveURL('/pemerintah/dashboard');
+  }
+  await page.goto('/pemerintah/sosialisasi?jenjang=sd');
+  await expect(page.getByRole('heading', { level: 2, name: 'Urutan sekolah SD' })).toBeVisible();
   await page.goto('/sekolah/kasus');
   await expect(page).toHaveURL('/akses-ditolak');
 });

@@ -54,10 +54,8 @@ describe("case actions", () => {
   it("route each area to its own database function", async () => {
     const { updateCase } = await import("../app/kasus-actions");
     await go(() => updateCase(form({ area: "sekolah", id: uuid, status: "in_progress", reason: "", student: "" })));
-    await go(() => updateCase(form({ area: "pemerintah", id: uuid, status: "in_progress", reason: "", student: "" })));
     await go(() => updateCase(form({ area: "independen", id: uuid, status: "in_progress", reason: "", student: "" })));
-    expect(act.mock.calls.map((c) => c[1])).toEqual(["school_update_case", "gov_update_case", "independent_update_case"]);
-    expect(act.mock.calls[1][2]).toHaveProperty("p_referral_id", uuid);
+    expect(act.mock.calls.map((c) => c[1])).toEqual(["school_update_case", "independent_update_case"]);
   });
   it("reject non-UUID ids and unknown risk values", async () => {
     const { setRisk } = await import("../app/kasus-actions");
@@ -67,28 +65,3 @@ describe("case actions", () => {
   });
 });
 
-describe("government actions", () => {
-  const kasus = "22222222-2222-4222-8222-222222222222";
-  it("reject bad input and never redirect outside the referral page", async () => {
-    const g = await import("../components/government/protect-actions");
-    expect(await go(() => g.assignProtectOfficer(form({ id: uuid, officer: "bukan-uuid" })))).toBe("redirect:/pemerintah/triase?pesan=tidak-valid");
-    expect(await go(() => g.setProtectRisk(form({ id: uuid, kasus, risk: "pending_assessment", reason: "alasan cukup" })))).toBe(`redirect:/pemerintah/kasus/${uuid}?pesan=tidak-valid`);
-    expect(await go(() => g.addProtectNote(form({ id: "https://evil.example", kasus, note: "x" })))).toBe("redirect:/pemerintah/kasus?pesan=tidak-valid");
-    expect(await go(() => g.requestProtectInfo(form({ id: uuid, message: "   " })))).toBe(`redirect:/pemerintah/kasus/${uuid}?pesan=tidak-valid`);
-    expect(act).not.toHaveBeenCalled();
-  });
-  it("call the right database function and land on the referral page", async () => {
-    const g = await import("../components/government/protect-actions");
-    await g.updateProtectCase(form({ id: uuid, status: "in_progress", reason: "", student: "" }));
-    await g.setProtectRisk(form({ id: uuid, kasus, risk: "high", reason: "Dasar penilaian fiktif" }));
-    await g.addProtectNote(form({ id: uuid, kasus, note: "Catatan fiktif" }));
-    await g.requestProtectInfo(form({ id: uuid, message: "Mohon informasi tambahan." }));
-    await g.assignProtectOfficer(form({ id: uuid, officer: kasus }));
-    expect(act.mock.calls.map((c) => [c[0], c[1]])).toEqual([
-      [`/pemerintah/kasus/${uuid}`, "gov_update_case"], [`/pemerintah/kasus/${uuid}`, "set_case_risk"],
-      [`/pemerintah/kasus/${uuid}`, "add_case_internal_note"], [`/pemerintah/kasus/${uuid}`, "gov_request_info"],
-      ["/pemerintah/triase", "government_assign_officer"],
-    ]);
-    expect(act.mock.calls[1][2]).toEqual({ p_case_id: kasus, p_risk: "high", p_reason: "Dasar penilaian fiktif" });
-  });
-});

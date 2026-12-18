@@ -4,7 +4,7 @@ import styles from "./landing.module.css";
 const stages = [
   { n: "01", Icon: BookOpen, title: "Prevention", id: "Pencegahan", text: "Pembelajaran interaktif, empati, edukasi anti-perundungan, dan kewargaan digital.", color: "#FFE5A0" },
   { n: "02", Icon: ShieldCheck, title: "Protection", id: "Perlindungan", text: "Safe Space yang dimoderasi, panduan bantuan, dan pelaporan rahasia.", color: "#DDF5E8" },
-  { n: "03", Icon: ClipboardCheck, title: "Intervention", id: "Intervensi", text: "Penilaian oleh pihak berwenang, rujukan yang sesuai, dan tindak lanjut.", color: "#F1EDFF" },
+  { n: "03", Icon: ClipboardCheck, title: "Intervention", id: "Intervensi", text: "Penilaian oleh guru BK atau peninjau, tindak lanjut, dan sosialisasi tepat sasaran.", color: "#F1EDFF" },
 ];
 
 export function ProtectionWorkflow() {

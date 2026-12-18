@@ -88,8 +88,7 @@ export const experiences: Experience[] = [
     tone: "#DDF5E8",
     features: [
       ok("Laporan kasus: status, risiko, dan catatan"),
-      ok("Rujukan ke Pusat Perlindungan"),
-      ok("Riwayat koordinasi bersama pemerintah"),
+      ok("Riwayat penanganan setiap kasus"),
       ok("Akun siswa, impor kelas, kode aktivasi, kartu QR SD"),
       ok("Program, tugas, dan layanan BK"),
       ok("MFA wajib untuk staf"),
@@ -99,17 +98,15 @@ export const experiences: Experience[] = [
     slug: "protect",
     name: "SAVORA Protect",
     short: "Pemerintah",
-    audience: "Pusat Perlindungan anak yang berwenang",
-    headline: "Respond, Coordinate, and Safeguard.",
-    summary: "Portal pemerintah untuk menerima rujukan dari sekolah, menugaskan petugas, dan memantau penanganan dengan jejak yang dapat dipertanggungjawabkan.",
+    audience: "Pemerintah daerah yang merencanakan sosialisasi",
+    headline: "Monitor, Prioritize, and Prevent.",
+    summary: "Portal pemerintah untuk melihat sekolah SD, SMP, dan SMA dengan laporan siswa terbanyak, supaya sosialisasi pencegahan tepat sasaran. Hanya jumlah, tanpa isi laporan atau identitas.",
     tone: "#FFDCE8",
     features: [
-      ok("Rujukan dari sekolah"),
-      ok("Triase dan penugasan petugas"),
-      ok("Status, penilaian risiko, dan catatan internal"),
-      ok("Permintaan informasi kepada pelapor"),
-      ok("Riwayat koordinasi dan jejak audit"),
-      planned("Analisis tren agregat"),
+      ok("Pilihan jenjang SD, SMP, dan SMA"),
+      ok("Urutan sekolah dari laporan terbanyak"),
+      ok("Saran prioritas sosialisasi"),
+      ok("Hanya jumlah, tanpa isi laporan atau identitas"),
     ],
   },
 ];
@@ -147,7 +144,7 @@ export const faqs = [
   },
   {
     q: "Bagaimana laporan ditindaklanjuti?",
-    a: "Laporan mendapat nomor referensi, lalu ditangani sekolah atau peninjau independen bila sekolah terlibat. Bila perlu, sekolah merujuknya ke Pusat Perlindungan, dan supervisor menugaskan petugas. Sekolah dan petugas melihat riwayat koordinasi yang sama. Pelajar hanya melihat status dan pesan untuknya. Dalam prototipe ini semua petugas dan kasus fiktif.",
+    a: "Laporan mendapat nomor referensi, lalu ditangani sekolah atau peninjau independen bila sekolah terlibat. Pemerintah hanya melihat jumlah laporan per sekolah untuk merencanakan sosialisasi, tanpa isi laporan atau identitas. Pelajar hanya melihat status dan pesan untuknya. Dalam prototipe ini semua petugas dan kasus fiktif.",
   },
   {
     q: "Apakah SAVORA sudah beroperasi secara resmi?",

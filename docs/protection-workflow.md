@@ -1,6 +1,6 @@
 # Alur perlindungan (data fiktif)
 
-Dasar skemanya ada di migrasi `20261214000005_protection_workflow.sql`. Rujukan ke pemerintah dan riwayat koordinasi ditambahkan di migrasi berikutnya, sampai `20261218000037_case_coordination.sql`. Tes `supabase/tests/protection_workflow.sql` sudah dijalankan pada proyek demo dan lulus. Alur dari sisi pengguna diuji dengan Playwright (`tests/e2e/protect.spec.ts`, `school-actions.spec.ts`, `gov-actions.spec.ts`). Semua data di dalamnya fiktif.
+Dasar skemanya ada di migrasi `20261214000005_protection_workflow.sql`. Rujukan ke pemerintah dan riwayat koordinasi ditambahkan di migrasi berikutnya, sampai `20261218000037_case_coordination.sql`. Tes `supabase/tests/protection_workflow.sql` sudah dijalankan pada proyek demo dan lulus. Sejak 18 Desember 2026, antarmuka tidak lagi memakai rujukan ke pemerintah: portal sekolah tidak punya tombol rujuk, dan web pemerintah hanya menampilkan urutan sekolah untuk sosialisasi (`gov_school_case_ranking`, migrasi 40). Fungsi rujukan lama masih ada di database tetapi tidak dipanggil antarmuka. Alur dari sisi pengguna diuji dengan Playwright (`tests/e2e/protect.spec.ts`, `school-actions.spec.ts`). Semua data di dalamnya fiktif.
 
 ## Prinsip
 - Semua akses klien melalui fungsi `SECURITY DEFINER` dengan `set search_path = ''`, memeriksa `auth.uid()` dan peran tepercaya (`private.memberships`, `private.government_memberships`, `private.government_roles`, afiliasi, clearance). Metadata JWT tidak dipakai.

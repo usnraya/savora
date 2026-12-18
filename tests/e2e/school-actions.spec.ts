@@ -189,12 +189,12 @@ test('semua aksi simpan portal sekolah sampai ke aplikasi siswa', async ({ brows
   });
 });
 
-test('kasus sekolah: catatan, risiko, status, rujukan', async ({ browser }) => {
+test('kasus sekolah: catatan, risiko, status', async ({ browser }) => {
   const staff = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   await signIn(staff, doorFor('GURU_BK'), process.env.DEMO_GURU_BK_EMAIL ?? '', process.env.DEMO_GURU_BK_PASSWORD ?? '');
   await staff.waitForURL((url) => !url.pathname.startsWith('/login') && !url.pathname.startsWith('/masuk'), { timeout: 60_000 });
 
-  await test.step('kasus: catatan, risiko, status, rujukan', async () => {
+  await test.step('kasus: catatan, risiko, status', async () => {
     const open = async () => {
       await staff.goto('/sekolah/kasus');
       await staff.getByRole('row').filter({ hasText: 'SAV-DEMO-000011' }).getByRole('link', { name: 'Buka kasus' }).click();
@@ -233,21 +233,9 @@ test('kasus sekolah: catatan, risiko, status, rujukan', async ({ browser }) => {
     await expect(staff.getByRole('navigation', { name: 'Navigasi sekolah' }).getByRole('link', { name: /Laporan kasus/ })).toContainText(/\d/);
     await status('in_progress');
 
+
+    // Cases are no longer referred to the government: no referral form on the detail page.
     await open();
-    await staff.getByText('Rujuk ke Pusat Perlindungan Anak (simulasi)').click();
-    await staff.getByLabel(/Alasan rujukan/).fill('Uji otomatis: rujukan simulasi dengan data fiktif.');
-    await staff.getByRole('button', { name: 'Rujuk kasus' }).click();
-    // Each demo case may be referred only once. A first referral is saved and listed under Dirujuk;
-    // a repeat is refused by the database with a clear message (the first referral stays).
-    await expect(staff).toHaveURL(/\/sekolah\/kasus\?pesan=(tersimpan|sudah-dirujuk)/, { timeout: 30_000 });
-    if (staff.url().includes('pesan=tersimpan')) {
-      await ok(staff, 'Perubahan tersimpan');
-      await staff.goto('/sekolah/kasus?tab=rujukan');
-      await expect(staff.getByRole('row').filter({ hasText: 'SAV-DEMO-000011' })).toContainText('Dirujuk');
-      // Back to the school's own follow-up, as before the test.
-      await status('in_progress');
-    } else {
-      await expect(staff.getByRole('alert').filter({ hasText: 'sudah pernah dirujuk' })).toBeVisible();
-    }
+    await expect(staff.getByText(/Rujuk ke/)).toHaveCount(0);
   });
 });

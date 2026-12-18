@@ -27,7 +27,7 @@ export default async function CaseDetail({ params }: { params: Promise<{ role: s
       <p className={styles.eyebrow}>DETAIL KASUS</p><h1 className={styles.title}>{caseCode(item.case_reference)}</h1>
       <p className={styles.intro}>Hanya informasi yang dapat diakses oleh petugas yang ditugaskan. Pesan untuk pelajar terpisah dari catatan internal.</p>
       <p className={styles.notice}>Ini simulasi dengan data fiktif. Jangan memasukkan informasi pribadi atau kejadian nyata.</p>
-      <ul style={{ listStyle: 'none', padding: 0, margin: '20px 0 0' }}><CaseCard area="sekolah" view={view} canRefer={['under_assessment', 'action_required', 'in_progress', 'reopened'].includes(view.status)} /></ul>
+      <ul style={{ listStyle: 'none', padding: 0, margin: '20px 0 0' }}><CaseCard area="sekolah" view={view} /></ul>
       <CaseTimeline caseId={item.case_id} />
     </>
   );

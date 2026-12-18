@@ -14,7 +14,7 @@ const actions: Record<WorkspaceRole, Action[]> = {
   smp: [{ href: "/smp/app", title: "Aplikasi SAVORA SMP", text: "Safe Space, belajar, komunitas, profil, dan bantuan.", Icon: Archive }, safeSpace, report],
   sma: [safeSpace, report],
   sekolah: [{ href: "/sekolah/kasus", title: "Pusat Perlindungan Sekolah", text: "Kasus yang ditugaskan kepadamu.", Icon: Archive }],
-  pemerintah: [{ href: "/pemerintah/dashboard", title: "SAVORA Protect", text: "Koordinasi kasus, rujukan, monitoring, dan analitik wilayah.", Icon: Archive }],
+  pemerintah: [{ href: "/pemerintah/dashboard", title: "SAVORA Protect", text: "Urutan sekolah yang paling membutuhkan sosialisasi.", Icon: Archive }],
 };
 
 export function Dashboard({ role, shell = false, summary }: { role: WorkspaceRole; shell?: boolean; summary?: React.ReactNode }) {

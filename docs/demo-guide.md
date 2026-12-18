@@ -17,16 +17,14 @@ Aplikasi: https://savora-id.vercel.app. Semua akun dan kasus di proyek demo fikt
 ## Sekolah
 
 1. Masuk dari `/portal` dengan akun staf sekolah (wajib MFA).
-2. **Laporan kasus**: buka kasus, ubah status, isi penilaian risiko, tulis catatan, lalu rujuk ke Pusat Perlindungan.
-3. Setelah dirujuk, tab Dirujuk menampilkan apakah sudah ada petugas pemerintah yang menangani.
+2. **Laporan kasus**: buka kasus, ubah status, isi penilaian risiko, dan tulis catatan. Kasus tidak dirujuk ke pemerintah.
 
 ## Pemerintah
 
-1. Masuk dari `/portal` dengan akun petugas atau supervisor Pusat Perlindungan.
-2. **Beranda** (`/pemerintah/dashboard`): ringkasan rujukan dan yang perlu perhatian.
-3. **Rujukan** (`/pemerintah/kasus`): buka satu rujukan, lalu perbarui status, nilai risiko, minta informasi dari pelapor, atau tulis catatan.
-4. **Triase** (`/pemerintah/triase`, hanya supervisor): tugaskan petugas untuk rujukan baru.
-5. Buka kasus yang sama dari akun sekolah. Perubahan dari pemerintah muncul di bagian **Riwayat koordinasi**.
+1. Masuk dari `/portal` dengan akun petugas atau supervisor pemerintah.
+2. **Beranda** (`/pemerintah/dashboard`): jumlah laporan dan tiga sekolah prioritas untuk SD, SMP, dan SMA.
+3. **Sosialisasi** (`/pemerintah/sosialisasi`): pilih jenjang, lalu lihat urutan sekolah dari laporan terbanyak beserta saran sosialisasi.
+4. Pemerintah hanya melihat jumlah. Isi laporan, identitas pelapor, dan rujukan tidak ada di web pemerintah. Data contoh ditambahkan lewat `scripts/seed-outreach-demo.sql`.
 
 Kata sandi akun demo tidak disimpan di repositori.
 

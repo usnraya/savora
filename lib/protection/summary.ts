@@ -6,7 +6,6 @@ export type Summary = {
   urgent: number;
   highRisk: number;
   needsAction: number;
-  referred: number;
   attention: CaseLine[];
 };
 
@@ -28,7 +27,6 @@ export function summarize(lines: CaseLine[], limit = 5): Summary {
     urgent: active.filter((line) => line.urgent).length,
     highRisk: active.filter((line) => line.risk === "high" || line.risk === "critical").length,
     needsAction: active.filter((line) => line.status === "action_required").length,
-    referred: lines.filter((line) => line.status === "referred").length,
     attention,
   };
 }

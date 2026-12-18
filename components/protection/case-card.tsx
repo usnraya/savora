@@ -1,11 +1,11 @@
 import { Badge } from "./frame";
 import styles from "./protection.module.css";
-import { addNote, referCase, requestInfo, setRisk, updateCase } from "@/app/kasus-actions";
+import { addNote, setRisk, updateCase } from "@/app/kasus-actions";
 import { caseStatuses, contactPreferences, formatDate, label, nextStatuses, reportCategories, riskLevels, caseCode } from "@/lib/protection/labels";
 
 export type CaseView = {
   caseId: string;
-  // Id used by the update function: case id for school/independent, referral id for government.
+  // Id used by the update function (the case id).
   updateId: string;
   reference: string;
   category: string;
@@ -16,15 +16,12 @@ export type CaseView = {
   risk: string;
   description?: string;
   story?: string | null;
-  referral?: string;
   date: string;
 };
 
-type Area = "sekolah" | "independen" | "pemerintah";
+type Area = "sekolah" | "independen";
 
-export function CaseCard({ area, view, canRefer = false, canRequestInfo = false }: {
-  area: Area; view: CaseView; canRefer?: boolean; canRequestInfo?: boolean;
-}) {
+export function CaseCard({ area, view }: { area: Area; view: CaseView }) {
   const options = nextStatuses(view.status);
   const key = view.caseId;
   const hidden = <><input type="hidden" name="area" value={area} /></>;
@@ -45,7 +42,6 @@ export function CaseCard({ area, view, canRefer = false, canRequestInfo = false 
         <dt>Dikirim</dt><dd>{formatDate(view.date)}</dd>
       </dl>
       {view.description && <><h3 style={{ marginTop: 16 }}>Laporan</h3><p className={styles.body}>{view.description}</p></>}
-      {view.referral && <><h3 style={{ marginTop: 16 }}>Alasan rujukan</h3><p className={styles.body}>{view.referral}</p></>}
       {view.story && <><h3 style={{ marginTop: 16 }}>Cerita yang disertakan pelajar atas persetujuannya</h3><p className={styles.body}>{view.story}</p></>}
 
       {options.length > 0 && (
@@ -90,35 +86,12 @@ export function CaseCard({ area, view, canRefer = false, canRequestInfo = false 
           {hidden}<input type="hidden" name="id" value={view.caseId} />
           <label htmlFor={`nt-${key}`}>Catatan (tidak terlihat pelajar)</label>
           <textarea id={`nt-${key}`} name="note" className={styles.textarea} required maxLength={2000} rows={3} aria-describedby={`nh-${key}`} />
-          <p id={`nh-${key}`} className={styles.hint}>Terlihat oleh petugas lain yang menangani kasus ini (misalnya Pusat Perlindungan setelah dirujuk), tidak oleh pelapor.</p>
+          <p id={`nh-${key}`} className={styles.hint}>Terlihat oleh petugas lain yang menangani kasus ini, tidak oleh pelapor.</p>
           <div className={styles.actions}><button type="submit" className={styles.btnQuiet}>Simpan catatan</button></div>
         </form>
       </details>
 
-      {canRequestInfo && (
-        <details className={styles.details}>
-          <summary>Minta informasi dari pelajar</summary>
-          <form action={requestInfo} className={styles.form}>
-            {hidden}<input type="hidden" name="id" value={view.updateId} />
-            <label htmlFor={`ri-${key}`}>Pesan netral untuk pelajar</label>
-            <textarea id={`ri-${key}`} name="message" className={styles.textarea} required maxLength={500} rows={2} />
-            <div className={styles.actions}><button type="submit" className={styles.btnQuiet}>Kirim permintaan</button></div>
-          </form>
-        </details>
-      )}
 
-      {canRefer && (
-        <details className={styles.details}>
-          <summary>Rujuk ke Pusat Perlindungan Anak (simulasi)</summary>
-          <form action={referCase} className={styles.form}>
-            {hidden}<input type="hidden" name="id" value={view.caseId} />
-            <label htmlFor={`rf-${key}`}>Alasan rujukan (10 sampai 1000 karakter)</label>
-            <textarea id={`rf-${key}`} name="reason" className={styles.textarea} required minLength={10} maxLength={1000} rows={3} />
-            <p className={styles.hint}>Rujukan sebagai simulasi demonstrasi. Tidak ada lembaga nyata yang dihubungi.</p>
-            <div className={styles.actions}><button type="submit" className={styles.btn}>Rujuk kasus</button></div>
-          </form>
-        </details>
-      )}
     </li>
   );
 }
