@@ -634,3 +634,13 @@
 @media (min-width: 561px) {
   .grid.lessonGrid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* Safe Space hero: the level's two hero students side by side ("saling menguatkan"). */
+.ssHeroArt { display: none; }
+@media (min-width: 900px) {
+  .ssHero { padding-right: 260px; }
+  .ssHeroArt { position: absolute; right: 18px; bottom: 0; z-index: 1; display: flex; align-items: flex-end; height: 92%; }
+  .ssHeroArt::before { content: ''; position: absolute; left: 50%; bottom: -30%; width: 120%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgb(255 255 255 / .26), transparent 66%); }
+  .ssHeroArt img { position: relative; width: auto; height: 100%; filter: drop-shadow(0 10px 14px rgb(8 30 90 / .28)); }
+  .ssHeroArt img + img { margin-left: -22px; }
+}

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { StudentFlash } from '@/components/student-app/student-ui';
 import styles from '@/components/student-app/teen.module.css';
+import Image from 'next/image';
 import { formatDate, label, storyCategories, storyStatuses, supports } from '@/lib/protection/labels';
 import { authedClient, call, guard } from '@/lib/protection/rpc';
 import { markSeen } from '@/lib/student/inbox-server';
@@ -137,6 +138,10 @@ export async function SafeSpaceView({ type, searchParams }: { type: StudentType;
           <li><ShieldCheck size={15} aria-hidden="true" /> Dibaca moderator</li>
           <li><HeartOff size={15} aria-hidden="true" /> Tanpa suka dan pengikut</li>
         </ul>
+        <span className={styles.ssHeroArt} aria-hidden="true">
+          <Image src={`/maskot/${type}-putra.webp`} alt="" width={200} height={320} sizes="120px" />
+          <Image src={`/maskot/${type}-putri.webp`} alt="" width={200} height={320} sizes="120px" />
+        </span>
       </section>
 
       <nav className={`${styles.seg} ${styles.ssSeg}`} aria-label="Bagian Safe Space">
