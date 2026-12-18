@@ -1059,3 +1059,18 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .studentStage .rankHero { border-radius: 24px; box-shadow: 0 18px 34px -22px #173f9c; }
 /* Status chips keep their own width inside cards instead of stretching into bars. */
 .studentCard > .studentBadge, .studentCard > form { justify-self: start; }
+
+/* Tanding (daily duels, migration 42) */
+.duelHistory { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.duelHistory li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #e3e9f4; border-radius: 14px; background: #fff; }
+.duelHistory li > span:not(.duelDot) { display: grid; flex: 1; min-width: 0; }
+.duelHistory strong { font-size: 15px; }
+.duelHistory b { font-size: 16px; color: #475569; }
+.duelDot { width: 34px; height: 34px; flex: none; border-radius: 50%; background: #e4edf8; }
+.duelUp { color: #047857 !important; }
+.duelDown { color: #b42318 !important; }
+.duelTable { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 14px; }
+.duelTable th, .duelTable td { padding: 8px 6px; border-bottom: 1px solid #e3e9f4; text-align: left; }
+.duelTable tr[aria-current] { background: #f2f7fe; font-weight: 700; }
+.rankCta { display: flex; justify-content: center; margin-top: 14px; }
+.rankTier { display: block; font-size: 12px; font-weight: 600; opacity: .85; }

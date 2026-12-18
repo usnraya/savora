@@ -1,21 +1,22 @@
 import Link from 'next/link';
-import { ChevronDown, ChevronUp, Crown, Lock } from 'lucide-react';
+import { ChevronDown, ChevronUp, Crown, Lock, Swords } from 'lucide-react';
 import { setRankVisibility } from '@/app/rank/actions';
+import { duelPaths } from '@/lib/learning/duel';
 import { AnimalAvatar, type Avatar } from './animal-avatar';
 import styles from './app.module.css';
 
 export type Scope = 'sekolah' | 'kota' | 'provinsi' | 'nasional';
 // Default first: the regional board works for everyone; the school board needs a linked school.
 export const scopeIds = ['kota', 'provinsi', 'nasional', 'sekolah'] as const;
-type Row = { rank: number; pseudonym: string; avatar: Avatar; xp: number; me: boolean };
+type Row = { rank: number; pseudonym: string; avatar: Avatar; points: number; tier: string; me: boolean };
 export type RankData = {
   scope: Scope; level: 'sd' | 'smp' | 'sma'; grade: number; region: string | null; hidden: boolean; my_name: string | null; total: number;
-  rows: Row[]; me: { rank: number; xp: number } | null; locked?: boolean;
+  rows: Row[]; me: { rank: number; points: number; tier: string } | null; locked?: boolean;
 };
 
 export const scopes: { id: Scope; label: string }[] = [{ id: 'sekolah', label: 'Sekolah' }, { id: 'kota', label: 'Kota' }, { id: 'provinsi', label: 'Provinsi' }, { id: 'nasional', label: 'Nasional' }];
 
-// Class rank from learning XP: same level and grade only, pseudonyms only.
+// Class rank from duel points (migration 42): same level and grade only, pseudonyms only.
 const LIMIT = 10;
 
 export function RankList({ data, base, back, expanded = false }: { data: RankData | null; base: string; back: '/sd/app/prestasi?tab=rank' | '/smp/app/progres' | '/sma/app/progres'; expanded?: boolean }) {
@@ -52,17 +53,18 @@ export function RankList({ data, base, back, expanded = false }: { data: RankDat
             <span className={styles.rankHeroNo}><small>Peringkat</small>#{data.me.rank}</span>
             <span className={styles.rankHeroBody}>
               <strong>{mine && <AnimalAvatar avatar={mine.avatar} size={30} />} {data.my_name}</strong>
-              <span>di {where} · {data.me.xp} XP</span>
+              <span>di {where} · {data.me.points} poin · {data.me.tier}</span>
               <small>dari {data.total} pemain kelas {data.grade}</small>
             </span>
           </>
         ) : (
           <span className={styles.rankHeroBody}>
             <strong>{data.hidden ? 'Kamu sedang disembunyikan' : 'Kamu belum punya peringkat'}</strong>
-            <span>{data.hidden ? 'Tekan “Tampilkan aku di Rank” di bawah.' : 'Selesaikan kuis di Belajar untuk dapat XP.'}</span>
+            <span>{data.hidden ? 'Tekan “Tampilkan aku di Rank” di bawah.' : 'Menangkan tanding cerdas cermat untuk dapat poin.'}</span>
           </span>
         )}
       </div>
+      <p className={styles.rankCta}><Link href={duelPaths[data.level]} className={styles.studentButton}><Swords size={18} aria-hidden="true" /> Tanding sekarang</Link></p>
 
       {data.rows.length === 0 ? (
         <p className={styles.empty}>{data.region ? 'Belum ada pemain di sini.' : 'Wilayahmu belum terdaftar. Coba Nasional.'}</p>
@@ -74,7 +76,7 @@ export function RankList({ data, base, back, expanded = false }: { data: RankDat
                 {r.rank === 1 && <Crown className={styles.crown} size={26} aria-hidden="true" />}
                 <AnimalAvatar avatar={r.avatar} size={r.rank === 1 ? 64 : 52} />
                 <strong>{r.pseudonym}{r.me && <small> (kamu)</small>}</strong>
-                <span>{r.xp} XP</span>
+                <span>{r.points} poin<small className={styles.rankTier}>{r.tier}</small></span>
                 <b className={styles.podiumStep}>{r.rank}</b>
               </li>
             ))}
@@ -86,7 +88,7 @@ export function RankList({ data, base, back, expanded = false }: { data: RankDat
                   <span className={styles.rankNo}>{r.rank}</span>
                   <AnimalAvatar avatar={r.avatar} size={34} />
                   <span className={styles.rankWho}>{r.pseudonym}{r.me && <small> (kamu)</small>}</span>
-                  <b>{r.xp} XP</b>
+                  <b>{r.points} poin<small className={styles.rankTier}>{r.tier}</small></b>
                 </li>
               ))}
             </ol>
@@ -97,7 +99,7 @@ export function RankList({ data, base, back, expanded = false }: { data: RankDat
                 <span className={styles.rankNo}>{mineBelow.rank}</span>
                 <AnimalAvatar avatar={mineBelow.avatar} size={34} />
                 <span className={styles.rankWho}>{mineBelow.pseudonym}<small> (kamu)</small></span>
-                <b>{mineBelow.xp} XP</b>
+                <b>{mineBelow.points} poin<small className={styles.rankTier}>{mineBelow.tier}</small></b>
               </li>
             </ol>
           )}

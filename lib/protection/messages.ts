@@ -19,6 +19,8 @@ export const failureMessages = {
   "bk-terbuka": "Kamu masih punya permintaan BK yang belum selesai. Tunggu jadwalnya, atau batalkan dulu.",
   "bk-belum-ada": "Sekolahmu belum punya guru BK di SAVORA. Untuk hal yang mendesak, pakai Lapor atau Bantuan.",
   "belum-terhubung": "Hubungkan sekolahmu dulu untuk memakai fitur ini.",
+  "batas-tanding": "Kamu sudah bertanding 10 kali hari ini. Istirahat dulu, besok bisa tanding lagi.",
+  "tanding-ditutup": "Pertandingan itu sudah selesai atau dibatalkan.",
 } as const;
 
 export const successMessages = {
@@ -35,6 +37,10 @@ export const successMessages = {
   "tugas-dibuka": "Tanda selesai dihapus.",
   "bk-terkirim": "Permintaanmu terkirim ke guru BK. Jadwalnya akan muncul di sini.",
   "bk-dibatalkan": "Permintaan BK dibatalkan.",
+  "tanding-menang": "Kamu menang! Poin rankmu bertambah.",
+  "tanding-kalah": "Belum menang kali ini. Lihat hasilnya di bawah, lalu coba lagi.",
+  "tanding-seri": "Seri! Skor kalian sama, jadi poin tidak berubah.",
+  "tanding-menunggu": "Jawabanmu tersimpan. Hasil dan poin muncul setelah lawan selesai menjawab.",
 } as const;
 
 export type Reason = keyof typeof failureMessages;
@@ -55,6 +61,8 @@ const byMessage: Record<string, Reason> = {
   "Name taken": "nama-dipakai",
   "Name not allowed": "nama-ditolak",
   "Invalid name": "nama-format",
+  "Daily duel limit": "batas-tanding",
+  "Duel closed": "tanding-ditutup",
 };
 
 export function reasonFrom(code: string | undefined, message: string | undefined): Reason {

@@ -54,7 +54,7 @@ export const experiences: Experience[] = [
     tone: "#EAF4FF",
     features: [
       ok("Materi dan latihan soal per mapel"),
-      ok("XP, peringkat, dan progres belajar"),
+      ok("Tanding cerdas cermat harian dan peringkat"),
       ok("Komunitas belajar yang dimoderasi"),
       ok("Safe Space dengan moderasi manusia"),
       ok("Pelaporan rahasia dan orang tepercaya"),

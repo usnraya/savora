@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doorFor, signIn } from './helpers/sign-in';
+import { playDuel } from './helpers/duel';
 
-const paths = ['/sma/app', '/sma/app/progres', '/sma/app/belajar', '/sma/app/belajar/sma-matematika', '/sma/app/belajar/sma-matematika/latihan', '/sma/app/safe-space', '/sma/app/komunitas', '/sma/app/eksplorasi', '/sma/app/eksplorasi/minat', '/sma/app/eksplorasi/jelajah', '/sma/app/eksplorasi/rencana', '/sma/app/eksplorasi/refleksi', '/sma/app/profil', '/sma/app/bantuan', '/sma/app/lapor', '/sma/app/lapor/11111111-1111-4111-8111-111111111111', '/sma/app/safe-space/11111111-1111-4111-8111-111111111111', '/sma/app/komunitas/11111111-1111-4111-8111-111111111111'];
+const paths = ['/sma/app', '/sma/app/progres', '/sma/app/tanding', '/sma/app/belajar', '/sma/app/belajar/sma-matematika', '/sma/app/belajar/sma-matematika/latihan', '/sma/app/safe-space', '/sma/app/komunitas', '/sma/app/eksplorasi', '/sma/app/eksplorasi/minat', '/sma/app/eksplorasi/jelajah', '/sma/app/eksplorasi/rencana', '/sma/app/eksplorasi/refleksi', '/sma/app/profil', '/sma/app/bantuan', '/sma/app/lapor', '/sma/app/lapor/11111111-1111-4111-8111-111111111111', '/sma/app/safe-space/11111111-1111-4111-8111-111111111111', '/sma/app/komunitas/11111111-1111-4111-8111-111111111111'];
 for (const path of paths) {
   test(`${path} menolak tamu`, async ({ page }) => {
     await page.goto(path);
@@ -80,6 +81,18 @@ test.describe('aplikasi SMA pada ponsel', () => {
     await expect(page.getByRole('heading', { name: /^Level \d · / })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole('heading', { name: 'Rank', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Tangga level' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
+  test('Tanding SMA: 5 soal empat pilihan, lalu masuk papan peringkat', async ({ page }) => {
+    await masuk(page);
+    await page.goto('/sma/app/progres');
+    await page.getByRole('link', { name: 'Tanding sekarang' }).click();
+    await expect(page).toHaveURL('/sma/app/tanding', { timeout: 30_000 });
+    if (await playDuel(page, '/sma/app/tanding')) {
+      await page.goto('/sma/app/progres?wilayah=nasional');
+      await expect(page.getByText(/ poin · (Perunggu|Perak|Emas|Platinum|Berlian)/).first()).toBeVisible({ timeout: 30_000 });
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 

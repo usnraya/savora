@@ -33,7 +33,7 @@
 |---|---|
 | Keseimbangan hidup digital | Keberhasilan diukur dari seberapa banyak anak terbantu, bukan lamanya di aplikasi. |
 | Mengelola stres dan kesehatan mental | Safe Space yang dimoderasi manusia, panduan bantuan, orang tepercaya, dan jalur lapor rahasia. |
-| Produktivitas dan kualitas hidup | Materi dan latihan per kelas, XP dan peringkat, rencana kampus dan karier untuk SMA. |
+| Produktivitas dan kualitas hidup | Materi dan latihan per kelas, tanding cerdas cermat harian dengan batas 10 kali per hari, peringkat, rencana kampus dan karier untuk SMA. |
 | Lingkungan yang aman (SDG 16) | Laporan ditangani sekolah; pemerintah memakai jumlah laporan untuk sosialisasi pencegahan. |
 
 ---
@@ -54,9 +54,27 @@ Website umum ada di [`/beranda`](https://savora-id.vercel.app/beranda): kenal SA
 
 | Pengalaman | Jenjang | Fitur utama |
 |---|---|---|
-| **SAVORA Play** | SD kelas 1–6 | Materi bergambar dan kuis per kelas, permainan edukatif (Aman atau Tidak, Kuis Kilat), XP dan prestasi, edukasi keamanan diri, bantuan berbahasa sederhana, lapor, ditemani maskot Asha |
-| **SAVORA Connect** | SMP kelas 7–9 | Materi dan latihan per mapel, XP dan peringkat, komunitas belajar yang dimoderasi, Safe Space, orang tepercaya, lapor |
-| **SAVORA Rise** | SMA kelas 10–12 | Materi dan latihan, XP dan peringkat, refleksi minat, jelajah jurusan dan karier, rencana kampus dan beasiswa, Safe Space, lapor |
+| **SAVORA Play** | SD kelas 1–6 | Materi bergambar dan kuis per kelas, permainan edukatif (Aman atau Tidak, Kuis Kilat), XP dan prestasi, tanding cerdas cermat dan peringkat, edukasi keamanan diri, bantuan berbahasa sederhana, lapor, ditemani maskot Asha |
+| **SAVORA Connect** | SMP kelas 7–9 | Materi dan latihan per mapel, XP, tanding cerdas cermat dan peringkat, komunitas belajar yang dimoderasi, Safe Space, orang tepercaya, lapor |
+| **SAVORA Rise** | SMA kelas 10–12 | Materi dan latihan, XP, tanding cerdas cermat dan peringkat, refleksi minat, jelajah jurusan dan karier, rencana kampus dan beasiswa, Safe Space, lapor |
+
+#### Tanding dan peringkat (SD, SMP, SMA)
+
+Setiap hari siswa bisa **menantang pemain lain** sekelas dan sejenjang dalam pertandingan akademik ala cerdas cermat: dua pemain menjawab 5 soal yang sama, skor lebih tinggi menang.
+
+- **Poin**: menang menambah poin, kalah mengurangi poin, seri tidak mengubah poin. Poin tidak pernah di bawah 0.
+- **Makin tinggi makin sulit**: tiap tier memberi poin menang lebih kecil dan risiko kalah lebih besar.
+
+| Tier | Poin | Menang | Kalah |
+|---|---|---|---|
+| Perunggu | 0–199 | +30 | −5 |
+| Perak | 200–499 | +25 | −10 |
+| Emas | 500–899 | +20 | −15 |
+| Platinum | 900–1399 | +15 | −20 |
+| Berlian | 1400+ | +10 | −25 |
+
+- **Leaderboard** tingkat sekolah, kota, provinsi, dan nasional, hanya dengan **nama samaran**. Siswa bisa menyembunyikan diri.
+- **Adil dan aman**: kunci jawaban hanya di server, skor dihitung server, maksimal 10 tanding per hari, dan tidak ada hadiah nyata. Jawaban yang tidak dikirim dalam 24 jam setelah lawan bergabung dihitung 0.
 
 Semua jenjang punya **Kabar**: notifikasi status laporan, tugas kelas, dan program sekolah, termasuk notifikasi push. Aplikasi bisa dipasang di HP (PWA).
 

@@ -26,11 +26,16 @@ insert into private.institution_affiliations (user_id, institution_id)
   select public.zz_u(n), '76000000-0000-0000-0001-000000000001'::uuid from generate_series(1, 5) n;
 insert into private.demo_accounts (user_id) select public.zz_u(n) from generate_series(1, 5) n;
 update private.application_settings set value = 'true' where key = 'demo_mode';
+-- Clean board for exact counts (demo seed players exist); rolled back.
+delete from private.duel_ratings;
 
 -- Completions: user 1 = 3 lessons (30 XP), user 2 = 1 (10 XP), user 3 = none, user 4 = 2.
 create temporary table zz_q as select id, row_number() over (order by id) as k from private.sma_quizzes;
 insert into private.sma_completions (user_id, quiz_id)
   select public.zz_u(u), q.id from (values (1, 3), (2, 1), (4, 2)) x(u, cnt) join zz_q q on q.k <= x.cnt;
+-- Duel points (migration 42) decide the board: user 1 = 60, user 2 = 30, user 4 = 30, user 3 never played.
+insert into private.duel_ratings (user_id, level, points, wins) values
+  (public.zz_u(1), 'sma', 60, 2), (public.zz_u(2), 'sma', 30, 1), (public.zz_u(4), 'sma', 30, 1);
 
 -- Level and XP.
 select public.zz_as(1);
@@ -43,17 +48,18 @@ select public.zz_as(3);
 select public.zz_assert((select total_xp from public.my_sma_progress()) = 0
   and (select level from public.my_sma_progress()) = 1, 'no completions: level 1');
 
--- Rank: same level and grade, highest XP first, zero XP not listed.
+-- Rank: same level and grade, most duel points first, students without duels not listed.
 select public.zz_as(1);
 select public.zz_assert((public.learning_rank('kota') ->> 'level') = 'sma'
   and (public.learning_rank('kota') ->> 'grade')::int = 11, 'SMA board for kelas 11');
-select public.zz_assert(jsonb_array_length(public.learning_rank('kota') -> 'rows') = 2, 'kelas 11 with XP only');
+select public.zz_assert(jsonb_array_length(public.learning_rank('kota') -> 'rows') = 2, 'kelas 11 with duels only');
 select public.zz_assert((public.learning_rank('kota') -> 'me' ->> 'rank')::int = 1
-  and (public.learning_rank('kota') -> 'me' ->> 'xp')::int = 30, 'highest XP first');
+  and (public.learning_rank('kota') -> 'me' ->> 'points')::int = 60
+  and (public.learning_rank('kota') -> 'me' ->> 'tier') = 'Perunggu', 'most points first');
 select public.zz_as(2);
 select public.zz_assert((public.learning_rank('kota') -> 'me' ->> 'rank')::int = 2, 'second place');
 select public.zz_as(3);
-select public.zz_assert(public.learning_rank('kota') -> 'me' = 'null'::jsonb, 'no XP, no rank');
+select public.zz_assert(public.learning_rank('kota') -> 'me' = 'null'::jsonb, 'no duels, no rank');
 select public.zz_as(4);
 select public.zz_assert(jsonb_array_length(public.learning_rank('kota') -> 'rows') = 1, 'kelas 12 sees only kelas 12');
 select public.zz_assert(not (public.learning_rank('kota')::text ~ '76000000'), 'no ids leak');

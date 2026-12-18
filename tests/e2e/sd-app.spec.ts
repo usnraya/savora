@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { signIn } from './helpers/sign-in';
+import { ensurePlayed, playDuel } from './helpers/duel';
 
-const paths = ['/sd/app', '/sd/app/belajar', '/sd/app/belajar/ipa', '/sd/app/belajar/ipa/kuis', '/sd/app/bermain/kuis-kilat', '/sd/app/bermain/aman-atau-tidak', '/sd/app/bermain', '/sd/app/prestasi', '/sd/app/profil', '/sd/app/bantuan', '/sd/app/lapor', '/sd/app/lapor/11111111-1111-4111-8111-111111111111', '/sd/app/kabar'];
+const paths = ['/sd/app', '/sd/app/belajar', '/sd/app/belajar/ipa', '/sd/app/belajar/ipa/kuis', '/sd/app/bermain/kuis-kilat', '/sd/app/bermain/aman-atau-tidak', '/sd/app/bermain', '/sd/app/prestasi', '/sd/app/profil', '/sd/app/tanding', '/sd/app/bantuan', '/sd/app/lapor', '/sd/app/lapor/11111111-1111-4111-8111-111111111111', '/sd/app/kabar'];
 
 for (const path of paths) {
   test(`${path} menolak tamu tanpa sesi`, async ({ page }) => {
@@ -100,8 +101,24 @@ test.describe('aplikasi SD pada ponsel', () => {
     await expect(page.getByText('Perubahan tersimpan.')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('Bintang Kecil 7').first()).toBeVisible();
     await page.screenshot({ path: 'C:/Users/putur/AppData/Local/Temp/claude/s/307467033997/scratchpad/profil-nama.png', fullPage: true });
+    await ensurePlayed(page, '/sd/app/tanding');
     await page.goto('/sd/app/prestasi?tab=rank');
     await expect(page.locator('ol li').filter({ hasText: 'Bintang Kecil 7' })).toHaveCount(1, { timeout: 30_000 });
+  });
+
+  test('Tanding: tantang pemain, jawab 5 soal, hasil dan poin tampil', async ({ page }) => {
+    await masukSd(page);
+    await page.goto('/sd/app/prestasi?tab=rank');
+    await page.getByRole('link', { name: 'Tanding sekarang' }).click();
+    await expect(page).toHaveURL('/sd/app/tanding', { timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: 'Aturan poin' })).toBeVisible();
+    await expect(page.getByRole('rowheader', { name: 'Berlian' })).toBeVisible();
+    if (await playDuel(page, '/sd/app/tanding')) {
+      await expect(page.getByRole('heading', { name: 'Riwayat tanding' }).locator('..').getByRole('listitem').first()).toContainText(/skormu \d\/5/);
+    } else {
+      await expect(page.getByText(/Istirahat dulu/)).toBeVisible();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
   test('Bermain dan Prestasi: tab, tantangan, badge, dan rank kelas', async ({ page }) => {
@@ -113,6 +130,7 @@ test.describe('aplikasi SD pada ponsel', () => {
     await expect(page.getByText(/Turnamen|Segera hadir/)).toHaveCount(0);
     await page.goto('/sd/app/prestasi?tab=badge');
     await expect(page.getByRole('list', { name: 'Semua badge' })).toBeVisible({ timeout: 30_000 });
+    await ensurePlayed(page, '/sd/app/tanding');
     await page.goto('/sd/app/prestasi?tab=rank');
     const scopes = page.getByRole('navigation', { name: 'Wilayah rank' });
     await expect(scopes).toBeVisible({ timeout: 30_000 });
@@ -204,7 +222,7 @@ test.describe('aplikasi SD pada ponsel', () => {
     await expect(bell).toBeVisible({ timeout: 30_000 });
     await bell.click();
     await expect(page.getByRole('heading', { name: 'Kabar', level: 1 })).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByRole('heading', { name: 'Kabar laporanmu' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Kabar untukmu' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     // After opening Kabar the bell shows no number.
     await expect(page.getByRole('link', { name: 'Kabar', exact: true })).toBeVisible({ timeout: 30_000 });

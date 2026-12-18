@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doorFor, signIn } from './helpers/sign-in';
 
-const paths = ['/smp/app', '/smp/app/belajar', '/smp/app/safe-space', '/smp/app/komunitas', '/smp/app/komunitas/11111111-1111-4111-8111-111111111111', '/smp/app/progres', '/smp/app/belajar/smp-matematika', '/smp/app/belajar/smp-matematika/latihan', '/smp/app/profil', '/smp/app/bantuan', '/smp/app/lapor', '/smp/app/lapor/11111111-1111-4111-8111-111111111111', '/smp/app/safe-space/11111111-1111-4111-8111-111111111111'];
+const paths = ['/smp/app', '/smp/app/belajar', '/smp/app/safe-space', '/smp/app/komunitas', '/smp/app/komunitas/11111111-1111-4111-8111-111111111111', '/smp/app/progres', '/smp/app/tanding', '/smp/app/belajar/smp-matematika', '/smp/app/belajar/smp-matematika/latihan', '/smp/app/profil', '/smp/app/bantuan', '/smp/app/lapor', '/smp/app/lapor/11111111-1111-4111-8111-111111111111', '/smp/app/safe-space/11111111-1111-4111-8111-111111111111'];
 for (const path of paths) {
   test(`${path} menolak tamu`, async ({ page }) => {
     await page.goto(path);

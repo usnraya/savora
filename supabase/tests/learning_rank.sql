@@ -1,4 +1,4 @@
--- Class rank from learning XP (migration 22). Run as postgres after all migrations. Fictional fixtures; rolled back.
+-- Class rank (migration 22; ordered by duel points since migration 42). Run as postgres after all migrations. Fictional fixtures; rolled back.
 begin;
 
 create function public.zz_u(n integer) returns uuid language sql immutable as
@@ -27,6 +27,8 @@ insert into private.institution_affiliations (user_id, institution_id)
   union all select public.zz_u(2), '75000000-0000-0000-0001-000000000002'::uuid;
 insert into private.demo_accounts (user_id) select public.zz_u(n) from generate_series(1, 6) n;
 update private.application_settings set value = 'true' where key = 'demo_mode';
+-- Clean board for exact counts (demo seed players exist); rolled back.
+delete from private.duel_ratings;
 
 -- XP: user 1 = 3 quizzes, user 2 = 2, user 3 = 3, user 6 = 1, user 5 = none.
 create temporary table zz_q as select id, row_number() over (order by id) as k from private.learning_quizzes;
@@ -35,17 +37,20 @@ insert into private.learning_completions (user_id, quiz_id)
 insert into private.learning_xp_events (user_id, quiz_id, xp)
   select c.user_id, c.quiz_id, 10 from private.learning_completions c where c.user_id::text like '75000000-%';
 create temporary table zz_xp as select count(*) as n from private.learning_xp_events;
+-- Duel points (migration 42): same order as the XP above; XP no longer decides the board.
+insert into private.duel_ratings (user_id, level, points, wins) values
+  (public.zz_u(1), 'sd', 90, 3), (public.zz_u(2), 'sd', 60, 2), (public.zz_u(3), 'sd', 90, 3), (public.zz_u(6), 'sd', 30, 1);
 
 
 select public.zz_as(1);
 select public.zz_assert((public.learning_rank('kota') ->> 'region') = 'Kota Bandung', 'city board names the city');
-select public.zz_assert(jsonb_array_length(public.learning_rank('kota') -> 'rows') = 2, 'city: only same grade, same city, xp > 0');
+select public.zz_assert(jsonb_array_length(public.learning_rank('kota') -> 'rows') = 2, 'city: only same grade, same city, played duels');
 select public.zz_assert((public.learning_rank('kota') -> 'rows' -> 0 ->> 'me')::boolean
-  and (public.learning_rank('kota') -> 'me' ->> 'rank')::int = 1, 'highest XP is first');
+  and (public.learning_rank('kota') -> 'me' ->> 'rank')::int = 1, 'most points first');
 select public.zz_assert(jsonb_array_length(public.learning_rank('nasional') -> 'rows') = 3, 'national includes other city');
 select public.zz_assert(jsonb_array_length(public.learning_rank('provinsi') -> 'rows') = 2, 'province excludes Jawa Timur');
 select public.zz_assert(not (public.learning_rank('nasional')::text ~ '75000000|SD Fiktif'), 'no ids or schools leak');
-select public.zz_assert((select bool_and(r ? 'pseudonym' and r ? 'avatar' and r ? 'xp' and not r ? 'user_id')
+select public.zz_assert((select bool_and(r ? 'pseudonym' and r ? 'avatar' and r ? 'points' and r ? 'tier' and not r ? 'xp' and not r ? 'user_id')
   from jsonb_array_elements(public.learning_rank('nasional') -> 'rows') r), 'row shape');
 select public.zz_assert((public.learning_rank('kota') ->> 'my_name') = (public.learning_rank('kota') -> 'rows' -> 0 ->> 'pseudonym'), 'stable pseudonym');
 
@@ -57,9 +62,9 @@ select public.zz_assert((public.learning_rank('nasional') ->> 'level') = 'smp'
   and (public.learning_rank('nasional') ->> 'grade')::int = 7
   and position((select n.pseudonym from private.rank_identity(public.zz_u(1)) n) in (public.learning_rank('nasional') -> 'rows')::text) = 0, 'SMP never sees SD');
 
--- Zero XP: listed nowhere, me is null.
+-- No duels played: listed nowhere, me is null.
 select public.zz_as(5);
-select public.zz_assert(public.learning_rank('kota') -> 'me' = 'null'::jsonb, 'no xp, no rank');
+select public.zz_assert(public.learning_rank('kota') -> 'me' = 'null'::jsonb, 'no duels, no rank');
 
 -- Hide and show again.
 select public.zz_as(6);
