@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { ArrowRight, Check, Clock3, Trophy, UsersRound } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Clock3, Sparkles, Trophy, UsersRound } from 'lucide-react';
 import { StudentTitle } from '@/components/student-app/student-ui';
 import { LessonIcon, lessonMeta, minutesFor } from '@/components/student-app/lesson-meta';
 import styles from '@/components/student-app/teen.module.css';
-import { smaLessons, type SmaLesson } from '@/lib/learning/sma-content';
-import { loadSmaDone } from '@/lib/learning/sma-server';
+import { smaLessons, smaLevelTitle, smaXpPerLesson, type SmaLesson } from '@/lib/learning/sma-content';
+import { loadSmaProgress } from '@/lib/learning/sma-server';
 import { authedClient } from '@/lib/protection/rpc';
 
 export const dynamic = 'force-dynamic';
@@ -19,14 +19,15 @@ function LessonCard({ lesson, done }: { lesson: SmaLesson; done: boolean }) {
           <small>{lesson.title}</small>
           <span className={styles.time}>{lesson.questions.length} soal · {minutesFor(lesson.questions.length)} mnt</span>
         </span>
-        {done && <span className={styles.done}><Check size={12} aria-hidden="true" /> Selesai</span>}
+        {done ? <span className={styles.done}><Check size={12} aria-hidden="true" /> Selesai</span> : <span className={styles.xp}>+{smaXpPerLesson} XP</span>}
       </Link>
     </li>
   );
 }
 
 export default async function Learn() {
-  const done = await loadSmaDone(await authedClient(false));
+  const progress = await loadSmaProgress(await authedClient(false));
+  const done = new Set(progress?.completed_quizzes ?? []);
   const finished = smaLessons.filter((l) => done.has(l.id)).length;
   const next = smaLessons.find((l) => !done.has(l.id)) ?? null;
   const mapel = smaLessons.filter((l) => lessonMeta[l.id].group === 'mapel');
@@ -37,7 +38,7 @@ export default async function Learn() {
 
       <section className={styles.progress} aria-labelledby="progres">
         <h2 id="progres">{finished === smaLessons.length ? 'Semua materi selesai!' : `${finished} dari ${smaLessons.length} materi selesai`}</h2>
-        <p>Progres ini pribadi, tidak dibandingkan dengan siapa pun.</p>
+        <p><Sparkles size={14} aria-hidden="true" style={{ display: 'inline', verticalAlign: -2 }} /> {progress?.total_xp ?? 0} XP{progress ? ` · Level ${progress.level} ${smaLevelTitle(progress.level)}` : ''} · <Link href="/sma/app/progres">Lihat rank kelas <ChevronRight size={13} aria-hidden="true" style={{ display: 'inline', verticalAlign: -2 }} /></Link></p>
         <div className={styles.bar} aria-hidden="true"><span style={{ width: `${(finished / smaLessons.length) * 100}%` }} /></div>
       </section>
 
@@ -49,7 +50,7 @@ export default async function Learn() {
             <div>
               <span className={`${styles.topic} ${styles[lessonMeta[next.id].tone]}`}>{next.subject}</span>
               <strong>{next.title}</strong>
-              <span className={styles.meta}>{next.questions.length} soal · <Clock3 size={13} aria-hidden="true" className={styles.inlineIcon} /> ±{minutesFor(next.questions.length)} menit</span>
+              <span className={styles.meta}>{next.questions.length} soal · <Clock3 size={13} aria-hidden="true" className={styles.inlineIcon} /> ±{minutesFor(next.questions.length)} menit · +{smaXpPerLesson} XP</span>
             </div>
             <Link href={`/sma/app/belajar/${next.id}`} className={styles.go} aria-label={`Mulai ${next.title}`}>Mulai <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>

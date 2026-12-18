@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { smaLessons } from '../lib/learning/sma-content';
+import { smaLessons, smaLevelPercent, smaLevels } from '../lib/learning/sma-content';
 import { lessonMeta } from '../components/student-app/lesson-meta';
 
 const mocks = vi.hoisted(() => ({ rpc: vi.fn(), requireRole: vi.fn() }));
@@ -19,10 +19,19 @@ describe('SMA learning action', () => {
   });
 
   it('requires an SMA student and only sends the lesson id and answers', async () => {
-    mocks.rpc.mockResolvedValue({ data: [{ score: 4, completed: true, first_time: true }], error: null });
-    expect(await submitSmaQuiz('sma-fisika', [1, 0, 1, 1])).toEqual({ ok: true, score: 4, completed: true, firstTime: true, xp: 0, bonus: [], totalXp: null });
+    mocks.rpc.mockImplementation(async (name: string) => name === 'my_sma_progress'
+      ? { data: [{ total_xp: 30 }], error: null }
+      : { data: [{ score: 4, completed: true, first_time: true }], error: null });
+    expect(await submitSmaQuiz('sma-fisika', [1, 0, 1, 1])).toEqual({ ok: true, score: 4, completed: true, firstTime: true, xp: 10, bonus: [], totalXp: 30 });
     expect(mocks.requireRole).toHaveBeenCalledWith('student_sma');
     expect(mocks.rpc).toHaveBeenCalledWith('submit_sma_quiz', { p_quiz_id: 'sma-fisika', p_answers: [1, 0, 1, 1] });
+  });
+
+  it('gives no XP for a retry or an imperfect score', async () => {
+    mocks.rpc.mockImplementation(async (name: string) => name === 'my_sma_progress'
+      ? { data: [{ total_xp: 10 }], error: null }
+      : { data: [{ score: 3, completed: false, first_time: false }], error: null });
+    expect(await submitSmaQuiz('sma-fisika', [1, 0, 1, 0])).toMatchObject({ ok: true, xp: 0, totalXp: 10 });
   });
 
   it('never claims success when the database fails or the role is wrong', async () => {
@@ -45,10 +54,13 @@ describe('SMA content and migration', () => {
       for (const q of lesson.questions) expect(new Set(q.options).size).toBe(4);
     }
   });
-  it('keeps SMA free of XP and ranking', () => {
+  it('keeps the quiz tables free of XP; XP and levels come from migration 38 and match the app', () => {
     expect(sql.replace(/--.*$/gm, '')).not.toMatch(/\bxp\b|rank/i);
-    const sma = keys.slice(keys.indexOf('create or replace function public.submit_sma_quiz'));
-    expect(sma.slice(0, sma.indexOf('end $$;'))).not.toMatch(/\bxp\b|rank/i);
+    const xp = readFileSync('supabase/migrations/20261218000038_sma_xp_rank.sql', 'utf8');
+    expect(xp.replace(/\s+/g, " ")).toContain(`values ${smaLevels.map((l) => `(${l.level}, ${l.minXp})`).join(', ')}`);
+    expect(xp).toMatch(/10 \* count\(\*\)/);
+    expect(smaLevelPercent(30, 3)).toBe(50);
+    expect(smaLevelPercent(99, 6)).toBe(100);
   });
   it('accepts answers 0-3 only in the SMP and SMA submit functions', () => {
     expect(keys.match(/not between 0 and 3/g)).toHaveLength(2);

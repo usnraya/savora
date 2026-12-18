@@ -18,7 +18,7 @@ export const scopes: { id: Scope; label: string }[] = [{ id: 'sekolah', label: '
 // Class rank from learning XP: same level and grade only, pseudonyms only.
 const LIMIT = 10;
 
-export function RankList({ data, base, back, expanded = false }: { data: RankData | null; base: string; back: '/sd/app/prestasi?tab=rank' | '/smp/app/progres'; expanded?: boolean }) {
+export function RankList({ data, base, back, expanded = false }: { data: RankData | null; base: string; back: '/sd/app/prestasi?tab=rank' | '/smp/app/progres' | '/sma/app/progres'; expanded?: boolean }) {
   if (!data) return <p className={styles.notice} role="status">Rank belum bisa dibuka sekarang. Coba lagi sebentar, ya.</p>;
   const sep = base.includes('?') ? '&' : '?';
   const mine = data.rows.find((r) => r.me);

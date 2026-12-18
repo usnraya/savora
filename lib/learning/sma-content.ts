@@ -108,3 +108,26 @@ export const smaLessons: SmaLesson[] = [
 
 export const smaLessonById = (id: string) => smaLessons.find((lesson) => lesson.id === id);
 export const smaQuizIds = smaLessons.map((lesson) => lesson.id);
+
+// Mirrors private.sma_levels (migration 38): 10 XP for each lesson answered fully right the first time.
+export const smaXpPerLesson = 10;
+export const smaLevels = [
+  { level: 1, minXp: 0, title: 'Penjelajah' },
+  { level: 2, minXp: 10, title: 'Pemikir Kritis' },
+  { level: 3, minXp: 20, title: 'Pendengar Baik' },
+  { level: 4, minXp: 40, title: 'Penggerak Diskusi' },
+  { level: 5, minXp: 55, title: 'Teladan Sebaya' },
+  { level: 6, minXp: 70, title: 'Pemimpin Muda' },
+] as const;
+
+export function smaLevelTitle(level: number): string {
+  return smaLevels.find((item) => item.level === level)?.title ?? smaLevels[0].title;
+}
+
+// Share of the way from this level's XP to the next one (100 at the top level).
+export function smaLevelPercent(xp: number, level: number): number {
+  const here = smaLevels.find((l) => l.level === level) ?? smaLevels[0];
+  const next = smaLevels.find((l) => l.level === level + 1);
+  if (!next) return 100;
+  return Math.max(0, Math.min(100, Math.round(((xp - here.minXp) / (next.minXp - here.minXp)) * 100)));
+}

@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { authedClient, call } from '@/lib/protection/rpc';
 import { nameProblem, rankAnimals, tidyName } from '@/lib/learning/rank-names';
 
-const back = z.enum(['/sd/app/prestasi?tab=rank', '/smp/app/progres']);
+const back = z.enum(['/sd/app/prestasi?tab=rank', '/smp/app/progres', '/sma/app/progres']);
 
 // Only a show/hide choice is sent. Who appears and in which order is decided by the database.
 export async function setRankVisibility(formData: FormData) {

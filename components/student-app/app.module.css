@@ -1033,6 +1033,7 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 /* Card lists: equal heights per row, breathing room under a hero, and four cards as a 2 × 2 grid. */
 .studentList > li { display: grid; }
 .studentList > li > .studentRow { height: 100%; }
+.studentList > li.studentRow { display: flex; }
 .studentHero + .studentList, .studentHero + ol.studentList { margin-top: 16px; }
 @media (min-width: 900px) {
   .studentList:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }

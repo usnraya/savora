@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, ChevronRight, Clock3, Compass, HeartHandshake, LifeBuoy, School, UsersRound } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronRight, Clock3, Compass, HeartHandshake, LifeBuoy, School, Star, UsersRound } from 'lucide-react';
 import { LevelHero } from '@/components/student-app/level-hero';
 import { StudentNotice } from '@/components/student-app/student-ui';
 import { LessonIcon, minutesFor } from '@/components/student-app/lesson-meta';
 import teen from '@/components/student-app/teen.module.css';
-import { smaLessons } from '@/lib/learning/sma-content';
-import { loadSmaDone } from '@/lib/learning/sma-server';
+import { smaLessons, smaLevelPercent, smaLevelTitle } from '@/lib/learning/sma-content';
+import { loadSmaProgress } from '@/lib/learning/sma-server';
 import { authedClient, call, guard } from '@/lib/protection/rpc';
 import { Activity } from '@/components/student-app/activity';
 import styles from '@/components/student-app/app.module.css';
@@ -24,12 +24,25 @@ export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   const client = await authedClient(false);
-  const [summaryResult, done] = await Promise.all([call<Summary[]>(client, 'growth_summary'), loadSmaDone(client)]);
+  const [summaryResult, progress] = await Promise.all([call<Summary[]>(client, 'growth_summary'), loadSmaProgress(client)]);
+  const done = new Set(progress?.completed_quizzes ?? []);
+  const pct = progress ? smaLevelPercent(progress.total_xp, progress.level) : 0;
   const summary = guard(summaryResult)?.[0] ?? null;
   const next = smaLessons.find((l) => !done.has(l.id)) ?? null;
   return (
     <>
       <LevelHero level="sma" title="Langkah kecil hari ini, untuk masa depanmu." lead="Ruang belajar, berbagi, dan bertumbuh sesuai ritmemu." />
+      {progress && (
+        <section className={styles.levelCard} aria-label="Level dan XP">
+          <span className={styles.levelRing} style={{ '--pct': `${pct}%` } as React.CSSProperties} aria-hidden="true"><span>LV. {progress.level}</span></span>
+          <div className={styles.levelBody}>
+            <strong>Level {progress.level} · {smaLevelTitle(progress.level)}</strong>
+            <small>{progress.total_xp} XP · Lihat level dan rank kelas</small>
+            <span className={styles.levelBar} role="progressbar" aria-label="Menuju level berikutnya" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${pct}%` }} /></span>
+          </div>
+          <Link href="/sma/app/progres" className={styles.levelLink}><Star size={16} aria-hidden="true" className={styles.levelStar} /> Detail <ChevronRight size={16} aria-hidden="true" /></Link>
+        </section>
+      )}
       {summary && (
         <section className={styles.levelCard} aria-label="Eksplorasi masa depan">
           <span className={`${styles.studentRowIcon} ${styles.growthIcon}`} aria-hidden="true"><Compass size={26} /></span>
