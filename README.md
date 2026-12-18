@@ -11,6 +11,7 @@
 | Aplikasi (hosting) | **https://savora-id.vercel.app** |
 | Repository | https://github.com/usnraya/savora (monorepo: frontend, backend, database) |
 | Video demo | _tautan Google Drive diisi saat pengumpulan_ |
+| Akses juri | [docs/akses-juri.md](docs/akses-juri.md) (akun demo ada di catatan formulir pengumpulan) |
 | Lomba | Web Application, Techcomfest 2027 |
 | Tim | Ketua: **Ni Putu Rahayu Widiasih** · Anggota: **Darrell Yuva Alghany** |
 | Sub-tema | **Sub-Tema 3: Smart Lifestyle & Digital Wellbeing** |
@@ -191,6 +192,7 @@ Tim memakai asisten AI (Claude) sebagai alat bantu pengembangan: membantu menuli
 
 ## Dokumentasi
 
+- [Akses untuk juri](docs/akses-juri.md)
 - [Panduan demo](docs/demo-guide.md)
 - [Arsitektur](docs/architecture.md)
 - [Alur perlindungan](docs/protection-workflow.md)
