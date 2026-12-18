@@ -15,6 +15,7 @@ const features = [
   { href: '/sma/app/komunitas', title: 'Study Circle', text: 'Tanya soal dan bantu teman menjawab.', Icon: UsersRound },
   { href: '/sma/app/safe-space', title: 'Safe Space', text: 'Cerita tanpa nama dan saling mendukung.', Icon: HeartHandshake },
   { href: '/sma/app/bantuan', title: 'Butuh bantuan?', text: 'Lapor kejadian atau cari orang tepercaya.', Icon: LifeBuoy },
+  { href: '/sma/app/sekolah', title: 'Sekolahku', text: 'Tugas guru, program sekolah, dan layanan BK.', Icon: School },
 ];
 
 type Summary = { goals_active: number; goals_done: number; reflections: number; has_profile: boolean };
@@ -45,7 +46,6 @@ export default async function Home() {
       <StudentNotice>Ini prototipe dengan akun contoh. Jangan tulis nama asli, data pribadi, atau kejadian nyata di sini, ya.</StudentNotice>
       <section className={styles.studentSection} aria-labelledby="jelajah"><h2 id="jelajah">Ruang untukmu</h2>
         <div className={`${styles.studentGrid} ${styles.featureGrid}`}>{features.map(({ href, title, text, Icon }) => <Link key={href} href={href} className={styles.studentTile}><span className={styles.studentTileIcon}><Icon size={22} aria-hidden="true" /></span><span><strong>{title}</strong><br /><small>{text}</small></span></Link>)}</div>
-        <Link href="/sma/app/sekolah" className={`${styles.studentRow} ${styles.schoolRow}`}><span className={styles.studentRowIcon}><School size={22} aria-hidden="true" /></span><span className={styles.studentRowBody}><strong>Sekolahku</strong><small>Tugas guru, program sekolah, dan layanan BK</small></span><ChevronRight size={20} aria-hidden="true" className={styles.studentRowArrow} /></Link>
       </section>
       <Activity type="sma" />
       {next && (

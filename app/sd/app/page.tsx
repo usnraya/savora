@@ -54,6 +54,7 @@ export default async function Home() {
           <Link href="/sd/app/prestasi" className={styles.levelLink}><Star size={16} aria-hidden="true" className={styles.levelStar} /> Detail <ChevronRight size={16} aria-hidden="true" /></Link>
         </section>
       ) : <StudentNotice>Progresmu belum bisa dibuka sekarang. Tenang, latihan tetap bisa kamu kerjakan.</StudentNotice>}
+      <StudentNotice>Ini prototipe dengan akun fiktif. Jangan tulis nama asli, alamat, atau cerita nyata.</StudentNotice>
 
       <section className={styles.studentSection} aria-labelledby="jelajah"><h2 id="jelajah">Jelajahi ruangmu</h2>
         <ul className={`${styles.studentGrid} ${styles.featureGrid} ${styles.plainList}`} aria-label="Menu cepat">
@@ -87,7 +88,6 @@ export default async function Home() {
           <ChevronRight size={20} aria-hidden="true" className={styles.studentRowArrow} />
         </Link>
       )}
-      <StudentNotice>Ini prototipe dengan akun fiktif. Jangan tulis nama asli, alamat, atau cerita nyata.</StudentNotice>
     </>
   );
 }

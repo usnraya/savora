@@ -15,6 +15,7 @@ const features = [
   { href: '/smp/app/komunitas', title: 'Study Circle', text: 'Tanya PR dan bantu teman menjawab.', Icon: UsersRound },
   { href: '/smp/app/belajar', title: 'Belajar', text: 'Materi singkat, latihan, dan XP.', Icon: BookOpen },
   { href: '/smp/app/bantuan', title: 'Butuh bantuan?', text: 'Lapor kejadian atau cari orang tepercaya.', Icon: LifeBuoy },
+  { href: '/smp/app/sekolah', title: 'Sekolahku', text: 'Tugas guru, program sekolah, dan layanan BK.', Icon: School },
 ];
 
 // Share of the way from this level's XP to the next one (100 at the top level).
@@ -52,7 +53,6 @@ export default async function Home() {
         <div className={`${styles.studentGrid} ${styles.featureGrid}`}>
           {features.map(({ href, title, text, Icon }) => <Link key={href} href={href} className={styles.studentTile}><span className={styles.studentTileIcon}><Icon size={22} aria-hidden="true" /></span><span><strong>{title}</strong><br /><small>{text}</small></span></Link>)}
         </div>
-        <Link href="/smp/app/sekolah" className={`${styles.studentRow} ${styles.schoolRow}`}><span className={styles.studentRowIcon}><School size={22} aria-hidden="true" /></span><span className={styles.studentRowBody}><strong>Sekolahku</strong><small>Tugas guru, program sekolah, dan layanan BK</small></span><ChevronRight size={20} aria-hidden="true" className={styles.studentRowArrow} /></Link>
       </section>
       <Activity type="smp" />
       {next && (
