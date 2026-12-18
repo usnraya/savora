@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doorFor, signIn } from './helpers/sign-in';
 
-const paths = ['/pemerintah/dashboard', '/pemerintah/kasus', '/pemerintah/triase'];
+const paths = ['/pemerintah/dashboard', '/pemerintah/kasus', '/pemerintah/triase', '/pemerintah/sosialisasi'];
 // Former placeholder modules now open the page that does the job.
 const moved: Record<string, string> = {
   monitoring: '/pemerintah/kasus', koordinasi: '/pemerintah/kasus', sekolah: '/pemerintah/kasus', lembaga: '/pemerintah/kasus',
@@ -30,13 +30,13 @@ test.describe('SAVORA Protect — data scope akun', () => {
   test.skip(!email, 'Akun demo pemerintah belum disiapkan.');
   test.setTimeout(120_000);
 
-  test('petugas: tiga menu nyata, rujukan dan detail, tanpa triase', async ({ page }) => {
+  test('petugas: menu nyata, sosialisasi, rujukan dan detail, tanpa triase', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await masuk(page, 'PEMERINTAH_PETUGAS');
     const nav = page.getByRole('navigation', { name: 'Navigasi SAVORA Protect' });
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const path of ['/pemerintah/dashboard', '/pemerintah/kasus']) {
+      for (const path of ['/pemerintah/dashboard', '/pemerintah/sosialisasi', '/pemerintah/kasus']) {
         const response = await page.goto(path);
         expect(response?.status(), path).toBe(200);
         await expect(nav.locator('a[aria-current="page"]')).toHaveAttribute('href', path);
@@ -44,7 +44,12 @@ test.describe('SAVORA Protect — data scope akun', () => {
       }
     }
     await page.setViewportSize({ width: 1440, height: 900 });
-    await expect(nav.getByRole('link')).toHaveCount(2);
+    await expect(nav.getByRole('link')).toHaveCount(3);
+    // Sosialisasi: three levels, each a ranked list of schools by number of reports.
+    await page.goto('/pemerintah/sosialisasi?jenjang=smp');
+    await expect(page.getByRole('navigation', { name: 'Pilih jenjang' }).getByRole('link')).toHaveCount(3);
+    await expect(page.getByRole('heading', { name: 'Urutan sekolah SMP' })).toBeVisible();
+    await expect(page.getByText(/bukan bukti kesalahan sekolah/)).toBeVisible();
     await page.goto('/pemerintah/dashboard');
     await expect(page.getByRole('heading', { name: 'Dashboard SAVORA Protect' })).toBeVisible();
     await expect(page.getByText(/bukan statistik wilayah/)).toBeVisible();

@@ -2,17 +2,18 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { House, Inbox, UserCheck } from 'lucide-react';
+import { House, Inbox, Megaphone, UserCheck } from 'lucide-react';
 import styles from './government.module.css';
 
 type NavLink = { href: string; title: string; Icon: typeof House; count?: number; supervisor?: boolean };
 
-// Three menus, each a real page backed by the database. Triase is for supervisors only; the
+// Four menus, each a real page backed by the database. Triase is for supervisors only; the
 // database refuses everyone else as well.
 export function ProtectNav({ isSupervisor, attention, waiting }: { isSupervisor: boolean; attention: number; waiting: number }) {
   const pathname = usePathname();
   const links: NavLink[] = [
     { href: '/pemerintah/dashboard', title: 'Beranda', Icon: House },
+    { href: '/pemerintah/sosialisasi', title: 'Sosialisasi', Icon: Megaphone },
     { href: '/pemerintah/kasus', title: 'Rujukan', Icon: Inbox, count: attention },
     { href: '/pemerintah/triase', title: 'Triase', Icon: UserCheck, count: waiting, supervisor: true },
   ];

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { AlertTriangle, ArrowRight, Inbox, School, ShieldCheck, UserCheck } from 'lucide-react';
+import { levels } from './protect-outreach';
 import { authedClient, call } from '@/lib/protection/rpc';
 import { caseStatuses, formatDate, label, reportCategories, riskLevels, caseCode } from '@/lib/protection/labels';
 import { byPriority, govData, needsAttention } from './protect-data';
@@ -34,6 +35,18 @@ export async function ProtectDashboard() {
           <strong>{value ?? '—'}</strong><small>{note}</small>
         </li>
       ))}</ul>
+      <section className={styles.panel} style={{ marginTop: 18 }} aria-labelledby="sosialisasi">
+        <div className={styles.panelHead}><h2 id="sosialisasi">Sosialisasi tepat sasaran</h2><Link className={styles.link} href="/pemerintah/sosialisasi">Buka urutan sekolah <ArrowRight size={15} aria-hidden="true" /></Link></div>
+        <p className={styles.panelNote}>Pilih jenjang untuk melihat sekolah dengan laporan siswa terbanyak, lalu dahulukan sosialisasi di sana.</p>
+        <nav aria-label="Jenjang sosialisasi" className={styles.levelPick} style={{ marginTop: 12 }}>
+          {levels.map(({ id, title, text, Icon }) => (
+            <Link key={id} href={`/pemerintah/sosialisasi?jenjang=${id}`} className={styles.levelCard}>
+              <span className={styles.levelIcon} aria-hidden="true"><Icon size={22} /></span>
+              <span><strong>{title}</strong><small>{text}</small></span>
+            </Link>
+          ))}
+        </nav>
+      </section>
       <div className={styles.grid}>
         <section className={`${styles.panel} ${styles.span12}`} aria-labelledby="prioritas">
           <div className={styles.panelHead}><h2 id="prioritas">Perlu perhatian</h2><Link className={styles.link} href="/pemerintah/kasus">Semua rujukan <ArrowRight size={15} aria-hidden="true" /></Link></div>

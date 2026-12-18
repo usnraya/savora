@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { ChevronRight, LifeBuoy, ShieldCheck } from 'lucide-react';
 import styles from './government.module.css';
 
-const labels: Record<string, string> = { dashboard: 'Beranda', kasus: 'Rujukan', triase: 'Triase' };
+const labels: Record<string, string> = { dashboard: 'Beranda', sosialisasi: 'Sosialisasi', kasus: 'Rujukan', triase: 'Triase' };
 
 export function ProtectTopbar({ profile, bell }: { profile: React.ReactNode; bell: React.ReactNode }) {
   const parts = usePathname().split('/').filter(Boolean);
