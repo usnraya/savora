@@ -10,7 +10,7 @@
 |---|---|
 | Aplikasi (hosting) | **https://savora-id.vercel.app** |
 | Repository | https://github.com/usnraya/savora (monorepo: frontend, backend, database) |
-| Video demo | _tautan Google Drive diisi saat pengumpulan_ |
+| Video demo | https://drive.google.com/drive/folders/1JDd_VS7074qgvKLb9ZgwSBmRM5D9kK4P?usp=drive_link |
 | Akses juri | [docs/akses-juri.md](docs/akses-juri.md) (akun demo ada di catatan formulir pengumpulan) |
 | Lomba | Web Application, Techcomfest 2027 |
 | Tim | Ketua: **Ni Putu Rahayu Widiasih** · Anggota: **Darrell Yuva Alghany** |
