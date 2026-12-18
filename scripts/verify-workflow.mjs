@@ -90,31 +90,18 @@ if (phase === "b" || phase === "c") {
   await ok(bk.rpc("add_case_internal_note", { p_case_id: caseId, p_note: "RAHASIA catatan internal" }), "catatan internal");
   await denied(bk.rpc("school_update_case", { p_case_id: caseId, p_status: "closed", p_internal_reason: "", p_student_update: null }), "tutup tanpa alasan");
   await denied(bk.rpc("school_update_case", { p_case_id: caseId, p_status: "follow_up", p_internal_reason: "x", p_student_update: null }), "lompat status");
-  await ok(bk.rpc("refer_case", { p_case_id: caseId, p_reason: "Perlu penanganan lanjutan (simulasi)." }), "rujuk");
-  await denied(bk.rpc("refer_case", { p_case_id: caseId, p_reason: "Perlu penanganan lanjutan (simulasi)." }), "rujuk dua kali");
-  step("Sekolah: nilai, risiko manual, catatan, rujukan, penolakan transisi tidak sah");
+  await denied(bk.rpc("school_update_case", { p_case_id: caseId, p_status: "referred", p_internal_reason: "x", p_student_update: null }), "status dirujuk");
+  await ok(bk.rpc("school_update_case", { p_case_id: caseId, p_status: "in_progress", p_internal_reason: "RAHASIA mulai", p_student_update: "Kasusmu sedang ditangani." }), "ditangani");
+  step("Sekolah: nilai, risiko manual, catatan, penanganan, penolakan transisi tidak sah");
   }
   if (phase === "c") {
 
-  await denied(off.rpc("gov_unassigned_referrals"), "petugas membuka triase");
-  const triage = await ok(sup.rpc("gov_unassigned_referrals"), "triase");
-  const item = triage.find((t) => t.case_reference === reference);
-  assert.ok(item, "rujukan ada di triase");
-  assert.ok(!("description" in item), "triase tanpa isi laporan");
-  assert.ok(!(await ok(off.rpc("gov_referrals"), "rujukan petugas")).some((g) => g.case_reference === reference), "belum ditugaskan");
-  const { data: u } = await off.auth.getUser();
-  const officers = await ok(sup.rpc("gov_eligible_officers", { p_referral_id: item.referral_id }), "petugas pemerintah yang memenuhi syarat");
-  assert.ok(officers.some((o) => o.officer_id === u.user.id), "petugas pemerintah ada di daftar");
-  assert.ok(officers.every((o) => Object.keys(o).sort().join() === "is_current,label,officer_id"));
-  await denied(off.rpc("gov_eligible_officers", { p_referral_id: item.referral_id }), "petugas membuka daftar supervisor");
-  await ok(sup.rpc("government_assign_officer", { p_referral_id: item.referral_id, p_officer: u.user.id }), "tugaskan");
-  const mineGov = (await ok(off.rpc("gov_referrals"), "rujukan ditugaskan")).filter((g) => g.case_reference === reference);
-  assert.equal(mineGov.length, 1);
-  await ok(off.rpc("gov_request_info", { p_referral_id: mineGov[0].referral_id, p_message: "Mohon tambahan informasi jika kamu nyaman." }), "minta info");
-  await ok(off.rpc("gov_update_case", { p_referral_id: mineGov[0].referral_id, p_status: "in_progress", p_internal_reason: "RAHASIA mulai", p_student_update: "Kasusmu sedang ditangani." }), "gov update");
-  const stats = await ok(sup.rpc("gov_aggregate_stats"), "statistik");
-  assert.ok(stats.every((s) => s.total === null || s.total >= 5), "kelompok kecil disembunyikan");
-  step("Pemerintah: triase supervisor, penugasan, permintaan info, pembaruan, statistik tersaring");
+  // The government reads aggregate counts per school only; it cannot open cases.
+  await denied(off.rpc("school_cases"), "pemerintah membuka kasus sekolah");
+  await denied(off.rpc("case_timeline", { p_case_id: caseId }), "pemerintah membuka riwayat kasus");
+  const ranking = await ok(sup.rpc("gov_school_case_ranking", { p_level: "smp" }), "urutan sekolah");
+  assert.ok(ranking.every((r) => !("description" in r) && !("case_reference" in r)), "urutan hanya jumlah");
+  step("Pemerintah: hanya urutan sekolah, tanpa akses kasus");
 
   const mine = (await ok(smp.rpc("my_reports"), "laporanku")).filter((r) => r.report_id === reportId);
   assert.equal(mine[0].status, "in_progress");

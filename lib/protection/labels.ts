@@ -62,7 +62,7 @@ export const riskLevels: Record<string, string> = {
 };
 
 // Mirror of private.case_transitions for form options only; the database is the authority.
-// "submitted", "received" (intake) and "referred" (refer_case) are never offered to case handlers.
+// "submitted", "received" (intake) and "referred" (no longer used) are never offered to case handlers.
 const transitions: Record<string, string[]> = {
   received: ["under_assessment"],
   under_assessment: ["action_required", "in_progress", "closed"],

@@ -46,7 +46,7 @@ test.describe('SAVORA Protect — hanya pemantauan sosialisasi', () => {
     await expect(page.getByRole('heading', { name: 'Urutan sekolah SMP' })).toBeVisible();
     await expect(page.getByText(/bukan bukti kesalahan sekolah/).first()).toBeVisible();
     await page.goto('/pemerintah/dashboard');
-    await expect(page.getByRole('heading', { name: 'Dashboard SAVORA Protect' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Sekolah yang perlu sosialisasi lebih dulu' })).toBeVisible();
     for (const level of ['sd', 'smp', 'sma']) await expect(page.locator(`main a[href="/pemerintah/sosialisasi?jenjang=${level}"]`)).toBeVisible();
     await expect(page.getByText(/rujukan/i)).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Notifikasi/ })).toHaveCount(0);

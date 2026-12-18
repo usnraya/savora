@@ -1,6 +1,6 @@
 # Alur perlindungan (data fiktif)
 
-Dasar skemanya ada di migrasi `20261214000005_protection_workflow.sql`. Rujukan ke pemerintah dan riwayat koordinasi ditambahkan di migrasi berikutnya, sampai `20261218000037_case_coordination.sql`. Tes `supabase/tests/protection_workflow.sql` sudah dijalankan pada proyek demo dan lulus. Sejak 18 Desember 2026, antarmuka tidak lagi memakai rujukan ke pemerintah: portal sekolah tidak punya tombol rujuk, dan web pemerintah hanya menampilkan urutan sekolah untuk sosialisasi (`gov_school_case_ranking`, migrasi 40). Fungsi rujukan lama masih ada di database tetapi tidak dipanggil antarmuka. Alur dari sisi pengguna diuji dengan Playwright (`tests/e2e/protect.spec.ts`, `school-actions.spec.ts`). Semua data di dalamnya fiktif.
+Dasar skemanya ada di migrasi `20261214000005_protection_workflow.sql`. Rujukan ke pemerintah dan riwayat koordinasi ditambahkan di migrasi berikutnya, sampai `20261218000037_case_coordination.sql`. Tes `supabase/tests/protection_workflow.sql` sudah dijalankan pada proyek demo dan lulus. Sejak 18 Desember 2026, antarmuka tidak lagi memakai rujukan ke pemerintah: portal sekolah tidak punya tombol rujuk, dan web pemerintah hanya menampilkan urutan sekolah untuk sosialisasi (`gov_school_case_ranking`, migrasi 40). Fungsi rujukan lama dihapus di migrasi 41. Alur dari sisi pengguna diuji dengan Playwright (`tests/e2e/protect.spec.ts`, `school-actions.spec.ts`). Semua data di dalamnya fiktif.
 
 ## Prinsip
 - Semua akses klien melalui fungsi `SECURITY DEFINER` dengan `set search_path = ''`, memeriksa `auth.uid()` dan peran tepercaya (`private.memberships`, `private.government_memberships`, `private.government_roles`, afiliasi, clearance). Metadata JWT tidak dipakai.
@@ -17,9 +17,9 @@ Dasar skemanya ada di migrasi `20261214000005_protection_workflow.sql`. Rujukan 
 | Laporan | `submit_report` (7 argumen), `my_reports`, `my_case_timeline` | siswa mana pun |
 | Penerimaan | `intake_queue`, `intake_review` | `intake` |
 | Risiko/catatan | `set_case_risk`, `add_case_internal_note` | petugas kasus yang berwenang (sekolah/independen/pemerintah yang ditugaskan, atau `intake`) |
-| Sekolah | `school_cases`, `school_update_case`, `refer_case` | `school` + afiliasi institusi kasus + ditugaskan |
+| Sekolah | `school_cases`, `school_update_case` | `school` + afiliasi institusi kasus + ditugaskan |
 | Independen | `independent_cases`, `independent_update_case` | `independent` + clearance + bebas konflik |
-| Pemerintah | `gov_referrals`, `gov_unassigned_referrals`, `government_assign_officer`, `gov_update_case`, `gov_request_info`, `gov_aggregate_stats` | anggota pemerintah; penugasan dan daftar triase hanya supervisor |
+| Pemerintah | `gov_school_case_ranking` | anggota pemerintah; hanya jumlah laporan per sekolah, tanpa akses kasus |
 
 Fungsi operator: `private.assign_case(case_id, officer)` — tidak dapat dieksekusi `public`/`anon`/`authenticated`; hanya pemilik (`postgres`) dan `service_role` jika ada.
 
@@ -28,7 +28,7 @@ Fungsi operator: `private.assign_case(case_id, officer)` — tidak dapat dieksek
 - **Laporan**: kategori `bullying_verbal, bullying_fisik, cyberbullying, pengucilan_sosial, intimidasi, merasa_tidak_aman, lainnya`; bukti tidak diperlukan; preferensi kontak `aplikasi_saja | jangan_hubungi_dulu | wali_terpercaya` (nilai ini rancangan awal, bukan standar). Referensi `ASG-DEMO-000001` dari sequence. Rute awal: `independent` bila `involves_school_staff` atau afiliasi institusi pelapor bukan tepat satu; selain itu `school`. Cerita hanya ditransfer bila `p_story_id` milik sendiri **dan** `p_confirm_story_transfer = true`; yang disalin adalah cuplikan isi, tanpa alias/id penulis.
 - **Siklus kasus**: `submitted, received, under_assessment, action_required, referred, in_progress, follow_up, closed, reopened`, tabel transisi `private.case_transitions`. `submitted -> received` hanya oleh `intake`. Penutupan dan pembukaan kembali wajib alasan (>=5 karakter). Risiko (`pending_assessment, low, medium, high, critical`) hanya diubah petugas manusia lewat `set_case_risk`; tidak pernah otomatis. Siswa hanya melihat referensi, status, dan pembaruan yang sengaja dibuat terlihat (`private.case_student_updates`); catatan internal, risiko, dan identitas aktor tidak dikembalikan.
 - **Rute independen**: tidak pernah terlihat peran sekolah. Petugas harus berperan `independent`, punya clearance per kasus, dan lolos `private.officer_conflict` (bukan pelapor, tanpa afiliasi ke institusi kasus atau institusi pelapor, tanpa peran `school`). Dievaluasi ulang setiap panggilan.
-- **Pemerintah**: hanya rujukan dengan `assigned_officer` = pemanggil. `gov_aggregate_stats()` menekan kelompok < 5 menjadi `NULL`, tanpa id kasus.
+- **Pemerintah**: tidak menerima laporan atau rujukan dan tidak dapat membuka kasus. `gov_school_case_ranking(level, region)` hanya mengembalikan jumlah per sekolah. Fungsi rujukan lama dihapus di migrasi 41 (`20261218000041_remove_gov_referrals.sql`); tabel `private.case_referrals` dan riwayatnya tetap disimpan.
 
 ## Prosedur operator tepercaya (bukan klien)
 Dilakukan dengan SQL berhak istimewa (`postgres`/`service_role`), bukan melalui API klien:
@@ -37,7 +37,6 @@ Dilakukan dengan SQL berhak istimewa (`postgres`/`service_role`), bukan melalui 
 3. Kasus baru berstatus `submitted`. Petugas `intake` meninjau dan menetapkan rute lewat `intake_review` (rute sekolah ditolak jika melibatkan staf sekolah atau institusi tak diketahui; perubahan rute mengosongkan penugasan).
 4. Penugasan: `select private.assign_case('<case_id>', '<officer_id>')`. Menolak status `submitted`, pelapor sendiri, petugas sekolah tanpa afiliasi institusi kasus, dan petugas independen yang konflik; untuk rute independen fungsi ini juga membuat baris `private.independent_clearances`.
 5. Pencabutan: hapus keanggotaan/afiliasi/clearance atau kosongkan `cases.assigned_to`; berlaku pada panggilan berikutnya. Proses pencabutan dan penilaian clearance yang diaudit belum dirancang.
-6. Penugasan petugas pemerintah ke rujukan dilakukan supervisor lewat `government_assign_officer` (petugas harus anggota pemerintah, akun demo, bebas konflik).
 
 ## Temuan `docs/security-review.md`
 - #1 (demo terisolasi): dimitigasi pada tingkat fungsi oleh `demo_mode` + `demo_accounts`; protokol safeguarding nyata tetap tidak ada.

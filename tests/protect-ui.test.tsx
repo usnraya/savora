@@ -61,7 +61,7 @@ describe('SAVORA Protect interface', () => {
     expect(html).toContain('SD Fiktif Satu');
     expect(html).toContain('SMA Fiktif Dua');
     expect(html).not.toContain('SMP Fiktif Tiga');
-    expect(html).toContain('<strong>8</strong> laporan dari <strong>2</strong> sekolah');
+    expect(html).toContain('<strong>8</strong> laporan');
     expect(html).not.toMatch(/rujukan/i);
     expect(html).not.toContain('/verifikasi-sekolah');
   });
