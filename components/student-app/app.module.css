@@ -571,24 +571,14 @@ a.row:active { transform: translateY(4px); box-shadow: 0 1px 0 #e3eefb; }
   .nameRank { padding: 4px 8px; font-size: 16px; }
 }
 
-/* Grade bands (data-band on .phone, from the trusted grade). Kelas 1–2 gets larger text, bigger
-   targets and two big tiles per row; kelas 3–4 a little larger than the default (kelas 5–6). */
+/* Grade bands (data-band on .phone, from the trusted grade). Kelas 1–2 gets bigger targets and two
+   big tiles per row. Text sizes are the same on every SD page and grade (see the SD type scale below). */
 .phone[data-band='awal'] .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.phone[data-band='awal'] .tile { min-height: 140px; font-size: 19px; border-radius: 28px; }
+.phone[data-band='awal'] .tile { min-height: 140px; border-radius: 28px; }
 .phone[data-band='awal'] .tile .bubble { width: 66px; height: 66px; }
 .phone[data-band='awal'] .tile .bubble svg { width: 56px; height: 56px; }
-.phone[data-band='awal'] .hero h1 { font-size: 26px; }
 .phone[data-band='awal'] .row { min-height: 92px; }
-.phone[data-band='awal'] .rowBody strong { font-size: 20px; }
-.phone[data-band='awal'] .rowBody small { font-size: 16px; }
-.phone[data-band='awal'] .quizQuestion { font-size: 23px; line-height: 1.35; }
-.phone[data-band='awal'] .option { min-height: 72px; font-size: 21px; }
-.phone[data-band='awal'] .steps li { font-size: 18px; line-height: 1.5; }
-.phone[data-band='awal'] .nav a { font-size: 14px; }
-.phone[data-band='tengah'] .rowBody strong { font-size: 18px; }
-.phone[data-band='tengah'] .rowBody small { font-size: 15px; }
-.phone[data-band='tengah'] .quizQuestion { font-size: 20px; }
-.phone[data-band='tengah'] .option { min-height: 64px; font-size: 18px; }
+.phone[data-band='awal'] .option { min-height: 64px; }
 .quizIntro { margin: 14px 0 0; padding: 14px 16px; border-radius: 20px; background: #fff7d6; border: 2px solid #ffe08a; color: var(--navy); line-height: 1.55; }
 .quizIntro strong { display: block; font-family: Fredoka, sans-serif; font-size: 17px; }
 .quizIntro p { margin: 6px 0 0; font-size: 17px; }
@@ -622,7 +612,7 @@ a.row:active { transform: translateY(4px); box-shadow: 0 1px 0 #e3eefb; }
 .ht_rose { background: linear-gradient(180deg, #fff4f6, #fff 70%); }
 .ht_mint { background: linear-gradient(180deg, #f2fbf7, #fff 70%); }
 .ht_peach { background: linear-gradient(180deg, #fff5f1, #fff 70%); }
-.phone[data-band='awal'] .homeTile { min-height: 148px; font-size: 19px; }
+.phone[data-band='awal'] .homeTile { min-height: 148px; }
 .phone[data-band='awal'] .homeTileIcon { width: 88px; height: 88px; }
 
 .homePair { display: grid; gap: 14px; margin-top: 14px; }
@@ -721,8 +711,7 @@ a.row:active { transform: translateY(4px); box-shadow: 0 1px 0 #e3eefb; }
 .repAfter li::before { content: counter(after); grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #daf5e6; color: #047857; font-family: Fredoka, sans-serif; font-weight: 600; }
 .repAfter strong { font-family: Fredoka, sans-serif; font-size: 16px; font-weight: 600; }
 .repAfter span { color: #4a5f7a; font-size: 14px; font-weight: 600; }
-.phone[data-band='awal'] .repKind { font-size: 17px; min-height: 116px; }
-.phone[data-band='awal'] .repStep legend { font-size: 21px; }
+.phone[data-band='awal'] .repKind { min-height: 116px; }
 @media (min-width: 640px) { .repKinds { grid-template-columns: repeat(3, minmax(0, 1fr)); } .repAfter { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .repKind { transition: none; } }
 
@@ -927,7 +916,6 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .plainList { margin: 0; padding: 0; list-style: none; }
 .plainList > li { display: grid; }
 .featureGrid .studentTile { position: relative; }
-:global([data-band='awal']) .featureGrid .studentTile strong { font-size: 18px; }
 :global([data-band='awal']) .featureGrid .studentTile { min-height: 96px; }
 
 /* ---------- One student design: SD-only building blocks restyled to the shared look ---------- */
@@ -997,3 +985,38 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .levelSwitch:hover { background: #dbe8fd; }
 .levelSwitch:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .levelSwitch { transition: none; } }
+
+/* ---------- SD type scale = SMP type scale ----------
+   Every SD page (Beranda, Belajar, Bermain, Prestasi, Profil, Bantuan, Kabar, Lapor) uses the same fonts
+   and sizes as SMP: Plus Jakarta Sans for text, Poppins for headings; 11–15px text, 17px section titles,
+   21–23px page titles. Placed last so it wins over the older playful SD rules. */
+.studentStage[data-level='sd'] *:not(svg, svg *) { font-family: inherit; }
+.studentStage[data-level='sd'] :is(h1, h2, h3, .studentBrand) { font-family: Poppins, 'Plus Jakarta Sans', sans-serif; }
+.studentStage[data-level='sd'] .choice { font-family: inherit !important; font-size: 14px; font-weight: 600 !important; }
+.studentStage[data-level='sd'] :is(.top h1, .pageTitle h1) { font-size: 23px; font-weight: 700; }
+.studentStage[data-level='sd'] :is(.hero h1, .hero h2, .lessonHero h2, .nameTitle, .quizResult h2, .gameStart h2) { font-size: 21px; font-weight: 700; }
+.studentStage[data-level='sd'] :is(.section h2, .card h2, .infoGroup h2, .repStep legend) { font-size: 18px; font-weight: 800; }
+.studentStage[data-level='sd'] :is(.rowBody strong, .xpBody strong, .ladder strong, .timeline strong, .infoGroup strong, .steps strong, .example strong, .quizIntro strong, .repAfter strong, .feedback strong, .details summary) { font-size: 15px; font-weight: 800; }
+.studentStage[data-level='sd'] :is(.rowBody small, .repAfter span, .notice, .flash) { font-size: 13px; }
+.studentStage[data-level='sd'] :is(.section > p, .card p, .details .inner, .quizIntro p, .steps li, .infoGroup p) { font-size: 14px; line-height: 1.6; }
+.studentStage[data-level='sd'] :is(.form label, .legend) { font-size: 13px; font-weight: 700; }
+.studentStage[data-level='sd'] :is(.input, .select, .textarea) { font-size: 16px; font-weight: 500; }
+.studentStage[data-level='sd'] :is(.tile, .homeTile, .repKind, .badge) { font-size: 14px; }
+.studentStage[data-level='sd'] .badge small { font-size: 12px; }
+.studentStage[data-level='sd'] :is(.split strong, .rankHeroBody strong, .nameNowText strong) { font-size: 17px; }
+.studentStage[data-level='sd'] :is(.medal b, .ringIn, .podiumStep) { font-size: 21px; }
+.studentStage[data-level='sd'] .ladder .medal { font-size: 15px; }
+.studentStage[data-level='sd'] .nameRank { font-size: 14px; }
+.studentStage[data-level='sd'] .quizQuestion { font-size: 19px; }
+.studentStage[data-level='sd'] .option { font-size: 15px; }
+.studentStage[data-level='sd'] .sceneCard { font-size: 17px; }
+.studentStage[data-level='sd'] .safeBtn { font-size: 16px; }
+.studentStage[data-level='sd'] :is(.infoGroup li, .nameLead, .nameTips, .hero p, .xpBody small, .ladder small, .timeline span, .timeline small) { font-size: 13px; font-weight: 500; }
+.studentStage[data-level='sd'] :is(.nameFieldHead label, .animalPick legend) { font-size: 14px; font-weight: 800; }
+.studentStage[data-level='sd'] :is(.animalPick label, .nameFieldHead span) { font-size: 13px; }
+.studentStage[data-level='sd'] :is(.nameActions button, .nameActions a, .btnDanger, .btnBlock, .logout) { font-size: 14px; font-weight: 800; }
+.studentStage[data-level='sd'] .helpMain h2 { font-size: 18px; font-weight: 800; }
+.studentStage[data-level='sd'] :is(.helpSteps strong, .helpPeople li) { font-size: 15px; font-weight: 700; }
+.studentStage[data-level='sd'] :is(.helpMain p, .helpSteps span:last-child, .helpTips p, .repDanger, .muted) { font-size: 13px; font-weight: 500; }
+.studentStage[data-level='sd'] .helpStepNo { font-size: 17px; }
+.studentStage[data-level='sd'] .badge strong { font-size: 13px; }

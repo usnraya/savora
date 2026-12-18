@@ -51,8 +51,14 @@ test.describe('SD menyesuaikan kelas', () => {
 
     await page.goto('/sd/app/belajar/berhitung/kuis');
     await jawab(page, [0, 1, 2]);
-    const size = await page.getByRole('navigation', { name: 'Menu utama' }).getByRole('link').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-    expect(size).toBeGreaterThanOrEqual(14);
+    // One type scale on every SD page: section titles look the same in Belajar and Bermain.
+    const look = (el: Element) => { const c = getComputedStyle(el); return `${c.fontFamily}|${c.fontSize}`; };
+    await page.goto('/sd/app/belajar');
+    const belajar = await page.getByRole('heading', { level: 2, name: 'Mata pelajaran' }).evaluate(look);
+    await page.goto('/sd/app/bermain');
+    const bermain = await page.getByRole('heading', { level: 2, name: 'Permainan' }).evaluate(look);
+    expect(bermain).toBe(belajar);
+    expect(belajar).toContain('Poppins');
 
     for (const path of ['/sd/app/belajar/matematika', '/sd/app/belajar/pertemanan/kuis', '/sd/app/belajar/berbagi']) {
       await page.goto(path);
