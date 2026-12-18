@@ -142,7 +142,7 @@ test('beranda jenjang tanpa sesi tidak membuka data dan kembali ke masuk', async
 });
 
 test('halaman pendukung masuk tersedia', async ({ page }) => {
-  for (const [path, heading] of [['/aktivasi', 'Aktifkan akunmu'], ['/pulihkan', 'Lupa akses?'], ['/masuk/kartu', 'Pindai kartu siswa'], ['/pasang', 'Pasang SAVORA'], ['/beranda', 'Kamu boleh belajar.'], ['/tentang', 'Kamu boleh belajar.'], ['/aktivasi/nama-pengguna', 'Aktifkan dengan nama pengguna'], ['/aktivasi/sd', 'Aktifkan akun SD'], ['/aktivasi/perangkat', 'Daftarkan HP baru'], ['/pulihkan/kode', 'Pakai kode reset']]) {
+  for (const [path, heading] of [['/aktivasi', 'Aktifkan akunmu'], ['/pulihkan', 'Lupa akses?'], ['/masuk/kartu', 'Pindai kartu siswa'], ['/pasang', 'Pasang SAVORA'], ['/beranda', 'Aman untuk belajar.'], ['/tentang', 'Aman untuk belajar.'], ['/aktivasi/nama-pengguna', 'Aktifkan dengan nama pengguna'], ['/aktivasi/sd', 'Aktifkan akun SD'], ['/aktivasi/perangkat', 'Daftarkan HP baru'], ['/pulihkan/kode', 'Pakai kode reset']]) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(heading);
   }
@@ -232,7 +232,7 @@ test('alamat utama langsung membuka Aplikasi; situs ada di /beranda', async ({ p
   await page.goto('/');
   await expect(page).toHaveURL('/app');
   await page.goto('/beranda');
-  await expect(page.getByRole('heading', { level: 1, name: /Kamu boleh belajar/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Aman untuk belajar/ })).toBeVisible();
   await page.getByRole('link', { name: 'SAVORA, beranda' }).first().click();
   await expect(page).toHaveURL('/beranda');
 });

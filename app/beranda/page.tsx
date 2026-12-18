@@ -9,8 +9,9 @@ import { HeroSection } from "@/components/landing/hero-section";
 import { PageShell } from "@/components/landing/page-shell";
 import { ProtectionWorkflow } from "@/components/landing/protection-workflow";
 import { SafeSpaceSection } from "@/components/landing/safe-space-section";
+import { SdgSection } from "@/components/landing/sdg-section";
 
-export const metadata = { title: "SAVORA — Belajar aman, tumbuh berani", description: "SAVORA: website, aplikasi siswa, dan portal institusi untuk pencegahan, perlindungan, dan intervensi. Prototipe dengan data fiktif." };
+export const metadata = { title: "SAVORA — Safe to Learn. Brave to Speak. Ready to Rise.", description: "SAVORA adalah ekosistem digital yang menyatukan belajar, kesejahteraan digital, komunitas yang dimoderasi, dan perlindungan anak untuk pelajar SD, SMP, dan SMA. Prototipe dengan data fiktif." };
 
 // SAVORA Website (/beranda): public landing page; "/" opens the App. Students open the App (/app); institutions use the Portal (/portal).
 export default function Website() {
@@ -19,6 +20,7 @@ export default function Website() {
       <HeroSection />
       <EcosystemDoors />
       <BrandPillars />
+      <SdgSection />
       <EducationalJourney />
       <AppDownload />
       <SafeSpaceSection />

@@ -1,17 +1,16 @@
-import { BookOpen, ShieldCheck, Sprout, Users } from "lucide-react";
+import { Megaphone, ShieldCheck, Sprout } from "lucide-react";
 import styles from "./landing.module.css";
 
 const pillars = [
-  { Icon: BookOpen, word: "Belajar.", text: "Satu langkah kecil tetap berarti.", color: "#FFE5A0" },
-  { Icon: Users, word: "Terhubung.", text: "Kamu tidak harus sendiri.", color: "#DCEBFD" },
-  { Icon: ShieldCheck, word: "Terlindungi.", text: "Dukungan dengan privasi dan perhatian.", color: "#DDF5E8" },
-  { Icon: Sprout, word: "Bertumbuh.", text: "Dengan caramu dan waktumu.", color: "#F1EDFF" },
+  { Icon: ShieldCheck, word: "Safe.", text: "Aman untuk bertumbuh, di sekolah dan di ruang digital.", color: "#DDF5E8" },
+  { Icon: Megaphone, word: "Voice.", text: "Berani bersuara lewat jalur yang menjaga privasi.", color: "#DCEBFD" },
+  { Icon: Sprout, word: "Rise.", text: "Bangkit dan meraih masa depan dengan caramu.", color: "#FFE5A0" },
 ];
 
 export function BrandPillars() {
   return (
     <section id="tentang" className={styles.wrap} aria-labelledby="pilar">
-      <h2 id="pilar" className={styles.srOnly}>Empat pilar SAVORA</h2>
+      <h2 id="pilar" className={styles.srOnly}>Filosofi SAVORA: Safe, Voice, Rise</h2>
       <ul className={styles.pillars}>
         {pillars.map(({ Icon, word, text, color }) => (
           <li key={word}>
@@ -20,7 +19,7 @@ export function BrandPillars() {
           </li>
         ))}
       </ul>
-      <p className={styles.mission}><strong>SAVORA — A Safer Generation.</strong> Menemani pelajar merasa lebih aman saat belajar dan bertumbuh. Prototipe ini belum menjadi layanan resmi.</p>
+      <p className={styles.mission}><strong>SAVORA — Integrated Student Digital Wellbeing Ecosystem.</strong> One App, One Account, Multiple Experiences: satu akun untuk belajar dari SD sampai SMA, dengan tampilan, bahasa, dan fitur yang menyesuaikan usia. Prototipe ini belum menjadi layanan resmi.</p>
     </section>
   );
 }

@@ -4,7 +4,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
   test(`landing SAVORA terbaca dan tanpa gulir horizontal pada ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/tentang');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Kamu boleh belajar.');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Aman untuk belajar.');
     await expect(page.getByText('Prototipe demo · Gunakan data fiktif.')).toBeVisible();
     await expect(page.getByRole('link', { name: /Kenali ruangmu/ }).first()).toBeVisible();
     await expect(page.getByText(/Belum ada penanganan aktif|belum ada penanganan aktif/)).toBeAttached();
@@ -19,7 +19,7 @@ test('navigasi desktop: menu Eksplorasi bisa dibuka, dipakai keyboard, dan ditut
   await expect(button).toHaveAttribute('aria-expanded', 'false');
   await button.click();
   await expect(button).toHaveAttribute('aria-expanded', 'true');
-  for (const name of ['Savora Play', 'Savora Connect', 'Savora Rise', 'Savora School', 'Savora Protect']) {
+  for (const name of ['SAVORA Play', 'SAVORA Connect', 'SAVORA Rise', 'SAVORA School', 'SAVORA Protect']) {
     await expect(page.getByRole('navigation', { name: 'Navigasi utama' }).getByRole('link', { name: new RegExp(name) })).toBeVisible();
   }
   await page.keyboard.press('Escape');
@@ -44,7 +44,7 @@ test('navigasi seluler: drawer terbuka, memuat semua tautan, dan ditutup dengan 
   await open.click();
   const drawer = page.getByRole('navigation', { name: 'Menu seluler' });
   await expect(drawer).toBeVisible();
-  for (const name of ['Beranda', 'Savora Play', 'Savora Protect', 'Ruang Aman', 'Cara Kerja', 'Unduh', 'Portal institusi', 'Buka App']) {
+  for (const name of ['Beranda', 'SAVORA Play', 'SAVORA Protect', 'Ruang Aman', 'Cara Kerja', 'Unduh', 'Portal institusi', 'Buka App']) {
     await expect(drawer.getByRole('link', { name: new RegExp(name) }).first()).toBeVisible();
   }
   await page.keyboard.press('Escape');
@@ -55,7 +55,7 @@ test('FAQ: akordeon membuka satu jawaban dan jawaban mengikuti status prototipe'
   await page.goto('/tentang');
   const item = page.getByText('Apakah SAVORA sudah beroperasi secara resmi?');
   await item.click();
-  await expect(page.getByText(/Belum\. SAVORA adalah prototipe pengembangan/)).toBeVisible();
+  await expect(page.getByText(/Belum\. SAVORA adalah prototipe tanpa kemitraan/)).toBeVisible();
 });
 
 test('pratinjau Safe Space fiktif: dukungan hanya contoh dan tidak mengirim apa pun', async ({ page }) => {
@@ -75,7 +75,7 @@ test('semua pengalaman punya halaman pratinjau tanpa memberi akses', async ({ pa
   for (const slug of ['play', 'connect', 'rise', 'school', 'protect']) {
     const response = await page.goto(`/jelajah/${slug}`);
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Savora');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('SAVORA');
     await expect(page.getByText(/tidak memberi akses apa pun/)).toBeVisible();
   }
   expect((await page.goto('/jelajah/admin'))?.status()).toBe(404);

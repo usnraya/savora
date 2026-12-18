@@ -9,8 +9,8 @@ export function LandingFooter() {
       <div className={`${styles.wrap} ${styles.footerGrid}`}>
         <div>
           <Logo light />
-          <p className={styles.footerLine}>A Safer Generation</p>
-          <p className={styles.footerMuted}>Protect. Educate. Empower.</p>
+          <p className={styles.footerLine}>Safe to Learn. Brave to Speak. Ready to Rise.</p>
+          <p className={styles.footerMuted}>Empowering Students. Protecting Childhood. Shaping the Future.</p>
         </div>
         <nav aria-label="Pengalaman SAVORA">
           <h2>Pengalaman</h2>

@@ -9,17 +9,18 @@ export function HeroSection() {
     <section id="beranda" className={styles.wrap} aria-labelledby="judul-utama">
       <div className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p className={styles.heroEyebrow}><Star size={16} /> RUANG AMAN UNTUK BERTUMBUH</p>
+          <p className={styles.heroEyebrow}><Star size={16} /> SAFE TO LEARN. BRAVE TO SPEAK. READY TO RISE.</p>
           <h1 id="judul-utama" className={styles.h1}>
-            <span className={styles.h1Navy}>Kamu boleh belajar.</span>
-            <span className={styles.h1Blue}>Kamu boleh bertumbuh.</span>
+            <span className={styles.h1Navy}>Aman untuk belajar.</span>
+            <span className={styles.h1Blue}>Berani bersuara.</span>
+            <span className={styles.h1Navy}>Siap meraih masa depan.</span>
           </h1>
-          <p className={styles.lead}>Pelan-pelan juga tidak apa-apa. SAVORA ingin menemanimu belajar, menemukan teman, dan mencari dukungan saat kamu membutuhkannya.</p>
+          <p className={styles.lead}>Membangun generasi Indonesia yang cerdas, berdaya, dan terlindungi. SAVORA menyatukan belajar, komunitas yang dimoderasi, kesejahteraan digital, dan jalur perlindungan anak dalam satu akun, dari SD sampai SMA.</p>
           <div className={styles.heroActions}>
             <Link href="/persiapan" className={styles.btnPrimaryLg}>Kenali ruangmu <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link href="/beranda#eksplorasi" className={styles.btnGhostLg}>Lihat perjalanan</Link>
           </div>
-          <p className={styles.trust}><ShieldCheck size={18} aria-hidden="true" /> Sebuah prototipe yang dirancang untuk mendampingi dengan hangat.</p>
+          <p className={styles.trust}><ShieldCheck size={18} aria-hidden="true" /> Prototipe dengan data fiktif. Bersama Asha, sahabat perjalananmu.</p>
         </div>
 
         <div className={styles.heroArt}>

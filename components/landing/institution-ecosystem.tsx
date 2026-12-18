@@ -41,7 +41,7 @@ export function InstitutionEcosystem() {
       <div className={styles.twoCols}>
         <article className={`${styles.inst} ${styles.instSchool}`}>
           <span className={styles.instIcon}><School size={26} aria-hidden="true" /></span>
-          <h3>Savora School</h3>
+          <h3>SAVORA School</h3>
           <p className={styles.muted}>Untuk personel sekolah yang berwenang.</p>
           <ul className={styles.plain}>
             <li>Verifikasi pelajar <small>(rencana)</small></li>
@@ -51,11 +51,11 @@ export function InstitutionEcosystem() {
             <li>Rujukan yang sesuai (simulasi)</li>
           </ul>
           <SchoolPreview />
-          <Link href="/jelajah/school" className={styles.cardLink}>Lihat Savora School <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/jelajah/school" className={styles.cardLink}>Lihat SAVORA School <ArrowRight size={16} aria-hidden="true" /></Link>
         </article>
         <article className={`${styles.inst} ${styles.instGov}`}>
           <span className={styles.instIcon}><Landmark size={26} aria-hidden="true" /></span>
-          <h3>Savora Protect</h3>
+          <h3>SAVORA Protect</h3>
           <p className={styles.muted}>Untuk lembaga perlindungan anak yang berwenang.</p>
           <ul className={styles.plain}>
             <li>Rujukan yang berwenang (simulasi)</li>
@@ -64,7 +64,7 @@ export function InstitutionEcosystem() {
             <li>Akuntabilitas lembaga lewat jejak audit</li>
           </ul>
           <GovernmentPreview />
-          <Link href="/jelajah/protect" className={styles.cardLink}>Lihat Savora Protect <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/jelajah/protect" className={styles.cardLink}>Lihat SAVORA Protect <ArrowRight size={16} aria-hidden="true" /></Link>
         </article>
       </div>
       <p className={styles.noteBox}>Tidak semua laporan otomatis diteruskan ke sekolah atau pemerintah. Bila sekolah terlibat atau pengungkapan tidak aman, laporan dapat diarahkan lewat jalur independen. Tidak ada kemitraan atau logo lembaga nyata; semua statistik di atas fiktif.</p>

@@ -68,9 +68,9 @@
 .drawerActions a { justify-content: center !important; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 46fr 54fr; align-items: center; gap: 20px; margin-top: 12px; padding: clamp(24px, 3.2vw, 44px) clamp(20px, 3.5vw, 52px); background: var(--sky); border-radius: 28px; overflow: hidden; }
+.hero { display: grid; grid-template-columns: 52fr 48fr; align-items: center; gap: 20px; margin-top: 12px; padding: clamp(24px, 3.2vw, 44px) clamp(20px, 3.5vw, 52px); background: var(--sky); border-radius: 28px; overflow: hidden; }
 .heroEyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 8px 14px; border-radius: 99px; background: #fff; color: var(--action); font-size: 13px; font-weight: 700; letter-spacing: .1em; }
-.h1 { margin: 0; font-size: clamp(34px, 4.4vw, 62px); line-height: 1.12; letter-spacing: -.035em; font-weight: 700; }
+.h1 { margin: 0; font-size: clamp(30px, 3.15vw, 46px); line-height: 1.12; letter-spacing: -.035em; font-weight: 700; }
 .h1Navy, .h1Blue { display: block; }
 .h1Navy { color: var(--navy); }
 .h1Blue { color: var(--action); }
@@ -92,7 +92,7 @@
 .bar span { display: block; height: 100%; border-radius: 99px; background: var(--blue); }
 
 /* Pillars */
-.pillars { display: grid; grid-template-columns: repeat(4, 1fr); margin: 30px 0 0; padding: 0; list-style: none; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); margin: 30px 0 0; padding: 0; list-style: none; }
 .pillars li { display: flex; align-items: center; gap: 14px; padding: 8px 20px; border-left: 1px solid var(--border); }
 .pillars li:first-child { border-left: 0; padding-left: 0; }
 .pillarIcon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 16px; color: var(--navy); }
@@ -307,8 +307,8 @@
   .split, .faqGrid, .twoCols, .goals, .navy, .cta, .previewHero { grid-template-columns: 1fr; }
   .split { gap: 8px; }
   .goalPrimary { grid-row: auto; }
-  .pillars { grid-template-columns: 1fr 1fr; gap: 16px 0; }
-  .pillars li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .pillars { grid-template-columns: 1fr; gap: 16px 0; }
+  .pillars li { border-left: 0; padding-left: 0; }
   .flow { grid-template-columns: 1fr; gap: 32px; }
   .flow::before { display: none; }
   .footerGrid { grid-template-columns: 1fr 1fr; }

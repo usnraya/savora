@@ -51,7 +51,7 @@ export function FeatureBento() {
         <article className={`${styles.cell} ${styles.cellLeague}`}>
           <div className={styles.trophy} aria-hidden="true"><Trophy /></div>
           <Tag status="rencana" />
-          <h3>Savora League</h3>
+          <h3>SAVORA League</h3>
           <p>Turnamen akademik opsional yang menyenangkan dan tidak memaksa. Belum tersedia.</p>
           <p className={styles.demoNote}>Contoh: kuis pekanan, boleh dilewati kapan saja.</p>
         </article>
@@ -65,7 +65,7 @@ export function FeatureBento() {
 
         <article className={`${styles.cell} ${styles.cellShield}`}>
           <Tag status="tersedia" />
-          <h3>Savora Shield</h3>
+          <h3>SAVORA Shield</h3>
           <p>Laporan rahasia dan panduan bantuan. Bukti tidak wajib.</p>
           <ol className={styles.steps}>
             <li>Pilih kategori</li><li>Ceritakan</li><li>Dapat nomor referensi</li>
@@ -84,7 +84,7 @@ export function FeatureBento() {
         <article className={`${styles.cell} ${styles.cellTrack}`}>
           <div>
             <Tag status="tersedia" />
-            <h3>Savora Track</h3>
+            <h3>SAVORA Track</h3>
             <p>Pelapor melihat status dan pesan yang ditujukan untuknya. Catatan internal dan nama petugas tidak pernah ditampilkan.</p>
           </div>
           <ol className={styles.track} aria-label="Contoh linimasa status, fiktif">

@@ -3,8 +3,8 @@ import { ServiceWorker } from '@/components/pwa/service-worker';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'SAVORA — A Safe Place to Grow', template: '%s' },
-  description: 'SAVORA (A Safer Generation): prototipe ekosistem belajar dan perlindungan pelajar Indonesia. Belajar tanpa takut, bertumbuh tanpa batas.',
+  title: { default: 'SAVORA — Safe to Learn. Brave to Speak. Ready to Rise.', template: '%s' },
+  description: 'SAVORA: ekosistem digital belajar, kesejahteraan, dan perlindungan anak untuk pelajar SD, SMP, dan SMA. Membangun generasi yang cerdas, berdaya, dan terlindungi.',
   // Every page can be installed as the one SAVORA app; it opens at /app.
   manifest: '/manifest/savora',
   applicationName: 'SAVORA',

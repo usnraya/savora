@@ -31,7 +31,7 @@ export function AppDownload() {
           );
         })}
       </ul>
-      <p className={styles.noteBox}>Satu aplikasi untuk semua jenjang; isinya menyesuaikan kelasmu. Tombol pasang menambahkan ikon SAVORA ke layar HP, bukan unduhan dari App Store atau Google Play. Akun dibuat oleh sekolah, jadi memilih jenjang di sini tidak memberi akses.</p>
+      <p className={styles.noteBox}>Satu aplikasi untuk semua jenjang; isinya menyesuaikan kelasmu. Tombol pasang menambahkan ikon SAVORA ke layar HP, bukan unduhan dari App Store atau Google Play. Satu akun dipakai dari SD sampai SMA: daftar sendiri dengan Google, atau pakai akun dari sekolah.</p>
     </section>
   );
 }

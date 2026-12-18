@@ -22,7 +22,7 @@ export function WorkspaceShell({ role, children }: { role: WorkspaceRole; childr
       <div className={styles.body}>
         <header className={styles.header}><span>Ruang akun <span aria-hidden="true">/</span> <strong>{roles[role].label}</strong></span><span className={styles.badge}>Prototipe</span></header>
         <main id="konten" tabIndex={-1} className={styles.main}>{children}</main>
-        <footer className={styles.footer}>SAVORA (A Safer Generation) · Prototipe pendidikan dan perlindungan anak</footer>
+        <footer className={styles.footer}>SAVORA · Safe to Learn. Brave to Speak. Ready to Rise.</footer>
       </div>
     </div>
   );

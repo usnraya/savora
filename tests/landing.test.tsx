@@ -28,9 +28,11 @@ describe('landing SAVORA', () => {
   });
 
   it('memuat judul, tagline, dan bagian penting tanpa terasa padat', () => {
-    expect(html).toContain('Kamu boleh belajar.');
-    expect(html).toContain('Kamu boleh bertumbuh.');
-    for (const text of ['RUANG AMAN UNTUK BERTUMBUH', 'Kenali ruangmu', 'Lihat perjalanan', 'Ada ruang untuk setiap perjalanan.', 'Kamu boleh bercerita.', 'Dari kepedulian menjadi tindakan.', 'Kalau hari ini terasa berat', 'Kamu tidak perlu menjalani semuanya sendirian.', 'Mulai dari jenjangmu.']) {
+    expect(html).toContain('Aman untuk belajar.');
+    expect(html).toContain('Berani bersuara.');
+    expect(html).toContain('Siap meraih masa depan.');
+    expect(html).toContain('SDG 3 — Good Health and Well-being');
+    for (const text of ['SAFE TO LEARN. BRAVE TO SPEAK. READY TO RISE.', 'Kenali ruangmu', 'Lihat perjalanan', 'Ada ruang untuk setiap perjalanan.', 'Kamu boleh bercerita.', 'Dari kepedulian menjadi tindakan.', 'Kalau hari ini terasa berat', 'Kamu tidak perlu menjalani semuanya sendirian.', 'Mulai dari jenjangmu.']) {
       expect(html).toContain(text);
     }
   });

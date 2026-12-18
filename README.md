@@ -1,52 +1,77 @@
 # SAVORA
 
-Aplikasi web untuk belajar dan perlindungan anak di sekolah. Pelajar SD, SMP, dan SMA belajar dan bisa melapor dengan aman. Sekolah menangani laporan itu, lalu merujuknya ke Pusat Perlindungan milik pemerintah daerah bila perlu. Semua pihak melihat status dan riwayat kasus yang sama.
+**Safe to Learn. Brave to Speak. Ready to Rise.**
+Membangun Generasi Indonesia yang Cerdas, Berdaya, dan Terlindungi.
 
-**Aplikasi:** https://savora-id.vercel.app
-**Lomba:** Web Application Techcomfest 2027, Sub-Tema 1: Smart Governance & Public Service (SDG 16: Peace, Justice, and Strong Institutions)
+SAVORA adalah *Integrated Student Digital Wellbeing Ecosystem*: satu platform yang menyatukan belajar, pengembangan diri, kesejahteraan digital, komunitas yang dimoderasi, dan perlindungan anak untuk pelajar SD, SMP, dan SMA. Sekolah dan lembaga perlindungan anak ikut terhubung di platform yang sama.
 
-> Ini prototipe. Seluruh akun, sekolah, lembaga, dan kasus di dalamnya fiktif. Jangan masukkan data pribadi atau laporan sungguhan. SAVORA bukan layanan darurat.
+| | |
+|---|---|
+| Aplikasi | https://savora-id.vercel.app |
+| Lomba | Web Application Techcomfest 2027 |
+| Sub-tema | Sub-Tema 3: Smart Lifestyle & Digital Wellbeing |
+| SDG utama | SDG 3: Good Health and Well-being |
+| SDG pendukung | SDG 4: Quality Education, SDG 16: Peace, Justice and Strong Institutions |
+| Konsep | One App, One Account, Multiple Experiences |
+| Maskot | Asha |
+
+> Ini prototipe. Seluruh akun, sekolah, lembaga, dan kasus di dalamnya fiktif. Jangan masukkan data pribadi atau laporan sungguhan. SAVORA bukan layanan darurat dan tidak berafiliasi dengan lembaga resmi mana pun.
 
 ## Cara mengakses
 
-SAVORA terdiri dari tiga bagian dalam satu aplikasi web:
+SAVORA dibuka lewat satu alamat web, dengan pintu masuk berbeda untuk tiap jenis pengguna:
 
 | Bagian | Untuk siapa | Alamat |
 |---|---|---|
 | Website umum | Siapa saja: kenal SAVORA, panduan bantuan, contoh latihan | https://savora-id.vercel.app/beranda |
-| Aplikasi pelajar | Pelajar SD, SMP, SMA | https://savora-id.vercel.app/masuk |
-| Portal sekolah | Guru BK, admin sekolah | https://savora-id.vercel.app/portal → `/sekolah/dashboard` |
-| Portal pemerintah | Petugas dan supervisor Pusat Perlindungan | https://savora-id.vercel.app/portal → `/pemerintah/dashboard` |
+| Aplikasi pelajar (Play, Connect, Rise) | Pelajar SD, SMP, SMA | https://savora-id.vercel.app/masuk |
+| Portal sekolah (SAVORA School) | Guru BK, admin sekolah | https://savora-id.vercel.app/portal → `/sekolah/dashboard` |
+| Portal pemerintah (SAVORA Protect) | Petugas dan supervisor Pusat Perlindungan | https://savora-id.vercel.app/portal → `/pemerintah/dashboard` |
 
-Sekolah dan pemerintah masuk lewat pintu yang sama (`/portal`). Setelah masuk, sistem membuka portal sesuai penugasan akun tersebut di database. Akun staf wajib memakai MFA, jadi alur kedua portal ini diperlihatkan lengkap di video demo.
+Pelajar bisa mendaftar sendiri dengan akun Google di `/daftar`, atau memakai akun dari sekolah lewat kode aktivasi. Sekolah dan pemerintah masuk lewat pintu yang sama (`/portal`). Setelah masuk, sistem membuka portal sesuai penugasan akun tersebut di database. Akun staf wajib memakai MFA, jadi alur kedua portal ini diperlihatkan lengkap di video demo.
 
-## Masalah
+## Latar belakang
 
-Kasus perundungan dan kekerasan pada anak sering tidak sampai ke pihak yang bisa menanganinya. Anak takut melapor. Laporan ke sekolah dicatat di kertas atau di chat pribadi guru BK. Ketika sekolah perlu melibatkan lembaga pemerintah, prosesnya lewat surat atau telepon, sehingga tidak ada yang tahu kasus itu sudah sampai di mana dan siapa yang sedang menanganinya.
+Teknologi mengubah cara anak belajar dan bergaul, tetapi juga membawa tantangan baru: tekanan akademik, perundungan dan perundungan siber, interaksi digital yang tidak sehat, sulit menemukan tempat bercerita, dan bingung menentukan masa depan.
 
-## Solusi
+Selama ini platform belajar, dukungan emosional, dan sistem perlindungan anak berjalan sendiri-sendiri. Anak harus berpindah-pindah tempat, dan sering tidak tahu harus ke mana ketika butuh bantuan. Di sisi lain, laporan yang sampai ke sekolah sering dicatat di kertas atau chat pribadi. Ketika lembaga pemerintah perlu dilibatkan, tidak ada yang tahu kasusnya sudah sampai di mana.
 
-SAVORA menyatukan alur itu di satu tempat:
+## Filosofi: Safe, Voice, Rise
 
-1. **Pelajar** membuat laporan dari aplikasinya. Pelapor tidak tampil ke publik, dan pelapor bisa memantau status laporannya sendiri.
-2. **Sekolah** (guru BK atau admin) menerima kasus, menilai risiko, mencatat tindak lanjut, dan bila perlu merujuk kasus ke Pusat Perlindungan.
-3. **Pemerintah** (Pusat Perlindungan) menerima rujukan. Supervisor menugaskan petugas. Petugas memperbarui status, menilai risiko, meminta informasi dari pelapor, dan menulis catatan.
-4. Sekolah dan pemerintah melihat **riwayat koordinasi** yang sama, berisi siapa yang mengubah apa dan kapan. Ini yang membuat penanganan transparan dan bisa dipertanggungjawabkan.
+- **Safe: aman untuk bertumbuh.** Edukasi keamanan diri dan digital, komunitas yang dimoderasi, dan privasi sejak rancangan.
+- **Voice: berani bersuara.** Safe Space untuk bercerita dan jalur pelaporan rahasia yang menjaga identitas pelapor.
+- **Rise: bangkit dan meraih masa depan.** Belajar interaktif, latihan soal, XP dan peringkat, eksplorasi minat, dan rencana kampus serta karier.
 
-Hak akses ditentukan oleh penugasan di database, bukan oleh pilihan peran di layar. Petugas hanya melihat rujukan yang ditugaskan kepadanya.
+Keberhasilan SAVORA tidak diukur dari lamanya anak berada di aplikasi, tetapi dari seberapa banyak ia terbantu untuk belajar, berkembang, dan menemukan dukungan.
 
-## Fitur
+## Satu ekosistem, lima pengalaman
 
-| Pengguna | Fitur |
-|---|---|
-| Pelajar SD | Materi per kelas (1–6), kuis, permainan "aman atau tidak", XP dan prestasi, bantuan dengan bahasa sederhana, lapor |
-| Pelajar SMP | Belajar per mapel, latihan, progres dan peringkat, komunitas belajar, Safe Space (cerita dimoderasi), lapor, orang tepercaya |
-| Pelajar SMA | Belajar, eksplorasi minat dan rencana karier, komunitas, Safe Space, lapor |
-| Sekolah | Beranda, laporan kasus (status, risiko, catatan, rujukan), siswa & akun (impor `.xlsx`, kode aktivasi, kartu QR SD), program dan tugas BK, tim & pengaturan |
-| Pemerintah | Beranda, rujukan dari sekolah, detail rujukan dengan riwayat koordinasi, triase dan penugasan petugas (supervisor) |
-| Moderator | Antrean cerita Safe Space tanpa identitas penulis |
+| Pengalaman | Untuk | Yang sudah tersedia di prototipe |
+|---|---|---|
+| **SAVORA Play**: *Learn, Play, and Explore* | SD kelas 1–6 | Materi dan kuis per kelas, permainan edukatif (Aman atau Tidak, Kuis Kilat), XP dan prestasi, edukasi keamanan diri dan anti-perundungan, bantuan dengan bahasa sederhana, lapor, ditemani Asha |
+| **SAVORA Connect**: *Connect, Discover, and Grow* | SMP kelas 7–9 | Materi dan latihan per mapel, XP dan peringkat, progres belajar, komunitas belajar yang dimoderasi, Safe Space, lapor, orang tepercaya |
+| **SAVORA Rise**: *Achieve, Lead, and Shape Your Future* | SMA kelas 10–12 | Materi dan latihan SMA, refleksi minat, jelajah jurusan dan karier, rencana masa depan (kampus dan beasiswa), komunitas, Safe Space, lapor |
+| **SAVORA School**: *Educate, Support, and Protect* | Guru BK dan admin sekolah | Laporan kasus (status, risiko, catatan), rujukan ke Pusat Perlindungan, riwayat koordinasi, akun siswa (impor `.xlsx`, kode aktivasi, kartu QR SD), program, tugas, dan layanan BK, tim dan pengaturan |
+| **SAVORA Protect**: *Respond, Coordinate, and Safeguard* | Pusat Perlindungan anak | Rujukan dari sekolah, triase dan penugasan petugas (supervisor), status, penilaian risiko, catatan internal, permintaan informasi kepada pelapor, riwayat koordinasi |
 
-Fitur lain: masuk dengan Google atau nama pengguna, PIN untuk SD di perangkat terdaftar, MFA (TOTP) wajib untuk staf, notifikasi Kabar, dan aplikasi yang bisa dipasang (PWA).
+Selain itu ada moderator yang meninjau cerita Safe Space tanpa melihat identitas penulis.
+
+**Masih dalam rencana:** SAVORA League dan Academic League (kompetisi akademik opsional), serta analisis tren agregat untuk lembaga perlindungan anak.
+
+## Alur perlindungan anak
+
+1. **Pelajar** membuat laporan dari aplikasinya. Pelapor tidak tampil ke publik dan bisa memantau status laporannya sendiri.
+2. **Sekolah** menerima kasus, menilai risiko, mencatat tindak lanjut, dan bila perlu merujuk kasus ke Pusat Perlindungan. Jika sekolah sendiri terlibat, laporan bisa diarahkan ke peninjau independen.
+3. **Pemerintah** menerima rujukan. Supervisor menugaskan petugas. Petugas memperbarui status, menilai risiko, meminta informasi dari pelapor, dan menulis catatan.
+4. Sekolah dan pemerintah melihat **riwayat koordinasi** yang sama: siapa mengubah apa dan kapan. Pelapor hanya melihat status dan pesan yang ditujukan kepadanya.
+
+## Keunggulan
+
+- **One App, One Account, Multiple Experiences.** Satu akun dari SD sampai SMA. Tampilan, bahasa, materi, dan fitur menyesuaikan jenjang, dan akun tetap sama saat naik kelas atau pindah jenjang.
+- **Age-adaptive.** SD, SMP, dan SMA punya tampilan dan bahasa masing-masing. Safe Space hanya untuk SMP dan SMA.
+- **Pencegahan sekaligus penanganan.** Edukasi untuk mencegah masalah, dan jalur lapor sampai rujukan ketika masalah terjadi.
+- **Akses inklusif.** Kode sekolah tidak wajib. Pelajar tetap bisa belajar dan mencari bantuan meskipun sekolahnya belum terhubung.
+- **Privacy by design.** Hak akses ditentukan oleh penugasan di database, bukan oleh pilihan peran di layar. Tabel sensitif tidak bisa diakses langsung dari browser. Moderator tidak melihat identitas penulis, dan pelapor tidak melihat catatan internal.
 
 ## Teknologi
 
