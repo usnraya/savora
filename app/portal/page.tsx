@@ -18,7 +18,10 @@ const portalErrors: Record<string, string> = {
 export default async function PortalPage({ searchParams }: { searchParams: Promise<{ galat?: string; keluar?: string }> }) {
   const { galat, keluar } = await searchParams;
   const session = await readSession();
-  if (session.signedIn && keluar !== '1') redirect(session.destination);
+  // Staff go straight to their workspace. A student session stays on this page instead of being sent
+  // back to the App, so a teacher sharing the device can sign out and use the Portal.
+  const staff = session.signedIn && session.roles.some((role) => role === 'school' || role === 'government');
+  if (staff && keluar !== '1') redirect(session.destination);
   const message = galat ? portalErrors[galat] ?? portalErrors.masuk : null;
-  return <PortalEntry message={message} notice={keluar === '1' ? 'Kamu sudah keluar dari Portal.' : null} />;
+  return <PortalEntry message={message} notice={keluar === '1' ? 'Kamu sudah keluar.' : null} studentSignedIn={session.signedIn && !staff} />;
 }

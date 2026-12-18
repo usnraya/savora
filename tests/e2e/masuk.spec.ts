@@ -228,6 +228,20 @@ test('SAVORA Portal: pintu terpisah untuk institusi, tanpa Google atau kartu', a
   await expect(page.getByRole('alert').filter({ hasText: 'email' })).toBeVisible();
 });
 
+test('Portal dari situs saat masih masuk sebagai pelajar: tetap di Portal dan bisa keluar dulu', async ({ page }) => {
+  const email = process.env.DEMO_SISWA_SMA_EMAIL;
+  test.skip(!email, 'Akun demo belum disiapkan (.env.demo.local).');
+  await signIn(page, 'sd', email ?? '', process.env.DEMO_SISWA_SMA_PASSWORD ?? '');
+  await page.waitForURL(/\/sma\/app/, { timeout: 30_000 });
+  await page.goto('/beranda');
+  await page.getByRole('navigation', { name: 'Navigasi utama' }).locator('..').getByRole('link', { name: 'Portal institusi' }).click();
+  await expect(page).toHaveURL('/portal');
+  await expect(page.getByText(/sedang masuk dengan akun pelajar/)).toBeVisible();
+  await page.getByRole('button', { name: 'Keluar dari akun pelajar' }).click();
+  await expect(page).toHaveURL('/portal?keluar=1', { timeout: 30_000 });
+  await expect(page.getByLabel('Email')).toBeVisible();
+});
+
 test('alamat utama langsung membuka Aplikasi; situs ada di /beranda', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL('/app');

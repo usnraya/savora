@@ -113,10 +113,11 @@ export async function login(formData: FormData) {
   redirect(destination);
 }
 
-export async function logout() {
+export async function logout(form?: FormData) {
   let success = false;
-  // Leave through the same door: staff back to the Portal, students back to the App.
-  let door = "/app";
+  // Leave through the same door: staff back to the Portal, students back to the App
+  // (or to the Portal when they signed out from the Portal page).
+  let door = form instanceof FormData && form.get("ke") === "portal" ? "/portal" : "/app";
   (await cookies()).set(classroomExpiryCookie, "", { path: "/", maxAge: 0 });
   try {
     const supabase = await createSupabaseClient();

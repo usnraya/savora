@@ -60,6 +60,13 @@ describe("auth actions", () => {
     expect(signOut).toHaveBeenCalledWith({ scope: "local" });
     await expect(logout()).rejects.toThrow("redirect:/app?galat=keluar");
   });
+
+  it("returns a student who signs out from the Portal page to the Portal", async () => {
+    signOut.mockResolvedValueOnce({ error: null });
+    const leave = new FormData();
+    leave.set("ke", "portal");
+    await expect(logout(leave)).rejects.toThrow("redirect:/portal?keluar=1");
+  });
 });
 
 describe("username login", () => {

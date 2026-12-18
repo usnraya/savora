@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Building2, KeyRound, Landmark, School, ShieldCheck } from 'lucide-react';
-import { login } from '@/app/login/actions';
+import { login, logout } from '@/app/login/actions';
 import { Mark } from '@/components/landing/brand';
 import { PasswordField } from '@/components/auth/password-field';
 import auth from '@/components/auth/auth.module.css';
@@ -14,7 +14,7 @@ const audiences = [
 
 // SAVORA Portal entry: desktop-first sign-in for schools, government and independent reviewers.
 // Showing this page grants nothing; roles come only from trusted assignments checked on the server.
-export function PortalEntry({ message, notice }: { message: string | null; notice: string | null }) {
+export function PortalEntry({ message, notice, studentSignedIn = false }: { message: string | null; notice: string | null; studentSignedIn?: boolean }) {
   return (
     <div className={styles.page}>
       <aside className={styles.brandPanel}>
@@ -40,6 +40,16 @@ export function PortalEntry({ message, notice }: { message: string | null; notic
           <p className={styles.lede}>Untuk guru, staf sekolah, petugas pemerintah, dan peninjau. Pakai email dan kata sandi akun institusimu.</p>
           {message && <p className={auth.error} role="alert">{message}</p>}
           {notice && !message && <p className={auth.success} role="status">{notice}</p>}
+          {studentSignedIn ? (
+            <div className={auth.form}>
+              <p className={auth.success} role="status">Perangkat ini sedang masuk dengan akun pelajar. Keluar dulu, lalu masuk dengan akun institusi.</p>
+              <form action={logout}>
+                <input type="hidden" name="ke" value="portal" />
+                <button type="submit" className={auth.primary}>Keluar dari akun pelajar</button>
+              </form>
+              <Link href="/app" className={styles.backLink}>Kembali ke aplikasi pelajar</Link>
+            </div>
+          ) : (
           <form action={login} className={auth.form}>
             <input type="hidden" name="untuk" value="staf" />
             <div className={auth.field}>
@@ -50,6 +60,7 @@ export function PortalEntry({ message, notice }: { message: string | null; notic
             <PasswordField id="secret" name="secret" label="Kata sandi" iconOnly />
             <button type="submit" className={auth.primary}>Masuk</button>
           </form>
+          )}
 
           <ul className={styles.actions} aria-label="Akses institusi lain">
             <li><Link href="/gabung-staf"><KeyRound size={18} aria-hidden="true" /> <span><strong>Punya kode staf?</strong><small>Gabung ke sekolah yang sudah terdaftar</small></span></Link></li>

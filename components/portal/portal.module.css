@@ -44,3 +44,4 @@
   .formPanel { place-items: start center; padding: 28px 20px 40px; }
   .title { font-size: 26px; }
 }
+.backLink { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: #1e5be0; font-size: 14px; font-weight: 700; }
