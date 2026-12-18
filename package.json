@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:race": "node scripts/test-activation-race.mjs"
+    "test:race": "node scripts/test-activation-race.mjs",
+    "demo:kode": "node scripts/demo-kode.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "^5.3.1",

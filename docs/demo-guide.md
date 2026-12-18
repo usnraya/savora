@@ -29,3 +29,15 @@ Aplikasi: https://savora-id.vercel.app. Semua akun dan kasus di proyek demo fikt
 5. Buka kasus yang sama dari akun sekolah. Perubahan dari pemerintah muncul di bagian **Riwayat koordinasi**.
 
 Kata sandi akun demo tidak disimpan di repositori.
+
+### Kode verifikasi dua langkah
+
+Akun staf sekolah wajib memakai kode 6 angka dari aplikasi autentikator. Untuk akun demo Guru BK, kodenya bisa dibuat dari kunci di `.env.demo.local`:
+
+```bash
+npm run demo:kode
+```
+
+Kode berganti setiap 30 detik. Cara lain: masukkan kunci `DEMO_GURU_BK_TOTP_SECRET` ke Google Authenticator lewat **Masukkan kunci penyiapan** (jenis berbasis waktu).
+
+Akun staf lain yang belum punya autentikator diminta memindai kode QR saat pertama membuka data yang dilindungi, misalnya supervisor saat membuka **Verifikasi sekolah**.
