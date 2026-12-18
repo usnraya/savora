@@ -81,7 +81,7 @@ export default async function VerifySchoolsPage({ searchParams }: { searchParams
           ))}
         </ul>
       )}
-      <div className={styles.links}><p><Link href="/portal">Kembali</Link></p></div>
+      <div className={styles.links}><p><Link href="/portal">Kembali ke dashboard</Link></p></div>
     </AuthLayout>
   );
 }

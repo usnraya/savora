@@ -7,9 +7,10 @@ const referral = (over: Record<string, unknown>) => ({
   case_reference: 'ASG-DEMO-000001', category: 'bullying', needs_immediate_help: false, contact_preference: 'aplikasi_saja',
   status: 'in_progress', risk_level: 'medium', description: 'Laporan fiktif.', reason: 'Alasan rujukan fiktif.', referred_at: '2026-12-01T03:00:00Z', ...over,
 });
-const state = vi.hoisted(() => ({ mine: [] as unknown[], supervisor: false }));
+const state = vi.hoisted(() => ({ mine: [] as unknown[], supervisor: false, verifier: false }));
 const query = vi.hoisted(() => vi.fn(async (_client: unknown, fn: string) => {
   if (fn === 'gov_referrals') return { ok: true, data: state.mine };
+  if (fn === 'am_i_verifier') return { ok: true, data: state.verifier };
   if (fn === 'gov_unassigned_referrals') return state.supervisor ? { ok: true, data: [] } : { ok: false, reason: 'tolak' };
   return { ok: false, reason: 'gagal' };
 }));
@@ -50,6 +51,14 @@ describe('SAVORA Protect interface', () => {
     expect(html.indexOf('000004')).toBeLessThan(html.indexOf('000003'));
     expect(html).not.toContain('000002');
     expect(html).not.toContain('Menunggu penugasan');
+    expect(html).not.toContain('/verifikasi-sekolah');
+  });
+
+  it('dashboard shows the school verification entry only to platform verifiers', async () => {
+    state.mine = [];
+    state.verifier = true;
+    expect(renderToStaticMarkup(await ProtectDashboard())).toContain('href="/verifikasi-sekolah"');
+    state.verifier = false;
   });
 
   it('list sorts urgent first, filters by tab and links to the detail page', async () => {

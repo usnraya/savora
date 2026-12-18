@@ -64,6 +64,16 @@ export default async function RegisterSchoolPage({ searchParams }: { searchParam
               </li>
             ))}
           </ul>
+          {registrations.some((r) => r.status === 'pending') && (
+            <ol className={styles.steps} aria-label="Langkah berikutnya">
+              <li>Tim verifikasi SAVORA memeriksa pendaftaranmu. Di prototipe ini, perannya dijalankan akun demo verifikator.</li>
+              <li>Setelah disetujui, statusnya berubah menjadi terverifikasi dan tombol <strong>Buka</strong> muncul di sini.</li>
+              <li>Kamu menjadi admin sekolah itu: buat akun siswa, lalu bagikan kode staf ke guru lain.</li>
+            </ol>
+          )}
+          {registrations.some((r) => r.status === 'verified') && (
+            <p className={styles.hint}><Link href="/sekolah/dashboard" className={styles.inlineLink}>Ke dashboard sekolah</Link></p>
+          )}
         </>
       )}
 

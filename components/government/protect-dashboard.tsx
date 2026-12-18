@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { AlertTriangle, ArrowRight, Inbox, ShieldCheck, UserCheck } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Inbox, School, ShieldCheck, UserCheck } from 'lucide-react';
+import { authedClient, call } from '@/lib/protection/rpc';
 import { caseStatuses, formatDate, label, reportCategories, riskLevels, caseCode } from '@/lib/protection/labels';
 import { byPriority, govData, needsAttention } from './protect-data';
 import styles from './government.module.css';
@@ -7,7 +8,11 @@ import styles from './government.module.css';
 // Today's work only: referrals from schools assigned to this officer, and (for supervisors) the
 // referrals still waiting for an officer. Counts are this account's scope, never a regional statistic.
 export async function ProtectDashboard() {
-  const { mine, mineError, triage } = await govData();
+  const [{ mine, mineError, triage }, verifier] = await Promise.all([
+    govData(),
+    // Only accounts on the platform verifier list see the school verification entry; the page re-checks.
+    authedClient(false).then((client) => call<boolean>(client, 'am_i_verifier')).then((r) => r.ok && r.data === true, () => false),
+  ]);
   const open = (mine ?? []).filter((r) => r.status !== 'closed');
   const attention = byPriority((mine ?? []).filter(needsAttention)).slice(0, 6);
   const tiles = [
@@ -51,6 +56,12 @@ export async function ProtectDashboard() {
           <section className={`${styles.panel} ${styles.span12}`} aria-labelledby="menunggu">
             <div className={styles.panelHead}><h2 id="menunggu">Menunggu penugasan</h2><Link className={styles.link} href="/pemerintah/triase">Buka triase <ArrowRight size={15} aria-hidden="true" /></Link></div>
             <p className={styles.panelNote}>{triage.length} rujukan dari sekolah belum punya petugas. Tugaskan agar sekolah tahu kasusnya sedang ditangani.</p>
+          </section>
+        )}
+        {verifier && (
+          <section className={`${styles.panel} ${styles.span12}`} aria-labelledby="verifikasi">
+            <div className={styles.panelHead}><h2 id="verifikasi"><School size={18} aria-hidden="true" style={{ display: 'inline', verticalAlign: -3 }} /> Verifikasi sekolah</h2><Link className={styles.link} href="/verifikasi-sekolah">Periksa pendaftaran <ArrowRight size={15} aria-hidden="true" /></Link></div>
+            <p className={styles.panelNote}>Akunmu terdaftar sebagai verifikator. Sekolah yang baru mendaftar hanya bisa menyiapkan akun siswa setelah pendaftarannya kamu setujui.</p>
           </section>
         )}
       </div>
