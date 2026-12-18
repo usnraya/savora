@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { StudentTitle } from '@/components/student-app/student-ui';
+import { StudentNotice, StudentTitle } from '@/components/student-app/student-ui';
 import styles from '@/components/student-app/teen.module.css';
 import { areas, fields } from '@/lib/growth/content';
 import { topAreas } from '@/lib/growth/interest';
@@ -16,7 +16,7 @@ export default async function Browse() {
   return (
     <>
       <StudentTitle title="Jelajah jurusan dan karier" back="/sma/app/eksplorasi" subtitle="Gambaran umum, bukan daftar kampus atau lowongan." />
-      {!profile && <p className={styles.sub} style={{ marginTop: 12, fontSize: 13 }}>Isi <Link href="/sma/app/eksplorasi/minat" style={{ color: 'var(--accent)', fontWeight: 700 }}>Minat dan kekuatan</Link> dulu agar bidang yang cocok untukmu ditandai.</p>}
+      {!profile && <StudentNotice>Isi <Link href="/sma/app/eksplorasi/minat">Minat dan kekuatan</Link> dulu agar bidang yang cocok untukmu ditandai.</StudentNotice>}
       <ul className={styles.list} style={{ marginTop: 14 }}>
         {sorted.map((field) => (
           <li key={field.key}>
@@ -32,7 +32,7 @@ export default async function Browse() {
           </li>
         ))}
       </ul>
-      <p className={styles.sub} style={{ marginTop: 14 }}>Syarat masuk, nama program, dan peluang kerja berbeda-beda. Selalu cek sumber resmi kampus dan penyelenggara.</p>
+      <StudentNotice>Syarat masuk, nama program, dan peluang kerja berbeda-beda. Selalu cek sumber resmi kampus dan penyelenggara.</StudentNotice>
     </>
   );
 }

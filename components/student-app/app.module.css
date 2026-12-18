@@ -1020,3 +1020,21 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .studentStage[data-level='sd'] :is(.helpMain p, .helpSteps span:last-child, .helpTips p, .repDanger, .muted) { font-size: 13px; font-weight: 500; }
 .studentStage[data-level='sd'] .helpStepNo { font-size: 17px; }
 .studentStage[data-level='sd'] .badge strong { font-size: 13px; }
+
+/* ---------- One look for SD, SMP and SMA: notices, card lists ---------- */
+/* Every notice shows an icon (info, or a warning for safety notes), also when a page passes only text. */
+.stage { --icon-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+  --icon-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E"); }
+.studentStage .notice, .studentStage .studentNotice:not(:has(> svg)) { position: relative; display: block; padding-left: 42px; }
+.studentStage .notice::before, .studentStage .studentNotice:not(:has(> svg))::before { content: ''; position: absolute; left: 15px; top: 16px; width: 18px; height: 18px; background: var(--accent, #1e5be0); -webkit-mask: var(--icon-info) center / contain no-repeat; mask: var(--icon-info) center / contain no-repeat; }
+.studentStage .notice.safety { border: 1px solid #f0d59a; background: #fff8e6; color: #704500; }
+.studentStage .notice.safety::before { background: #b45309; -webkit-mask-image: var(--icon-warn); mask-image: var(--icon-warn); }
+
+/* Card lists: equal heights per row, breathing room under a hero, and four cards as a 2 × 2 grid. */
+.studentList > li { display: grid; }
+.studentList > li > .studentRow { height: 100%; }
+.studentHero + .studentList, .studentHero + ol.studentList { margin-top: 16px; }
+@media (min-width: 900px) {
+  .studentList:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.studentNotice a, .notice a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }

@@ -613,3 +613,22 @@
 
 /* SD grade bands: same components, larger text and targets for younger children */
 .progress .kicker { margin: 0 0 4px; color: rgb(255 255 255 / .8); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+
+/* Every safety note carries a warning icon, even when the page only passes text. */
+.safety:not(:has(> svg))::before { content: ''; flex: none; width: 18px; height: 18px; margin-top: 1px; background: #b45309; -webkit-mask: var(--icon-warn) center / contain no-repeat; mask: var(--icon-warn) center / contain no-repeat; }
+.safety { --icon-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E"); border: 1px solid #f0d59a; }
+
+/* Checklists: a calm check mark per item instead of bare lines. */
+.checklist { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.checklist li { position: relative; padding-left: 30px; color: #2b3d55; font-size: 14px; line-height: 1.55; }
+.checklist li::before { content: ''; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft, #eaf2fd); }
+.checklist li::after { content: ''; position: absolute; left: 6px; top: 5px; width: 5px; height: 9px; border: solid var(--accent, #1e5be0); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* Lesson lists (SD, SMP, SMA Belajar): two even columns on wide screens, and a lone last card spans
+   the full row so no grid is left with an empty hole. */
+@media (min-width: 900px) {
+  .grid.lessonGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 561px) {
+  .grid.lessonGrid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
