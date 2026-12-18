@@ -74,7 +74,7 @@ if (phase === "a") {
 
 if (phase === "b" || phase === "c") {
   assert.ok(existsSync(stateFile), "jalankan fase a dulu");
-  const { caseId, reportId, reference } = JSON.parse(readFileSync(stateFile, "utf8"));
+  const { caseId, reportId } = JSON.parse(readFileSync(stateFile, "utf8"));
   const smp = await as("SISWA_SMP"), bk = await as("GURU_BK"), sup = await as("PEMERINTAH_SUPERVISOR"), off = await as("PEMERINTAH_PETUGAS");
   const mod = await as("MODERATOR"), ind = await as("INDEPENDEN"), sd = await as("SISWA_SD");
 

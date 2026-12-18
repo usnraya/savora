@@ -170,3 +170,28 @@ export async function revokeCard(form: FormData) {
   const school = text(form, 'sekolah');
   done(await call('admin_revoke_card', { p_school: school, p_account: text(form, 'akun') }), 'kartu-dicabut', school);
 }
+
+// ---------------------------------------------------------------------------------------------
+// Add one student (same database check as the import, for a single row)
+// ---------------------------------------------------------------------------------------------
+export type AddState = { kind: 'idle' } | { kind: 'error'; message: string } | { kind: 'done'; name: string; status: string };
+
+export async function addStudent(_prev: AddState, form: FormData): Promise<AddState> {
+  const school = text(form, 'sekolah');
+  if (!uuid.test(school)) return { kind: 'error', message: importErrors.forbidden };
+  const row = {
+    kode_siswa: text(form, 'kode').trim(), nama_panggilan: text(form, 'nama').trim(), jenjang: text(form, 'jenjang').trim(),
+    kelas: text(form, 'kelas').trim().toUpperCase(), tahun_ajaran: text(form, 'tahun').trim(), email_sekolah: text(form, 'email').trim(),
+  };
+  if (!row.kode_siswa || !row.nama_panggilan || !row.jenjang || !row.kelas || !row.tahun_ajaran) return { kind: 'error', message: 'Lengkapi kode siswa, nama panggilan, jenjang, kelas, dan tahun ajaran.' };
+  const args = { p_school: school, p_rows: [row], p_consent_done: form.get('persetujuan') === 'ya' };
+  const check = await call('admin_import_students', { ...args, p_commit: false });
+  if (!check.ok) return { kind: 'error', message: importErrors[check.reason ?? ''] ?? 'Siswa belum bisa ditambahkan. Coba lagi.' };
+  const first = (check.rows as { status: string; pesan: string }[] | undefined)?.[0];
+  if (!first || first.status === 'gagal') return { kind: 'error', message: first?.pesan || 'Data siswa belum valid.' };
+  if (first.status === 'tetap') return { kind: 'error', message: 'Siswa dengan kode ini sudah ada dengan data yang sama.' };
+  const saved = await call('admin_import_students', { ...args, p_commit: true });
+  if (!saved.ok) return { kind: 'error', message: importErrors[saved.reason ?? ''] ?? 'Siswa belum bisa ditambahkan. Coba lagi.' };
+  revalidatePath(base);
+  return { kind: 'done', name: row.nama_panggilan, status: first.status };
+}

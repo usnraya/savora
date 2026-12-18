@@ -57,7 +57,7 @@ test('semua aksi simpan portal sekolah sampai ke aplikasi siswa', async ({ brows
     await staff.goto('/sekolah/akun-siswa');
     await expect(studentRow(staff)).toContainText('Belum aktif');
     await expect(studentRow(staff)).toContainText(code);
-    await studentRow(staff).getByRole('button', { name: 'Tarik' }).click();
+    await studentRow(staff).getByRole('button', { name: 'Tarik persetujuan' }).click();
     await ok(staff, 'Persetujuan dicatat');
     await expect(studentRow(staff)).toContainText('Tertunda');
     await studentRow(staff).getByRole('button', { name: 'Catat selesai' }).click();

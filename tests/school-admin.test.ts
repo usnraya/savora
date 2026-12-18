@@ -57,6 +57,23 @@ describe('aksi admin sekolah', async () => {
     expect(m.rpc.mock.calls.at(-1)?.[1]).toMatchObject({ p_commit: true, p_consent_done: true });
   });
 
+  it('tambah satu siswa: cek dulu, lalu simpan satu baris lewat fungsi impor yang sama', async () => {
+    m.rpc.mockResolvedValue({ data: { ok: true, counts: { baru: 1, gagal: 0 }, rows: [{ baris: 1, kode: '0043', status: 'baru', pesan: '' }] }, error: null });
+    const done = await actions.addStudent({ kind: 'idle' }, form({ sekolah: school, kode: '0043', nama: 'Dewi', jenjang: 'sma', kelas: '10a', tahun: '2026/2027', persetujuan: 'ya' }));
+    expect(done).toEqual({ kind: 'done', name: 'Dewi', status: 'baru' });
+    expect(m.rpc.mock.calls.map(([fn, args]) => [fn, args.p_commit])).toEqual([['admin_import_students', false], ['admin_import_students', true]]);
+    expect(m.rpc.mock.calls[1][1]).toMatchObject({ p_consent_done: true, p_rows: [{ kode_siswa: '0043', nama_panggilan: 'Dewi', jenjang: 'sma', kelas: '10A', tahun_ajaran: '2026/2027', email_sekolah: '' }] });
+  });
+
+  it('tambah satu siswa: baris gagal atau data kosong tidak pernah disimpan', async () => {
+    m.rpc.mockResolvedValue({ data: { ok: true, counts: { gagal: 1 }, rows: [{ baris: 1, kode: 'x', status: 'gagal', pesan: 'Kelas tidak valid' }] }, error: null });
+    expect(await actions.addStudent({ kind: 'idle' }, form({ sekolah: school, kode: '1', nama: 'A', jenjang: 'sd', kelas: 'zz', tahun: '2026/2027' }))).toEqual({ kind: 'error', message: 'Kelas tidak valid' });
+    expect(m.rpc.mock.calls.some(([, args]) => args.p_commit === true)).toBe(false);
+    const empty = await actions.addStudent({ kind: 'idle' }, form({ sekolah: school, kode: '', nama: 'A' }));
+    expect(empty.kind).toBe('error');
+    expect(m.rpc).toHaveBeenCalledTimes(1);
+  });
+
   it('sekolah lain ditolak dengan pesan jelas', async () => {
     m.rpc.mockResolvedValue({ data: { ok: false, reason: 'forbidden' }, error: null });
     const result = await actions.previewImport({ kind: 'idle' }, form({ sekolah: school, csv: sampleCsv }));

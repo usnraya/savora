@@ -177,3 +177,44 @@
 .openLink:hover { background: #eaf4ff; }
 .openLink:focus-visible { outline: 3px solid #1e5be0; outline-offset: 2px; }
 .tableTop td { vertical-align: top; }
+
+/* Daftar siswa: add one student, one primary action per row, the rest under "Lainnya". */
+.panelHead h2 .badge { margin-left: 8px; vertical-align: 2px; }
+.addButton { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: #1e5be0; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.addButton:hover { background: #1d4ed8; }
+.addButton:focus-visible, .iconButton:focus-visible, .moreMenu summary:focus-visible, .moreItem:focus-visible { outline: 3px solid #1e5be0; outline-offset: 2px; }
+.addBox { flex-basis: 100%; margin-top: 4px; padding: 20px; border: 1px solid #d6e3f5; border-radius: 14px; background: #f7faff; }
+.addHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.addHead h3 { margin: 0; font-size: 16px; }
+.iconButton { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #d3deec; border-radius: 9px; background: #fff; color: #475569; cursor: pointer; }
+.addGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px; margin-top: 14px; }
+.addGrid > label { display: grid; gap: 6px; color: #334155; font-size: 13px; font-weight: 700; }
+.addGrid > label small { color: #64748b; font-weight: 500; }
+.addConsent { grid-column: 1 / -1; display: flex !important; align-items: center; gap: 8px; font-weight: 500 !important; }
+.addConsent input { width: 18px; height: 18px; accent-color: #1e5be0; }
+.addActions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.addActions small { color: #64748b; font-size: 13px; }
+.addOk { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #b7e2c7; border-radius: 12px; background: #ecfaf1; color: #14532d; font-size: 13px; }
+.studentTable .cellActions { min-width: 0; gap: 6px; }
+.studentTable .cellStack form { margin-top: 2px; }
+.studentTable .miniLink { padding: 0; min-height: 28px; }
+.openCode { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: #64748b; font-size: 12px; }
+.moreCell { width: 1%; white-space: nowrap; text-align: right; }
+.moreMenu { position: relative; display: inline-block; text-align: left; }
+.moreMenu summary { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; border: 1px solid #d3deec; border-radius: 9px; background: #fff; color: #334155; font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; }
+.moreMenu summary::-webkit-details-marker { display: none; }
+.moreMenu[open] summary { background: #eef4fc; }
+.moreBody { position: static; margin-top: 6px; display: grid; gap: 4px; width: 290px; padding: 8px; border: 1px solid #d3deec; border-radius: 12px; background: #fff; box-shadow: 0 16px 34px -18px rgb(15 35 66 / .4); white-space: normal; }
+.moreItem { width: 100%; min-height: 38px; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: #1e5be0; font: inherit; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; }
+.moreItem:hover { background: #eef4fc; }
+.moreEnd { display: grid; gap: 8px; margin-top: 4px; padding: 10px; border-top: 1px solid #e2e8f0; font-size: 12px; }
+.moreEnd strong { color: #a82222; font-size: 13px; }
+.moreEnd label { display: grid; gap: 4px; }
+.moreEnd .checkRow { display: flex; gap: 8px; align-items: flex-start; }
+@media (max-width: 900px) { .addGrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .addGrid { grid-template-columns: 1fr; } }
+/* Wide screens: the table fits, so "Lainnya" floats over the rows instead of stretching one. */
+@media (min-width: 1100px) {
+  .studentWrap { overflow: visible; }
+  .moreBody { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; margin-top: 0; }
+}
