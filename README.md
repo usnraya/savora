@@ -12,6 +12,7 @@
 | Repository | https://github.com/usnraya/savora (monorepo: frontend, backend, database) |
 | Video demo | _tautan Google Drive diisi saat pengumpulan_ |
 | Lomba | Web Application, Techcomfest 2027 |
+| Tim | Ketua: **Ni Putu Rahayu Widiasih** · Anggota: **Darrell Yuva Alghany** |
 | Sub-tema | **Sub-Tema 3: Smart Lifestyle & Digital Wellbeing** |
 | SDG | SDG 3 (utama), SDG 16 (pendukung) |
 | Konsep | One App, One Account, Multiple Experiences |
