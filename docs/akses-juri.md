@@ -2,6 +2,10 @@
 
 Semua data di SAVORA fiktif. Akun demo, kata sandi, dan kunci verifikasi **tidak** disimpan di GitHub karena repository publik. Akun demo ada di **catatan formulir pengumpulan Techcomfest**.
 
+**Cara paling mudah:** buka **link juri** di berkas akses (folder Google Drive pengumpulan). Halaman itu berisi tombol *Masuk sebagai Siswa SD / SMP / SMA / Web sekolah / Web pemerintah*. Satu klik langsung masuk, tanpa kata sandi dan tanpa kode verifikasi. Link berisi token rahasia; tanpa token halaman itu tidak ada.
+
+Cara manual (cadangan):
+
 | Web | Tautan | Cara masuk |
 |---|---|---|
 | Aplikasi pelajar | https://savora-id.vercel.app/masuk | Akun demo SD, SMP, atau SMA. Cara lain: daftar sendiri dengan Google di `/daftar` (SMP/SMA) |

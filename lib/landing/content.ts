@@ -22,7 +22,6 @@ export type Experience = {
 };
 
 const ok = (text: string): Feature => ({ text, status: "tersedia" });
-const planned = (text: string): Feature => ({ text, status: "rencana" });
 
 export const experiences: Experience[] = [
   {
