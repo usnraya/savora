@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { signIn } from './helpers/sign-in';
+import { verifyStaffMfa } from './helpers/totp';
 
 const email = process.env.DEMO_GURU_BK_EMAIL;
 test.skip(!email, 'Akun demo belum disiapkan (.env.demo.local).');
@@ -9,23 +10,25 @@ async function masuk(page: Page) {
   await page.waitForURL((url) => !url.pathname.startsWith('/masuk'), { timeout: 30_000 });
 }
 
-test('portal sekolah: menu Akun siswa terbuka dan hanya admin terverifikasi yang mengelola', async ({ page }) => {
+test('portal sekolah: menu Siswa & akun terbuka dan hanya admin terverifikasi yang mengelola', async ({ page }) => {
   await masuk(page);
   await page.goto('/sekolah/dashboard');
-  await page.getByRole('navigation', { name: 'Navigasi sekolah' }).getByRole('link', { name: 'Akun siswa' }).click();
+  await page.getByRole('navigation', { name: 'Navigasi sekolah' }).getByRole('link', { name: 'Siswa & akun' }).click();
   await expect(page).toHaveURL(/\/sekolah\/akun-siswa/, { timeout: 20_000 });
   const heading = page.getByRole('heading', { level: 1 });
   // Since migration 16 staff must finish two-step verification first; no student data before that.
   if (await page.getByText('Verifikasi dua langkah diperlukan').count()) {
     await expect(page.getByRole('table')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Atur atau masukkan kode verifikasi' })).toHaveAttribute('href', /\/keamanan\?kembali=/);
-    return;
+    if (!process.env.DEMO_GURU_BK_TOTP_SECRET) return;
+    await verifyStaffMfa(page, '/sekolah/akun-siswa');
   }
-  await expect(heading).toContainText('Akun siswa');
+  await expect(heading).toContainText('Siswa & akun');
   if (await page.getByText('Akun ini belum ditugaskan sebagai admin sekolah').count()) return;
   await expect(page.getByRole('table')).toBeVisible();
   await page.getByRole('link', { name: 'Impor siswa' }).click();
   await expect(page.getByRole('button', { name: 'Pratinjau' })).toBeDisabled();
+  await page.getByRole('navigation', { name: 'Navigasi sekolah' }).getByRole('link', { name: 'Tim & pengaturan' }).click();
   await page.getByRole('link', { name: 'Kebijakan login' }).click();
   await expect(page.getByRole('heading', { name: 'Cara masuk SMP' })).toBeVisible();
 });

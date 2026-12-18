@@ -98,7 +98,7 @@ export default async function SchoolFeaturesPage({ params, searchParams }: {
 
       <section className={styles.panel} style={{ marginTop: 20 }} aria-labelledby="bk-judul">
         <div className={styles.panelHead}><h2 id="bk-judul">Permintaan BK</h2>{can.bk && <span className={styles.badge}>{(data.bk ?? []).filter((r) => r.status === 'menunggu').length} menunggu</span>}</div>
-        {!can.bk ? <p>Hanya Guru BK yang melihat permintaan konseling. Admin bisa mengundang Guru BK di tab Staf.</p> : (
+        {!can.bk ? <p>Hanya Guru BK yang melihat permintaan konseling. Admin bisa mengundang Guru BK lewat menu Tim &amp; pengaturan.</p> : (
           <>
             <p>Siswa memilih topik dan waktu, tanpa menulis cerita. Pilih waktu dan tempat. Kalau ada tanda bahaya, ikuti prosedur perlindungan sekolah dan Lapor, bukan jadwal BK biasa.</p>
             {(data.bk ?? []).length === 0 ? <p className={styles.empty}>Belum ada permintaan.</p> : (

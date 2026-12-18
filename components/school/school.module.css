@@ -103,3 +103,11 @@
 .navGroup { display: grid; gap: 3px; }
 .navGroup + .navGroup { margin-top: 6px; }
 .navGroup .navCaption { margin: 22px 10px 8px; }
+.navCount { margin-left: auto; min-width: 22px; padding: 2px 7px; border-radius: 999px; background: #ffe5a0; color: #3d2a00; font-size: 11px; font-weight: 800; text-align: center; line-height: 1.4; }
+.urgentRow > td { background: #fff7e8; }
+.urgentRow > td:first-child { box-shadow: inset 3px 0 0 #d97706; }
+.safetyLine { margin: 18px 0 0; color: #5a6b85; font-size: 13px; }
+.formGrid > button { justify-self: start; }
+.cellStack small { display: block; margin-top: 4px; color: #5a6b85; font-size: 12px; white-space: nowrap; }
+.cellStack strong { white-space: nowrap; }
+.badge { white-space: nowrap; }

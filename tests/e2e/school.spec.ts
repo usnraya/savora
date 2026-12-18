@@ -1,9 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doorFor, signIn } from './helpers/sign-in';
+import { verifyStaffMfa } from './helpers/totp';
 
-const sections = ['dashboard', 'kasus', 'tindak-lanjut', 'rujukan'];
-// Former sample-data menus now open the real page that does the job.
+const sections = ['dashboard', 'kasus'];
+// Former menus now open the real page that does the job.
 const moved: Record<string, string> = {
+  'tindak-lanjut': '/sekolah/kasus?tab=aktif', rujukan: '/sekolah/kasus?tab=rujukan',
   verifikasi: '/sekolah/akun-siswa', pelajar: '/sekolah/akun-siswa', edukasi: '/sekolah/akun-siswa/fitur',
   tim: '/sekolah/akun-siswa/staf', pengaturan: '/sekolah/akun-siswa/kebijakan', analitik: '/sekolah/dashboard', audit: '/sekolah/dashboard',
 };
@@ -41,19 +43,18 @@ test.describe('School Protection Center', () => {
         await expect(navigation).toBeVisible();
         await expect(navigation.locator('a[aria-current="page"]')).toHaveCount(1);
         await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute('href', `/sekolah/${section}`);
+        await expect(page.getByText(/Akses cepat|Direktori mitra simulasi/)).toHaveCount(0);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${section} @ ${width}`).toBe(true);
       }
     }
     // No menu shows sample data any more; old addresses land on the real page.
+    const navigation = page.getByRole('navigation', { name: 'Navigasi sekolah' });
     for (const [section, target] of Object.entries(moved)) {
       await page.goto(`/sekolah/${section}`);
       await expect(page).toHaveURL(target);
+      if (target.startsWith('/sekolah/kasus')) await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute('href', '/sekolah/kasus');
       await expect(page.getByText(/Semua data di halaman ini fiktif|Pelajar contoh/)).toHaveCount(0);
     }
-    const navigation = page.getByRole('navigation', { name: 'Navigasi sekolah' });
-    await page.goto('/sekolah/akun-siswa/fitur');
-    await expect(navigation.locator('a[aria-current="page"]')).toHaveCount(1);
-    await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute('href', '/sekolah/akun-siswa/fitur');
   });
 
   test('daftar hanya kasus ditugaskan; detail dari server, penyaringan dan 404', async ({ page }) => {
@@ -73,11 +74,30 @@ test.describe('School Protection Center', () => {
     expect(missing?.status()).toBe(404);
   });
 
-  test('direktori rujukan simulasi tetap tampil', async ({ page }) => {
+  test('lima menu staf dengan tab per menu (akun demo: admin sekolah)', async ({ page }) => {
+    test.skip(!process.env.DEMO_GURU_BK_TOTP_SECRET, 'Kode autentikator akun demo belum disiapkan.');
+    await page.setViewportSize({ width: 1440, height: 900 });
     await masuk(page, 'GURU_BK');
-    await page.goto('/sekolah/rujukan');
-    await expect(page.getByRole('heading', { name: 'Direktori mitra simulasi' })).toBeVisible();
-    await expect(page.getByText(/Alamat tidak aktif/)).toBeVisible();
+    await verifyStaffMfa(page, '/sekolah/akun-siswa');
+    const navigation = page.getByRole('navigation', { name: 'Navigasi sekolah' });
+    await expect(navigation.getByRole('link')).toHaveCount(5);
+    for (const name of ['Tindak lanjut', 'Rujukan', 'Komputer kelas', 'Impor siswa']) await expect(navigation.getByRole('link', { name })).toHaveCount(0);
+    const pages: [string, string, string, string[]][] = [
+      ['/sekolah/akun-siswa', '/sekolah/akun-siswa', 'Siswa & akun', ['Daftar siswa', 'Impor siswa']],
+      ['/sekolah/akun-siswa/impor', '/sekolah/akun-siswa', 'Siswa & akun', ['Daftar siswa', 'Impor siswa']],
+      ['/sekolah/akun-siswa/fitur', '/sekolah/akun-siswa/fitur', 'Program, tugas & BK', []],
+      ['/sekolah/akun-siswa/staf', '/sekolah/akun-siswa/staf', 'Tim & pengaturan', ['Staf', 'Kebijakan login']],
+      ['/sekolah/akun-siswa/kebijakan', '/sekolah/akun-siswa/staf', 'Tim & pengaturan', ['Staf', 'Kebijakan login']],
+    ];
+    for (const [path, active, title, tabs] of pages) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toContainText(`${title} ·`);
+      await expect(navigation.locator('a[aria-current="page"]')).toHaveAttribute('href', active);
+      const tabNav = page.getByRole('navigation', { name: `Bagian ${title}` });
+      if (tabs.length) await expect(tabNav.getByRole('link')).toHaveText(tabs);
+      else await expect(tabNav).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), path).toBe(true);
+    }
   });
 
   test('akun SMP tidak dapat membuka ruang sekolah', async ({ page }) => {

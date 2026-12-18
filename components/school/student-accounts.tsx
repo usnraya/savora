@@ -1,32 +1,62 @@
 import Link from 'next/link';
-import type { AdminSchool } from '@/lib/school/admin';
+import { schoolOverview, type AdminSchool } from '@/lib/school/admin';
 import styles from './school.module.css';
 
-const tabs = [
-  { href: '/sekolah/akun-siswa', label: 'Daftar siswa', admin: false },
-  { href: '/sekolah/akun-siswa/kelas', label: 'Komputer kelas', admin: false },
-  { href: '/sekolah/akun-siswa/impor', label: 'Impor siswa', admin: true },
-  { href: '/sekolah/akun-siswa/kebijakan', label: 'Kebijakan login', admin: true },
-  { href: '/sekolah/akun-siswa/staf', label: 'Staf', admin: true },
-  { href: '/sekolah/akun-siswa/fitur', label: 'Program, tugas, BK', admin: false },
-];
+type Group = 'siswa' | 'program' | 'tim';
+type Tab = { href: string; label: string; admin?: boolean; sd?: boolean };
+
+// Each sidebar menu owns its tabs, so the page shows only the parts of that one job.
+const groupOf = (current: string): Group =>
+  current.endsWith('/fitur') ? 'program' : current.endsWith('/staf') || current.endsWith('/kebijakan') ? 'tim' : 'siswa';
+const groups: Record<Group, { eyebrow: string; title: string; intro: string; tabs: Tab[] }> = {
+  siswa: {
+    eyebrow: 'SISWA & AKUN', title: 'Siswa & akun',
+    intro: 'Siapkan akun siswa, bagikan kode aktivasi secara pribadi, dan atur cara masuk. Staf tidak pernah melihat PIN atau kata sandi siswa.',
+    tabs: [
+      { href: '/sekolah/akun-siswa', label: 'Daftar siswa' },
+      { href: '/sekolah/akun-siswa/impor', label: 'Impor siswa', admin: true },
+      { href: '/sekolah/akun-siswa/kelas', label: 'Komputer kelas', sd: true },
+    ],
+  },
+  program: {
+    eyebrow: 'PROGRAM, TUGAS & BK', title: 'Program, tugas & BK',
+    intro: 'Program sekolah, tugas belajar, dan permintaan BK dari siswa di sekolah ini.',
+    tabs: [],
+  },
+  tim: {
+    eyebrow: 'TIM & PENGATURAN', title: 'Tim & pengaturan',
+    intro: 'Undang dan akhiri akses staf, lalu atur cara siswa SMP dan SMA masuk. Khusus admin sekolah.',
+    tabs: [
+      { href: '/sekolah/akun-siswa/staf', label: 'Staf' },
+      { href: '/sekolah/akun-siswa/kebijakan', label: 'Kebijakan login' },
+    ],
+  },
+};
 export const roleText: Record<string, string> = { school_admin: 'Admin sekolah', recovery_officer: 'Petugas pemulihan', homeroom: 'Wali kelas', counselor: 'Guru BK' };
 
-export function AccountsHeader({ current, schools, school }: { current: string; schools: AdminSchool[]; school: AdminSchool }) {
+export async function AccountsHeader({ current, schools, school }: { current: string; schools: AdminSchool[]; school: AdminSchool }) {
+  const group = groups[groupOf(current)];
+  // Shared classroom computers are for SD. Hide the tab when the school is known to have no SD class.
+  const needsLevels = group.tabs.some((tab) => tab.sd);
+  const overview = needsLevels ? await schoolOverview(school.id) : null;
+  const hasSd = !overview || overview.classes.some((c) => c.level === 'sd');
+  const tabs = group.tabs.filter((tab) => (!tab.admin || school.role === 'school_admin') && (!tab.sd || (hasSd && school.role !== 'recovery_officer')) || tab.href === current);
   return (
     <>
-      <p className={styles.eyebrow}>AKUN SISWA</p>
-      <h1 className={styles.title}>Akun siswa · {school.name}</h1>
+      <p className={styles.eyebrow}>{group.eyebrow}</p>
+      <h1 className={styles.title}>{group.title} · {school.name}</h1>
       {school.role && <p className={styles.badge}>{roleText[school.role]}</p>}
-      <p className={styles.intro}>Siapkan akun siswa, bagikan kode aktivasi secara pribadi, dan atur cara masuk. Admin tidak pernah melihat PIN atau kata sandi siswa.</p>
+      <p className={styles.intro}>{group.intro}</p>
       {schools.length > 1 && (
         <nav aria-label="Pilih sekolah" className={styles.actions}>
           {schools.map((s) => <Link key={s.id} href={`${current}?sekolah=${s.id}`} className={s.id === school.id ? styles.button : styles.buttonQuiet} aria-current={s.id === school.id ? 'true' : undefined}>{s.name}</Link>)}
         </nav>
       )}
-      <nav aria-label="Bagian akun siswa" className={styles.tabs}>
-        {tabs.filter((tab) => !tab.admin || school.role === 'school_admin').map((tab) => <Link key={tab.href} href={`${tab.href}?sekolah=${school.id}`} aria-current={tab.href === current ? 'page' : undefined}>{tab.label}</Link>)}
-      </nav>
+      {tabs.length > 1 && (
+        <nav aria-label={`Bagian ${group.title}`} className={styles.tabs}>
+          {tabs.map((tab) => <Link key={tab.href} href={`${tab.href}?sekolah=${school.id}`} aria-current={tab.href === current ? 'page' : undefined}>{tab.label}</Link>)}
+        </nav>
+      )}
     </>
   );
 }
@@ -67,7 +97,7 @@ export function AdminOnly() {
   return (
     <section className={styles.panel} style={{ marginTop: 20 }}>
       <h2>Khusus admin sekolah</h2>
-      <p>Bagian ini hanya untuk admin sekolah. Wali kelas dan petugas pemulihan bisa memakai Daftar siswa dan Komputer kelas.</p>
+      <p>Bagian ini hanya untuk admin sekolah. Staf lain tetap bisa memakai Siswa &amp; akun serta Program, tugas &amp; BK.</p>
     </section>
   );
 }

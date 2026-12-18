@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import 'server-only';
 
 import { createSupabaseClient } from '../supabase/server';
@@ -28,13 +29,14 @@ export async function pickSchool(requested?: string) {
   return { schools, school: schools.find((s) => s.id === requested) ?? schools[0] ?? null };
 }
 
-export async function schoolOverview(schoolId: string): Promise<Overview | null> {
+// Cached per request: the page and its header may both ask for the same school.
+export const schoolOverview = cache(async (schoolId: string): Promise<Overview | null> => {
   const client = await createSupabaseClient(false);
   if (!client) return null;
   const { data, error } = await client.rpc('admin_school_overview', { p_school: schoolId });
   if (error || !data || (data as { ok?: boolean }).ok !== true) return null;
   return data as Overview;
-}
+});
 
 // Accounts with an active QR card. Empty when the database predates migration 18 or refuses.
 export async function cardHolders(schoolId: string): Promise<Set<string>> {

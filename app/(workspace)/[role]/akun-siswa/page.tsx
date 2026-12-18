@@ -43,18 +43,15 @@ export default async function StudentAccountsPage({ params, searchParams }: {
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead><tr>
-                <th scope="col">Kode</th><th scope="col">Nama panggilan</th><th scope="col">Kelas</th><th scope="col">Nama pengguna</th>
-                <th scope="col">Status</th><th scope="col">Cara masuk</th><th scope="col">Persetujuan</th><th scope="col">Kode terbuka</th><th scope="col">Terbitkan</th><th scope="col">Keanggotaan</th>
+                <th scope="col">Siswa</th><th scope="col">Nama pengguna</th><th scope="col">Status &amp; cara masuk</th>
+                <th scope="col">Persetujuan</th><th scope="col">Kode aktivasi</th><th scope="col">Keanggotaan</th>
               </tr></thead>
               <tbody>
                 {overview.students.map((s) => (
                   <tr key={s.account_id}>
-                    <td>{s.local_code}</td>
-                    <td>{s.nickname}</td>
-                    <td>{s.class ? `${s.class} · ${s.level?.toUpperCase()}` : '—'}</td>
+                    <td className={styles.cellStack}><strong>{s.nickname}</strong><small>{s.local_code}{s.class ? ` · ${s.class} · ${s.level?.toUpperCase()}` : ''}</small></td>
                     <td><code>{s.username ?? '—'}</code></td>
-                    <td><span className={`${styles.badge} ${s.status === 'active' ? '' : styles.badgeWarn}`}>{s.membership === 'active' ? statusText[s.status] ?? s.status : 'Keanggotaan berakhir'}</span></td>
-                    <td>{s.methods.length ? s.methods.map((m) => methodText[m] ?? m).join(', ') : '—'}</td>
+                    <td className={styles.cellStack}><span className={`${styles.badge} ${s.status === 'active' ? '' : styles.badgeWarn}`}>{s.membership === 'active' ? statusText[s.status] ?? s.status : 'Keanggotaan berakhir'}</span><small>{s.methods.length ? s.methods.map((m) => methodText[m] ?? m).join(', ') : 'Belum ada cara masuk'}</small></td>
                     <td>
                       {!isAdmin ? (s.consent ? 'Selesai' : 'Tertunda') : (<>
                       <form action={setConsent} className={styles.inlineForm}>
@@ -73,15 +70,13 @@ export default async function StudentAccountsPage({ params, searchParams }: {
                       </>)}
                     </td>
                     <td>
-                      {Object.keys(s.open_codes).length === 0 ? '—' : Object.keys(s.open_codes).map((purpose) => (
+                      {Object.keys(s.open_codes).map((purpose) => (
                         <form key={purpose} action={revokeCode} className={styles.inlineForm}>
                           <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} /><input type="hidden" name="tujuan" value={purpose} />
                           <span>{purposeText[purpose] ?? purpose}</span>
                           <button type="submit" className={styles.miniQuiet}>Batalkan</button>
                         </form>
                       ))}
-                    </td>
-                    <td>
                       {purposesFor(s, school.role).length ? <IssueCodeForm school={school.id} account={s.account_id} purposes={purposesFor(s, school.role)} /> : '—'}
                       {s.membership === 'active' && s.status === 'active' && s.level === 'sd' && (
                         <StudentCardForm school={school.id} account={s.account_id} hasCard={cards.has(s.account_id)} />

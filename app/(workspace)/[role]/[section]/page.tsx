@@ -1,10 +1,12 @@
 import { notFound, redirect } from 'next/navigation';
-import { SchoolSection, schoolSections } from '@/components/school/school-section';
 
 export const dynamic = 'force-dynamic';
 
-// Older menu entries that used to show sample data now open the real page that does the job.
+// Older school menus now open the real page that does the job. Follow-up and referral are tabs of
+// Laporan kasus; the sample-data menus were removed.
 const moved: Record<string, string> = {
+  'tindak-lanjut': '/sekolah/kasus?tab=aktif',
+  rujukan: '/sekolah/kasus?tab=rujukan',
   verifikasi: '/sekolah/akun-siswa',
   pelajar: '/sekolah/akun-siswa',
   edukasi: '/sekolah/akun-siswa/fitur',
@@ -18,6 +20,5 @@ export default async function Section({ params }: { params: Promise<{ role: stri
   const { role, section } = await params;
   if (role !== 'sekolah') notFound();
   if (section in moved) redirect(moved[section]);
-  if (!(schoolSections as readonly string[]).includes(section)) notFound();
-  return <SchoolSection section={section} />;
+  notFound();
 }
