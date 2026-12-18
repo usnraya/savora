@@ -2,6 +2,8 @@ import 'server-only';
 
 import { cache } from 'react';
 import { authedClient, call, guard } from '@/lib/protection/rpc';
+import { caseCode } from '@/lib/protection/labels';
+import type { GovNotice } from './protect-bell';
 
 export type GovReferral = {
   referral_id: string;
@@ -53,4 +55,31 @@ export const govData = cache(async () => {
     mineError: mineResult.ok ? null : mineResult.reason,
     triage: triageResult.ok ? triageResult.data : null,
   };
+});
+
+type Registration = { status: string };
+
+// The bell: referrals needing this officer, referrals waiting for triage (supervisors), and school
+// registrations waiting for a platform verifier. Each source answers only for this account.
+export const govNotices = cache(async () => {
+  const { mine, triage } = await govData();
+  const supabase = await authedClient(false);
+  const verifier = await call<boolean>(supabase, 'am_i_verifier');
+  const notices: GovNotice[] = [];
+  for (const r of byPriority((mine ?? []).filter(needsAttention)).slice(0, 6)) {
+    notices.push(r.needs_immediate_help
+      ? { key: `r:${r.referral_id}`, tone: 'urgent', title: 'Butuh bantuan segera', text: `${caseCode(r.case_reference)} · ditandai pelapor`, href: `/pemerintah/kasus/${r.referral_id}` }
+      : { key: `r:${r.referral_id}`, tone: 'new', title: 'Rujukan baru dari sekolah', text: `${caseCode(r.case_reference)} · belum mulai ditangani`, href: `/pemerintah/kasus/${r.referral_id}` });
+  }
+  if (triage && triage.length > 0) {
+    notices.push({ key: 'triage', tone: 'triage', title: `${triage.length} rujukan menunggu penugasan`, text: 'Tugaskan petugas di Triase.', href: '/pemerintah/triase' });
+  }
+  if (verifier.ok && verifier.data === true) {
+    const list = await call<{ ok?: boolean; reason?: string; registrations?: Registration[] }>(supabase, 'verifier_registrations');
+    const data = list.ok ? list.data : null;
+    const pending = data?.ok ? (data.registrations ?? []).filter((r) => r.status === 'pending').length : null;
+    if (pending) notices.push({ key: 'school', tone: 'school', title: `${pending} sekolah menunggu verifikasi`, text: 'Periksa pendaftaran sekolah baru.', href: '/verifikasi-sekolah' });
+    else if (data?.reason === 'mfa_required') notices.push({ key: 'school', tone: 'school', title: 'Cek pendaftaran sekolah', text: 'Masuk dengan kode dua langkah untuk melihat pendaftaran.', href: '/verifikasi-sekolah' });
+  }
+  return notices;
 });

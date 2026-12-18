@@ -7,10 +7,11 @@ const referral = (over: Record<string, unknown>) => ({
   case_reference: 'ASG-DEMO-000001', category: 'bullying', needs_immediate_help: false, contact_preference: 'aplikasi_saja',
   status: 'in_progress', risk_level: 'medium', description: 'Laporan fiktif.', reason: 'Alasan rujukan fiktif.', referred_at: '2026-12-01T03:00:00Z', ...over,
 });
-const state = vi.hoisted(() => ({ mine: [] as unknown[], supervisor: false, verifier: false }));
+const state = vi.hoisted(() => ({ mine: [] as unknown[], supervisor: false, verifier: false, registrations: null as unknown }));
 const query = vi.hoisted(() => vi.fn(async (_client: unknown, fn: string) => {
   if (fn === 'gov_referrals') return { ok: true, data: state.mine };
   if (fn === 'am_i_verifier') return { ok: true, data: state.verifier };
+  if (fn === 'verifier_registrations') return { ok: true, data: state.registrations };
   if (fn === 'gov_unassigned_referrals') return state.supervisor ? { ok: true, data: [] } : { ok: false, reason: 'tolak' };
   return { ok: false, reason: 'gagal' };
 }));
@@ -23,8 +24,35 @@ import { ProtectNav } from '../components/government/protect-nav';
 import { ProtectDashboard } from '../components/government/protect-dashboard';
 import { ProtectCases } from '../components/government/protect-cases';
 import { ProtectTriage } from '../components/government/protect-triage';
+import { ProtectBell } from '../components/government/protect-bell';
+import { govNotices } from '../components/government/protect-data';
 
-beforeEach(() => { state.mine = []; state.supervisor = false; });
+beforeEach(() => { state.mine = []; state.supervisor = false; state.verifier = false; state.registrations = null; });
+
+describe('SAVORA Protect notifications', () => {
+  it('lists urgent and new referrals, and pending school registrations for verifiers only', async () => {
+    state.mine = [
+      referral({ referral_id: 'a', case_reference: 'ASG-DEMO-000021', status: 'in_progress' }),
+      referral({ referral_id: 'b', case_reference: 'ASG-DEMO-000022', status: 'referred' }),
+      referral({ referral_id: 'c', case_reference: 'ASG-DEMO-000023', status: 'in_progress', needs_immediate_help: true }),
+    ];
+    expect((await govNotices()).map((n) => [n.tone, n.href])).toEqual([
+      ['urgent', '/pemerintah/kasus/c'],
+      ['new', '/pemerintah/kasus/b'],
+    ]);
+    state.verifier = true;
+    state.registrations = { ok: true, registrations: [{ status: 'pending' }, { status: 'verified' }] };
+    const notices = await govNotices();
+    expect(notices.at(-1)).toMatchObject({ tone: 'school', title: '1 sekolah menunggu verifikasi', href: '/verifikasi-sekolah' });
+    const html = renderToStaticMarkup(createElement(ProtectBell, { notices }));
+    expect(html).toContain('aria-label="Notifikasi, 3 perlu perhatian"');
+    expect(html).toContain('SAV-DEMO-000023');
+    expect(html).not.toContain('000021');
+  });
+  it('shows a calm empty state', () => {
+    expect(renderToStaticMarkup(createElement(ProtectBell, { notices: [] }))).toContain('Tidak ada yang menunggu tindakanmu.');
+  });
+});
 
 describe('SAVORA Protect interface', () => {
   it('has three real menus; triage only for supervisors; detail pages mark Rujukan', () => {

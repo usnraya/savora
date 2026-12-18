@@ -3,11 +3,12 @@ import { Shield } from 'lucide-react';
 import { ProtectTopbar } from './protect-topbar';
 import { ProtectNav } from './protect-nav';
 import { ProtectProfileMenu } from './protect-profile-menu';
-import { govData, needsAttention } from './protect-data';
+import { ProtectBell } from './protect-bell';
+import { govData, govNotices, needsAttention } from './protect-data';
 import styles from './government.module.css';
 
 export async function ProtectShell({ children }: { children: React.ReactNode }) {
-  const { mine, triage } = await govData();
+  const [{ mine, triage }, notices] = await Promise.all([govData(), govNotices()]);
   const attention = (mine ?? []).filter(needsAttention).length;
   return (
     <div className={styles.shell}>
@@ -17,7 +18,7 @@ export async function ProtectShell({ children }: { children: React.ReactNode }) 
         <ProtectNav isSupervisor={triage !== null} attention={attention} waiting={triage?.length ?? 0} />
       </aside>
       <div className={styles.body}>
-        <ProtectTopbar profile={<ProtectProfileMenu />} attention={attention} />
+        <ProtectTopbar profile={<ProtectProfileMenu />} bell={<ProtectBell notices={notices} />} />
         <main id="protect-content" tabIndex={-1} className={styles.main}>{children}</main>
         <footer className={styles.footer}>SAVORA Protect · Prototipe simulasi · Tidak terhubung ke lembaga nyata</footer>
       </div>

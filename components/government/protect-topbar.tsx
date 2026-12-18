@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bell, ChevronRight, LifeBuoy, ShieldCheck } from 'lucide-react';
+import { ChevronRight, LifeBuoy, ShieldCheck } from 'lucide-react';
 import styles from './government.module.css';
 
 const labels: Record<string, string> = { dashboard: 'Beranda', kasus: 'Rujukan', triase: 'Triase' };
 
-export function ProtectTopbar({ profile, attention }: { profile: React.ReactNode; attention: number }) {
+export function ProtectTopbar({ profile, bell }: { profile: React.ReactNode; bell: React.ReactNode }) {
   const parts = usePathname().split('/').filter(Boolean);
   const title = parts.length > 2 && parts[1] === 'kasus' ? 'Detail rujukan' : labels[parts[1] ?? 'dashboard'] ?? 'Beranda';
   return (
@@ -21,9 +21,7 @@ export function ProtectTopbar({ profile, attention }: { profile: React.ReactNode
         <span className={styles.scope}><ShieldCheck size={15} aria-hidden="true" /> Cakupan: penugasan akun</span>
         <span className={styles.demo}>SIMULASI / DEMO</span>
         <Link href="/bantuan?dari=portal" className={styles.inboxButton} aria-label="Bantuan" title="Bantuan"><LifeBuoy size={18} aria-hidden="true" /></Link>
-        <Link href="/pemerintah/kasus" className={styles.inboxButton} aria-label={attention ? `Rujukan, ${attention} perlu perhatian` : 'Rujukan'} title="Rujukan">
-          <Bell size={18} aria-hidden="true" />{attention > 0 && <span className={styles.bellDot} aria-hidden="true" />}
-        </Link>
+        {bell}
         {profile}
       </div>
     </header>
