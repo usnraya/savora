@@ -184,6 +184,10 @@ npm run build
 
 Tes yang menulis ke database demo hanya jalan dengan `RUN_WRITE_TESTS=1`. Tes SQL di `supabase/tests/` selalu diakhiri `rollback`, jadi tidak meninggalkan data.
 
+## Penggunaan AI
+
+Tim memakai asisten AI (Claude) sebagai alat bantu pengembangan: membantu menulis dan merapikan kode, menyusun tes, dan memeriksa dokumentasi. Ide, alur produk, desain, dan keputusan akhir berasal dari tim. Setiap perubahan ditinjau, diuji (lint, typecheck, unit, E2E, tes SQL), dan dapat dijelaskan oleh tim. Aplikasi SAVORA sendiri tidak memakai AI: penilaian kuis, tanding, dan rank dihitung oleh server, dan cerita serta laporan ditinjau manusia.
+
 ## Dokumentasi
 
 - [Panduan demo](docs/demo-guide.md)
