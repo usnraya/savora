@@ -13,17 +13,17 @@ export async function ProtectDashboard() {
     authedClient(false).then((client) => call<boolean>(client, 'am_i_verifier')).then((r) => r.ok && r.data === true, () => false),
   ]);
   return (
-    <div className={styles.overview}>
+    <div className={styles.page}>
       <p className={styles.eyebrow}>BERANDA</p>
-      <h1 className={styles.overviewTitle}>Sekolah yang perlu sosialisasi lebih dulu</h1>
-      <p className={styles.overviewIntro}>Tiga sekolah dengan laporan siswa terbanyak di setiap jenjang. Hanya jumlah, tanpa isi laporan atau identitas.</p>
+      <h1 className={styles.pageTitle}>Sekolah yang perlu sosialisasi lebih dulu</h1>
+      <p className={styles.pageIntro}>Tiga sekolah dengan laporan siswa terbanyak di setiap jenjang. Hanya jumlah, tanpa isi laporan atau identitas.</p>
       <ul className={styles.levelOverview}>
         {levels.map(({ id, title, Icon }, i) => {
           const rows = rankings[i];
           const top = rows?.filter((r) => r.total > 0) ?? [];
           const sum = top.reduce((n, r) => n + r.total, 0);
           return (
-            <li key={id} className={styles.levelBox}>
+            <li key={id} className={`${styles.levelBox} ${styles[`tone_${id}`]}`}>
               <div className={styles.levelHead}>
                 <span className={styles.levelIcon} aria-hidden="true"><Icon size={24} /></span>
                 <h2>{title}</h2>
