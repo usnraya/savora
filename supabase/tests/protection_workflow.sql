@@ -317,6 +317,42 @@ select public.zz_expect(format($q$select public.independent_update_case(%L, 'in_
 reset role;
 delete from private.memberships where user_id = public.zz_u(11) and role = 'school';
 
+-- ---------------------------------------------------------------- school <-> government coordination (migration 37)
+set local role authenticated;
+select public.zz_as(5);  -- referring school officer
+select public.zz_assert((select public.zz_keys(to_jsonb(t)) from public.case_timeline(current_setting('t.case1')::uuid) t limit 1)
+  = 'actor,at,body,from_status,kind,student_message,to_status', 'timeline has no ids or names');
+select public.zz_assert(exists (select 1 from public.case_timeline(current_setting('t.case1')::uuid)
+  where kind = 'status' and to_status = 'referred' and actor = 'school'), 'school sees its referral');
+select public.zz_assert(exists (select 1 from public.case_timeline(current_setting('t.case1')::uuid)
+  where kind = 'assigned' and actor = 'government'), 'school sees the government picked it up');
+select public.zz_assert(exists (select 1 from public.case_timeline(current_setting('t.case1')::uuid)
+  where kind = 'note' and actor = 'government' and body = 'RAHASIA catatan pemerintah'), 'school sees the government note');
+select public.zz_assert(exists (select 1 from public.case_timeline(current_setting('t.case1')::uuid)
+  where kind = 'status' and actor = 'government' and to_status = 'in_progress' and student_message = 'Penanganan lanjutan dimulai.'), 'school sees government status and reporter message');
+select public.zz_assert((select count(*) from public.case_timeline(current_setting('t.case1')::uuid) where kind = 'risk') = 3, 'three risk assessments');
+select public.zz_assert(not exists (select 1 from public.case_timeline(current_setting('t.case1')::uuid)
+  where actor not in ('student', 'school', 'government', 'intake')), 'actors are roles only');
+select public.zz_assert((select count(*) from public.school_case_referrals()) = 1
+  and (select assigned from public.school_case_referrals() limit 1), 'school sees referral picked up');
+select public.zz_as(10);  -- assigned government officer
+select public.zz_assert(exists (select 1 from public.case_timeline(current_setting('t.case1')::uuid)
+  where kind = 'note' and actor = 'school' and body = 'RAHASIA catatan sekolah'), 'government sees the school note');
+select public.zz_expect($q$select * from public.school_case_referrals()$q$, '42501', 'Not authorized');
+select public.zz_as(6);  -- another school
+select public.zz_expect(format($q$select * from public.case_timeline(%L)$q$, current_setting('t.case1')), '42501', 'Not authorized');
+select public.zz_assert((select count(*) from public.school_case_referrals()) = 0, 'other school sees no referrals');
+select public.zz_as(9);  -- supervisor, not assigned to the case
+select public.zz_expect(format($q$select * from public.case_timeline(%L)$q$, current_setting('t.case1')), '42501', 'Not authorized');
+select public.zz_as(8);  -- intake
+select public.zz_expect(format($q$select * from public.case_timeline(%L)$q$, current_setting('t.case1')), '42501', 'Not authorized');
+select public.zz_as(1);  -- the reporting student
+select public.zz_expect(format($q$select * from public.case_timeline(%L)$q$, current_setting('t.case1')), '42501', 'Not authorized');
+select public.zz_expect($q$select * from public.school_case_referrals()$q$, '42501', 'Not authorized');
+select public.zz_as(11);  -- independent officer, case 3 only
+select public.zz_assert((select count(*) from public.case_timeline(current_setting('t.case3')::uuid)) >= 3, 'independent sees own case history');
+reset role;
+
 -- ---------------------------------------------------------------- audit and internal data
 select public.zz_assert((select count(*) from private.audit_log) > 0
   and exists (select 1 from private.audit_log where action = 'case_referred'), 'audit written');
