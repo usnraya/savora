@@ -60,7 +60,7 @@ export default async function StaffPage({ params, searchParams }: {
 
       <section className={styles.panel} style={{ marginTop: 20 }} aria-labelledby="undang-staf">
         <h2 id="undang-staf">Undang staf</h2>
-        <p>Wali kelas hanya melihat siswa di kelasnya dan bisa menerbitkan kode aktivasi, reset, dan perangkat untuk kelas itu, serta menyetujui sesi komputer kelas. Petugas pemulihan bisa menerbitkan kode reset dan perangkat untuk semua siswa. Keduanya wajib memakai verifikasi dua langkah.</p>
+        <p>Pilih peran, lalu buat kode sekali pakai untuk guru tersebut. Semua staf wajib memakai verifikasi dua langkah.</p>
         <StaffInviteForm school={school.id} classes={overview?.classes ?? []} />
         {(data?.invitations?.length ?? 0) > 0 && (
           <>

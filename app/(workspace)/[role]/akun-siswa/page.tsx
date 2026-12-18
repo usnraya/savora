@@ -41,7 +41,7 @@ export default async function StudentAccountsPage({ params, searchParams }: {
           <p className={styles.empty}>Belum ada siswa. Mulai dari Impor siswa.</p>
         ) : (
           <div className={styles.tableWrap}>
-            <table className={styles.table}>
+            <table className={`${styles.table} ${styles.tableTop}`}>
               <thead><tr>
                 <th scope="col">Siswa</th><th scope="col">Nama pengguna</th><th scope="col">Status &amp; cara masuk</th>
                 <th scope="col">Persetujuan</th><th scope="col">Kode aktivasi</th><th scope="col">Keanggotaan</th>
@@ -51,35 +51,41 @@ export default async function StudentAccountsPage({ params, searchParams }: {
                   <tr key={s.account_id}>
                     <td className={styles.cellStack}><strong>{s.nickname}</strong><small>{s.local_code}{s.class ? ` · ${s.class} · ${s.level?.toUpperCase()}` : ''}</small></td>
                     <td><code>{s.username ?? '—'}</code></td>
-                    <td className={styles.cellStack}><span className={`${styles.badge} ${s.status === 'active' ? '' : styles.badgeWarn}`}>{s.membership === 'active' ? statusText[s.status] ?? s.status : 'Keanggotaan berakhir'}</span><small>{s.methods.length ? s.methods.map((m) => methodText[m] ?? m).join(', ') : 'Belum ada cara masuk'}</small></td>
+                    <td className={styles.cellStack}><span className={`${styles.badge} ${s.membership !== 'active' ? styles.badgeMuted : s.status === 'active' ? styles.badgeOk : styles.badgeWarn}`}>{s.membership === 'active' ? statusText[s.status] ?? s.status : 'Keanggotaan berakhir'}</span><small>{s.methods.length ? s.methods.map((m) => methodText[m] ?? m).join(', ') : 'Belum ada cara masuk'}</small></td>
                     <td>
-                      {!isAdmin ? (s.consent ? 'Selesai' : 'Tertunda') : (<>
-                      <form action={setConsent} className={styles.inlineForm}>
-                        <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} />
-                        <input type="hidden" name="lingkup" value="student_data" /><input type="hidden" name="nilai" value={s.consent ? 'tidak' : 'ya'} />
-                        <span>{s.consent ? 'Selesai' : 'Tertunda'}</span>
-                        <button type="submit" className={styles.miniQuiet}>{s.consent ? 'Tarik' : 'Catat selesai'}</button>
-                      </form>
-                      {s.level && s.level !== 'sd' && (
-                        <form action={setConsent} className={styles.inlineForm}>
-                          <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} />
-                          <input type="hidden" name="lingkup" value="personal_google" /><input type="hidden" name="nilai" value="ya" />
-                          <button type="submit" className={styles.miniQuiet}>Catat izin Google pribadi</button>
-                        </form>
+                      {!isAdmin ? <span className={`${styles.badge} ${s.consent ? styles.badgeOk : styles.badgeWarn}`}>{s.consent ? 'Selesai' : 'Tertunda'}</span> : (
+                        <div className={styles.cellActions}>
+                          <form action={setConsent} className={styles.inlineForm}>
+                            <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} />
+                            <input type="hidden" name="lingkup" value="student_data" /><input type="hidden" name="nilai" value={s.consent ? 'tidak' : 'ya'} />
+                            <span className={`${styles.badge} ${s.consent ? styles.badgeOk : styles.badgeWarn}`}>{s.consent ? 'Selesai' : 'Tertunda'}</span>
+                            <button type="submit" className={styles.miniLink}>{s.consent ? 'Tarik' : 'Catat selesai'}</button>
+                          </form>
+                          {s.level && s.level !== 'sd' && (
+                            <form action={setConsent}>
+                              <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} />
+                              <input type="hidden" name="lingkup" value="personal_google" /><input type="hidden" name="nilai" value="ya" />
+                              <button type="submit" className={styles.miniQuiet}>Catat izin Google pribadi</button>
+                            </form>
+                          )}
+                        </div>
                       )}
-                      </>)}
                     </td>
                     <td>
-                      {Object.keys(s.open_codes).map((purpose) => (
-                        <form key={purpose} action={revokeCode} className={styles.inlineForm}>
-                          <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} /><input type="hidden" name="tujuan" value={purpose} />
-                          <span>{purposeText[purpose] ?? purpose}</span>
-                          <button type="submit" className={styles.miniQuiet}>Batalkan</button>
-                        </form>
-                      ))}
-                      {purposesFor(s, school.role).length ? <IssueCodeForm school={school.id} account={s.account_id} purposes={purposesFor(s, school.role)} /> : '—'}
-                      {s.membership === 'active' && s.status === 'active' && s.level === 'sd' && (
-                        <StudentCardForm school={school.id} account={s.account_id} hasCard={cards.has(s.account_id)} />
+                      {Object.keys(s.open_codes).length === 0 && !purposesFor(s, school.role).length && !(s.membership === 'active' && s.status === 'active' && s.level === 'sd') ? <span className={styles.dash}>—</span> : (
+                        <div className={styles.cellActions}>
+                          {Object.keys(s.open_codes).map((purpose) => (
+                            <form key={purpose} action={revokeCode} className={styles.inlineForm}>
+                              <input type="hidden" name="sekolah" value={school.id} /><input type="hidden" name="akun" value={s.account_id} /><input type="hidden" name="tujuan" value={purpose} />
+                              <span className={styles.badge}>Kode {purposeText[purpose] ?? purpose} terbuka</span>
+                              <button type="submit" className={styles.miniLink}>Batalkan</button>
+                            </form>
+                          ))}
+                          {purposesFor(s, school.role).length > 0 && <IssueCodeForm school={school.id} account={s.account_id} purposes={purposesFor(s, school.role)} />}
+                          {s.membership === 'active' && s.status === 'active' && s.level === 'sd' && (
+                            <StudentCardForm school={school.id} account={s.account_id} hasCard={cards.has(s.account_id)} />
+                          )}
+                        </div>
                       )}
                     </td>
                     <td>
@@ -93,7 +99,7 @@ export default async function StudentAccountsPage({ params, searchParams }: {
                             <button type="submit" className={styles.miniDanger}>Akhiri keanggotaan</button>
                           </form>
                         </details>
-                      ) : s.membership === 'active' ? 'Aktif' : '—'}
+                      ) : s.membership === 'active' ? 'Aktif' : <span className={styles.dash}>—</span>}
                     </td>
                   </tr>
                 ))}

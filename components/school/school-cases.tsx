@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import { caseStatuses, formatDate, label, reportCategories, riskLevels, caseCode } from '@/lib/protection/labels';
 import { schoolCases, schoolReferrals } from './school-data';
 import styles from './school.module.css';
@@ -41,16 +42,19 @@ export async function SchoolCases({ searchParams, flash }: { searchParams: Promi
       <p className={styles.intro}>Kasus jalur sekolah yang ditugaskan kepadamu, termasuk tindak lanjut dan rujukan. Yang butuh bantuan segera atau berisiko tinggi tampil paling atas. Identitas pelapor tidak ditampilkan; risiko hanya ditetapkan oleh petugas.</p>
       {flash}
       <p className={styles.notice}>Simulasi dengan data fiktif. Laporan yang melibatkan staf sekolah dapat diarahkan melalui jalur independen dan tidak otomatis ditampilkan kepada sekolah.</p>
-      <nav aria-label="Filter status kasus" className={styles.actions}>{tabs.map((tab) => <Link key={tab.id} href={tab.id === 'semua' ? '/sekolah/kasus' : `/sekolah/kasus?tab=${tab.id}`} className={selected === tab.id ? styles.button : styles.buttonQuiet} aria-current={selected === tab.id ? 'page' : undefined}>{tab.label}</Link>)}</nav>
+      <nav aria-label="Filter status kasus" className={styles.tabs}>{tabs.map((tab) => <Link key={tab.id} href={tab.id === 'semua' ? '/sekolah/kasus' : `/sekolah/kasus?tab=${tab.id}`} aria-current={selected === tab.id ? 'page' : undefined}>{tab.label}</Link>)}</nav>
       <section className={styles.panel} style={{ marginTop: 16 }} aria-labelledby="daftar"><div className={styles.panelHead}><h2 id="daftar">Daftar kasus</h2><span className={styles.badge}>{cases === null ? 'Belum dimuat' : `${visible.length} kasus ditampilkan`}</span></div>
         {cases === null ? <p className={styles.empty} role="alert">Kasus tidak dapat dimuat. Coba lagi nanti.</p> : visible.length === 0 ? <p className={styles.empty}>Tidak ada kasus pada pilihan ini.</p> : (
           <div className={styles.tableWrap}><table className={styles.table}>
             <caption className="sr-only">Kasus yang ditugaskan kepada akun ini</caption>
             <thead><tr><th scope="col">Referensi</th><th scope="col">Kategori</th><th scope="col">Status</th><th scope="col">Risiko</th><th scope="col">Diperbarui</th><th scope="col">Tindakan</th></tr></thead>
             <tbody>{visible.map((item) => <tr key={item.case_id} className={urgent(item) ? styles.urgentRow : undefined}>
-              <td><strong>{caseCode(item.case_reference)}</strong>{item.status !== 'closed' && item.needs_immediate_help ? <><br /><span className={`${styles.badge} ${styles.badgeWarn}`}>Butuh bantuan segera</span></> : urgent(item) && <><br /><span className={`${styles.badge} ${styles.badgeWarn}`}>Risiko tinggi</span></>}</td>
-              <td>{label(reportCategories, item.category)}</td><td>{label(caseStatuses, item.status)}{referrals?.has(item.case_id) && <><br /><span className={styles.badge}>{referrals.get(item.case_id)!.assigned ? 'Ditangani Pusat Perlindungan' : 'Menunggu petugas Pusat Perlindungan'}</span></>}</td><td>{label(riskLevels, item.risk_level)}</td><td>{formatDate(item.updated_at)}</td>
-              <td><Link href={`/sekolah/kasus/${item.case_id}`}>Buka kasus</Link></td>
+              <td className={styles.cellStack}><strong>{caseCode(item.case_reference)}</strong>{item.status !== 'closed' && item.needs_immediate_help ? <span className={`${styles.badge} ${styles.badgeWarn}`}>Butuh bantuan segera</span> : urgent(item) && <span className={`${styles.badge} ${styles.badgeWarn}`}>Risiko tinggi</span>}</td>
+              <td>{label(reportCategories, item.category)}</td>
+              <td className={styles.cellStack}><span>{label(caseStatuses, item.status)}</span>{referrals?.has(item.case_id) && <small>{referrals.get(item.case_id)!.assigned ? 'Ditangani Pusat Perlindungan' : 'Menunggu petugas Pusat Perlindungan'}</small>}</td>
+              <td><span className={`${styles.riskChip} ${styles[`risk_${item.risk_level}`] ?? ''}`}>{label(riskLevels, item.risk_level)}</span></td>
+              <td className={styles.nowrap}>{formatDate(item.updated_at)}</td>
+              <td><Link href={`/sekolah/kasus/${item.case_id}`} className={styles.openLink} aria-label={`Buka kasus ${caseCode(item.case_reference)}`}>Buka <ChevronRight size={15} aria-hidden="true" /></Link></td>
             </tr>)}</tbody>
           </table></div>
         )}

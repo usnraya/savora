@@ -111,3 +111,69 @@
 .cellStack small { display: block; margin-top: 4px; color: #5a6b85; font-size: 12px; white-space: nowrap; }
 .cellStack strong { white-space: nowrap; }
 .badge { white-space: nowrap; }
+
+/* Undang staf: role cards, then class and button on one row. */
+.invite { display: grid; gap: 16px; margin-top: 14px; }
+.inviteRoles { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.inviteRoles legend { margin-bottom: 8px; padding: 0; color: #172b4d; font-size: 13px; font-weight: 700; }
+@media (min-width: 900px) { .inviteRoles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.roleCard { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid #d6e0ec; border-radius: 14px; background: #fff; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.roleCard input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.roleCard strong { display: block; color: #172b4d; font-size: 14px; }
+.roleCard small { display: block; margin-top: 3px; color: #52647a; font-size: 12.5px; line-height: 1.5; }
+.roleCard:hover { border-color: #9db8e0; }
+.roleCard:has(input:checked) { border-color: #1e5be0; background: #f2f7ff; box-shadow: inset 0 0 0 1px #1e5be0; }
+.roleCard:has(input:focus-visible) { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.roleIcon { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #e9f2ff; color: #1e5be0; }
+.roleCard:has(input:checked) .roleIcon { background: #1e5be0; color: #fff; }
+.inviteRow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.inviteField { display: grid; gap: 6px; min-width: min(100%, 280px); }
+.inviteField > span { color: #172b4d; font-size: 13px; font-weight: 700; }
+.inviteRow .button { min-width: 160px; }
+.inviteHint { margin: 0; color: #8a5a00; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .roleCard { transition: none; } }
+
+/* Daftar siswa: each action cell stacks a status chip over its buttons. */
+.cellActions { display: grid; gap: 8px; justify-items: start; min-width: 190px; }
+.cellActions .inlineForm { margin: 0; }
+.cellActions .codeCell { min-width: 0; }
+.badgeOk { border-color: #b9e4c9; background: #ecfaf1; color: #12643a; }
+.badgeMuted { border-color: #dde3ea; background: #f3f5f8; color: #52647a; }
+.miniLink { min-height: 32px; padding: 0 6px; border: 0; background: none; color: #1e5be0; font: inherit; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.miniLink:hover { color: #1d4ed8; }
+.miniLink:focus-visible { outline: 3px solid #1e5be0; outline-offset: 2px; border-radius: 6px; }
+.dash { color: #94a3b8; }
+
+/* Impor siswa: three steps, a file picker card, then the column list. */
+.importSteps { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step; }
+@media (min-width: 760px) { .importSteps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.importSteps li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+.importSteps li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #1e5be0; color: #fff; font-size: 13px; font-weight: 800; }
+.importSteps strong { color: #172b4d; font-size: 13px; }
+.importSteps small { color: #52647a; font-size: 12px; line-height: 1.5; }
+.fileDrop { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 16px; border: 1.5px dashed #9db8e0; border-radius: 14px; background: #f5f9ff; cursor: pointer; }
+.fileDrop:hover { border-color: #1e5be0; background: #eef5ff; }
+.fileDrop:has(.fileInput:focus-visible) { outline: 3px solid #1e5be0; outline-offset: 2px; }
+.fileIcon { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #e3eeff; color: #1e5be0; }
+.fileText { display: grid; flex: 1; gap: 2px; min-width: 200px; }
+.fileText strong { color: #172b4d; font-size: 14px; overflow-wrap: anywhere; }
+.fileText small { color: #52647a; font-size: 12px; }
+.fileButton { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid #b8c7d8; border-radius: 10px; background: #fff; color: #1e5be0; font-size: 13px; font-weight: 700; }
+.fileInput { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.fileRules { display: grid; gap: 8px; }
+.fileRules p { margin: 0; color: #172b4d; font-size: 13px; }
+.columnChips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.columnChips code { display: inline-block; padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; color: #24466f; font-size: 12px; }
+.ruleList { margin: 0; padding-left: 18px; list-style: disc; color: #52647a; font-size: 12.5px; line-height: 1.6; }
+.ruleList code { font-size: 12px; }
+
+/* Daftar kasus sekolah. */
+.nowrap { white-space: nowrap; }
+.riskChip { display: inline-block; padding: 3px 10px; border-radius: 99px; border: 1px solid #dde3ea; background: #f3f5f8; color: #3d5068; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.risk_low { border-color: #b9e4c9; background: #ecfaf1; color: #12643a; }
+.risk_medium { border-color: #f0d59a; background: #fff4dc; color: #704500; }
+.risk_high, .risk_critical { border-color: #f4c0c0; background: #fdecec; color: #9b1c1c; }
+.openLink { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 0 12px; border: 1px solid #b8c7d8; border-radius: 9px; background: #fff; color: #1e5be0; font-size: 13px; font-weight: 700; white-space: nowrap; text-decoration: none !important; }
+.openLink:hover { background: #eaf4ff; }
+.openLink:focus-visible { outline: 3px solid #1e5be0; outline-offset: 2px; }
+.tableTop td { vertical-align: top; }

@@ -109,7 +109,7 @@ test('semua aksi simpan portal sekolah sampai ke aplikasi siswa', async ({ brows
     await staff.goto('/sekolah/akun-siswa/staf');
     const pending = staff.getByRole('listitem').filter({ hasText: /^Guru BK · berlaku/ });
     const before = await pending.count();
-    await staff.getByLabel('Peran').selectOption('counselor');
+    await staff.getByRole('radio', { name: /^Guru BK/ }).check();
     await staff.getByRole('button', { name: 'Buat kode staf' }).click();
     await expect(staff.getByRole('status').filter({ hasText: 'Kode staf:' })).toBeVisible({ timeout: 30_000 });
     await staff.goto('/sekolah/akun-siswa/staf');

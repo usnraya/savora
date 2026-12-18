@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState, useState } from 'react';
+import { FileSpreadsheet, Upload } from 'lucide-react';
 import { commitImport, previewImport, type ImportState } from '@/app/(workspace)/[role]/akun-siswa/actions';
 import { sampleCsv } from '@/lib/school/csv';
 import { xlsxToCsv } from '@/lib/school/xlsx';
@@ -46,11 +47,25 @@ export function ImportPanel({ school }: { school: string }) {
       <form action={runPreview} className={styles.formGrid}>
         <input type="hidden" name="sekolah" value={school} />
         <input type="hidden" name="csv" value={csv} />
-        <label className={styles.fileLabel}>
-          <span>Berkas Excel (.xlsx) atau CSV</span>
-          <input type="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={onFile} required />
+        <label className={styles.fileDrop}>
+          <span className={styles.fileIcon} aria-hidden="true"><FileSpreadsheet size={22} /></span>
+          <span className={styles.fileText}>
+            <strong>{fileName || 'Pilih berkas Excel (.xlsx) atau CSV'}</strong>
+            <small>{fileName ? 'Klik untuk mengganti berkas.' : 'Lembar pertama yang dibaca. Maksimal 2 MB.'}</small>
+          </span>
+          <span className={styles.fileButton} aria-hidden="true"><Upload size={15} /> {fileName ? 'Ganti' : 'Pilih berkas'}</span>
+          <input className={styles.fileInput} type="file" aria-label="Berkas Excel (.xlsx) atau CSV" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={onFile} required />
         </label>
-        <p className={styles.hint}>Excel dibaca langsung dari lembar pertama. Format kolom kode_siswa sebagai Teks agar angka nol di depan tidak hilang. Kolom: kode_siswa, nama_panggilan, jenjang, kelas, tahun_ajaran, email_sekolah (opsional). Jangan sertakan NIK, alamat, tanggal lahir, PIN, atau kata sandi.</p>
+        <div className={styles.fileRules}>
+          <p><strong>Kolom yang dibaca</strong></p>
+          <ul className={styles.columnChips} aria-label="Kolom berkas">
+            {['kode_siswa', 'nama_panggilan', 'jenjang', 'kelas', 'tahun_ajaran', 'email_sekolah (opsional)'].map((c) => <li key={c}><code>{c}</code></li>)}
+          </ul>
+          <ul className={styles.ruleList}>
+            <li>Format kolom <code>kode_siswa</code> sebagai Teks agar angka nol di depan tidak hilang.</li>
+            <li>Jangan sertakan NIK, alamat, tanggal lahir, PIN, atau kata sandi.</li>
+          </ul>
+        </div>
         <div className={styles.actions}>
           <button type="submit" className={styles.button} disabled={!csv || previewing}>{previewing ? 'Memeriksa…' : 'Pratinjau'}</button>
           <a className={styles.buttonQuiet} href={`data:text/csv;charset=utf-8,${encodeURIComponent(sampleCsv)}`} download="contoh-impor-savora.csv">Unduh contoh CSV</a>
