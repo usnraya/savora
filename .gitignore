@@ -10,18 +10,8 @@ test-results/
 supabase/.seed-demo.local.sql
 .verify.local.json
 supabase/.assign.local.sql
-.shots.local.mjs
-.shots2.local.mjs
-.shots3.local.mjs
-.shots4.local.mjs
-.shots5.local.mjs
-.shots6.local.mjs
-.shots7.local.mjs
-.shots8.local.mjs
-.shots9.local.mjs
 supabase/*.local.txt
 supabase/.seed-v2.local.sql
-supabase/.seed-league.local.sql
 supabase/.seed-grade.local.sql
 
 .vercel

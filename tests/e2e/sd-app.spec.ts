@@ -100,7 +100,6 @@ test.describe('aplikasi SD pada ponsel', () => {
     await form.getByRole('button', { name: 'Simpan nama' }).click();
     await expect(page.getByText('Perubahan tersimpan.')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('Bintang Kecil 7').first()).toBeVisible();
-    await page.screenshot({ path: 'C:/Users/putur/AppData/Local/Temp/claude/s/307467033997/scratchpad/profil-nama.png', fullPage: true });
     await ensurePlayed(page, '/sd/app/tanding');
     await page.goto('/sd/app/prestasi?tab=rank');
     await expect(page.locator('ol li').filter({ hasText: 'Bintang Kecil 7' })).toHaveCount(1, { timeout: 30_000 });
