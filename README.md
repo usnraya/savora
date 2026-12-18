@@ -7,6 +7,19 @@ Aplikasi web untuk belajar dan perlindungan anak di sekolah. Pelajar SD, SMP, da
 
 > Ini prototipe. Seluruh akun, sekolah, lembaga, dan kasus di dalamnya fiktif. Jangan masukkan data pribadi atau laporan sungguhan. SAVORA bukan layanan darurat.
 
+## Cara mengakses
+
+SAVORA terdiri dari tiga bagian dalam satu aplikasi web:
+
+| Bagian | Untuk siapa | Alamat |
+|---|---|---|
+| Website umum | Siapa saja: kenal SAVORA, panduan bantuan, contoh latihan | https://savora-id.vercel.app/beranda |
+| Aplikasi pelajar | Pelajar SD, SMP, SMA | https://savora-id.vercel.app/masuk |
+| Portal sekolah | Guru BK, admin sekolah | https://savora-id.vercel.app/portal → `/sekolah/dashboard` |
+| Portal pemerintah | Petugas dan supervisor Pusat Perlindungan | https://savora-id.vercel.app/portal → `/pemerintah/dashboard` |
+
+Sekolah dan pemerintah masuk lewat pintu yang sama (`/portal`). Setelah masuk, sistem membuka portal sesuai penugasan akun tersebut di database. Akun staf wajib memakai MFA, jadi alur kedua portal ini diperlihatkan lengkap di video demo.
+
 ## Masalah
 
 Kasus perundungan dan kekerasan pada anak sering tidak sampai ke pihak yang bisa menanganinya. Anak takut melapor. Laporan ke sekolah dicatat di kertas atau di chat pribadi guru BK. Ketika sekolah perlu melibatkan lembaga pemerintah, prosesnya lewat surat atau telepon, sehingga tidak ada yang tahu kasus itu sudah sampai di mana dan siapa yang sedang menanganinya.
