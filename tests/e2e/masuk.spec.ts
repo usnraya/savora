@@ -215,6 +215,16 @@ test('SAVORA Portal: pintu terpisah untuk institusi, tanpa Google atau kartu', a
   await expect(page.getByRole('heading', { level: 1, name: 'Masuk ke Portal' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Punya kode staf/ })).toHaveAttribute('href', '/gabung-staf');
   await expect(page.getByRole('link', { name: /Daftarkan sekolah/ })).toHaveAttribute('href', '/daftar-sekolah');
+  // Without a session both links explain what to do and continue there after signing in.
+  await page.getByRole('link', { name: /Punya kode staf/ }).click();
+  await expect(page).toHaveURL('/portal?lanjut=gabung-staf');
+  await expect(page.getByText(/masukkan kode staf/)).toBeVisible();
+  await expect(page.locator('input[name="lanjut"]')).toHaveValue('gabung-staf');
+  await page.goto('/portal');
+  await page.getByRole('link', { name: /Daftarkan sekolah/ }).click();
+  await expect(page).toHaveURL('/portal?lanjut=daftar-sekolah');
+  await expect(page.getByText(/isi pendaftaran sekolah/)).toBeVisible();
+  await page.goto('/portal');
   // The old staff address still lands on the Portal.
   await page.goto('/masuk?untuk=staf');
   await expect(page).toHaveURL('/portal');
@@ -226,6 +236,15 @@ test('SAVORA Portal: pintu terpisah untuk institusi, tanpa Google atau kartu', a
   await page.getByRole('button', { name: 'Masuk', exact: true }).click();
   await expect(page).toHaveURL('/portal?galat=masuk');
   await expect(page.getByRole('alert').filter({ hasText: 'email' })).toBeVisible();
+});
+
+test('Portal: gagal masuk dari "Punya kode staf?" tetap mengingat tujuan', async ({ page }) => {
+  await page.goto('/portal?lanjut=gabung-staf');
+  await page.getByLabel('Email').fill('bukan-akun@sekolah.example');
+  await page.getByLabel('Kata sandi').fill('salah-sekali-123');
+  await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+  await expect(page).toHaveURL('/portal?galat=masuk&lanjut=gabung-staf');
+  await expect(page.locator('input[name="lanjut"]')).toHaveValue('gabung-staf');
 });
 
 test('Portal dari situs saat masih masuk sebagai pelajar: tetap di Portal dan bisa keluar dulu', async ({ page }) => {

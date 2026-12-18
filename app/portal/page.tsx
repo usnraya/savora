@@ -13,15 +13,21 @@ const portalErrors: Record<string, string> = {
   'coba-nanti': 'Terlalu banyak percobaan masuk. Tunggu sekitar 15 menit, lalu coba lagi.',
 };
 
-// SAVORA Portal door. A valid session goes to its own workspace (a student account is sent to its
-// App home); the workspace layouts re-check roles on the server.
-export default async function PortalPage({ searchParams }: { searchParams: Promise<{ galat?: string; keluar?: string }> }) {
-  const { galat, keluar } = await searchParams;
+const nextPages = {
+  'gabung-staf': 'Masuk dulu dengan akun institusimu, lalu masukkan kode staf dari admin sekolah.',
+  'daftar-sekolah': 'Masuk dulu dengan akun institusimu, lalu isi pendaftaran sekolah.',
+} as const;
+
+// SAVORA Portal door. Staff go to their workspace; a page asked for with ?lanjut= opens after sign-in.
+// A student session stays here (with a sign-out button) instead of being sent back to the App.
+// The workspace layouts and pages re-check roles on the server.
+export default async function PortalPage({ searchParams }: { searchParams: Promise<{ galat?: string; keluar?: string; lanjut?: string }> }) {
+  const { galat, keluar, lanjut } = await searchParams;
+  const next = lanjut && Object.hasOwn(nextPages, lanjut) ? (lanjut as keyof typeof nextPages) : null;
   const session = await readSession();
-  // Staff go straight to their workspace. A student session stays on this page instead of being sent
-  // back to the App, so a teacher sharing the device can sign out and use the Portal.
-  const staff = session.signedIn && session.roles.some((role) => role === 'school' || role === 'government');
-  if (staff && keluar !== '1') redirect(session.destination);
+  const student = session.signedIn && session.roles.some((role) => role.startsWith('student_'));
+  if (session.signedIn && !student && keluar !== '1') redirect(next ? `/${next}` : session.destination);
   const message = galat ? portalErrors[galat] ?? portalErrors.masuk : null;
-  return <PortalEntry message={message} notice={keluar === '1' ? 'Kamu sudah keluar.' : null} studentSignedIn={session.signedIn && !staff} />;
+  const notice = keluar === '1' ? 'Kamu sudah keluar.' : next ? nextPages[next] : null;
+  return <PortalEntry message={message} notice={notice} next={next} studentSignedIn={student} />;
 }

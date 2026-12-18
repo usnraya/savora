@@ -61,6 +61,13 @@ describe("auth actions", () => {
     await expect(logout()).rejects.toThrow("redirect:/app?galat=keluar");
   });
 
+  it("continues a Portal sign-in to an allowed page only", async () => {
+    const staff = (lanjut: string) => { const f = form("guru@example.com", "secret"); f.set("untuk", "staf"); f.set("lanjut", lanjut); return f; };
+    signIn.mockResolvedValue({ error: null });
+    await expect(login(staff("gabung-staf"))).rejects.toThrow("redirect:/portal?lanjut=gabung-staf");
+    await expect(login(staff("https://evil.example"))).rejects.toThrow(/redirect:\/portal$/);
+  });
+
   it("returns a student who signs out from the Portal page to the Portal", async () => {
     signOut.mockResolvedValueOnce({ error: null });
     const leave = new FormData();

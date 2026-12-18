@@ -28,7 +28,7 @@ async function register(form: FormData) {
   if (form.get('fiktif') !== 'ya') redirect('/daftar-sekolah?galat=konfirmasi');
   const levels = form.getAll('jenjang').filter((v): v is string => typeof v === 'string' && ['sd', 'smp', 'sma'].includes(v));
   const client = await createSupabaseClient();
-  if (!client || !(await client.auth.getUser()).data.user) redirect('/portal');
+  if (!client || !(await client.auth.getUser()).data.user) redirect('/portal?lanjut=daftar-sekolah');
   const { data, error } = await client.rpc('school_register', { p_name: text('nama'), p_ref: text('npsn'), p_levels: levels, p_role: text('jabatan') });
   const result = (data ?? {}) as { ok?: boolean; reason?: string };
   if (error || !result.ok) redirect(`/daftar-sekolah?galat=${result.reason && result.reason in errors ? result.reason : 'gagal'}`);
@@ -37,7 +37,7 @@ async function register(form: FormData) {
 
 export default async function RegisterSchoolPage({ searchParams }: { searchParams: Promise<{ galat?: string; info?: string }> }) {
   const client = await createSupabaseClient(false);
-  if (!client || !(await client.auth.getUser()).data.user) redirect('/portal');
+  if (!client || !(await client.auth.getUser()).data.user) redirect('/portal?lanjut=daftar-sekolah');
   const { galat, info } = await searchParams;
   const mine = await client.rpc('my_school_registrations');
   const registrations = (!mine.error && Array.isArray(mine.data) ? mine.data : []) as Registration[];

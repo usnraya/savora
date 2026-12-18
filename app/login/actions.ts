@@ -82,11 +82,14 @@ export async function login(formData: FormData) {
   const next = formData.get("next");
   const allowed = typeof next === "string" && Object.hasOwn(destinations, next) ? next : null;
   const staff = formData.get("untuk") === "staf";
+  // Portal sign-in started from "Punya kode staf?" or "Daftarkan sekolah" continues there (fixed list).
+  const rawNext = formData.get("lanjut");
+  const portalNext = staff && (rawNext === "gabung-staf" || rawNext === "daftar-sekolah") ? `lanjut=${rawNext}` : null;
   // Stay on the chosen level's sign-in after a mistake (fixed list, never a free redirect).
   const rawLevel = formData.get("jenjang");
   const level = rawLevel === "sd" || rawLevel === "smp" || rawLevel === "sma" ? rawLevel : null;
   const failWith = (code: "masuk" | "coba-nanti") => allowed ? `/masuk?galat=${code}&next=${encodeURIComponent(allowed)}`
-    : staff ? `/portal?galat=${code}` : level ? `/masuk?jenjang=${level}&galat=${code}` : `/masuk?galat=${code}`;
+    : staff ? `/portal?galat=${code}${portalNext ? `&${portalNext}` : ""}` : level ? `/masuk?jenjang=${level}&galat=${code}` : `/masuk?galat=${code}`;
   let destination = failWith("masuk");
   if (parsed.success) {
     try {
@@ -102,7 +105,7 @@ export async function login(formData: FormData) {
           const supabase = await createSupabaseClient();
           if (supabase) {
             const { error } = await supabase.auth.signInWithPassword({ email: target.email, password: parsed.data.secret });
-            if (!error) destination = allowed ? destinations[allowed] : staff ? "/portal" : "/app";
+            if (!error) destination = allowed ? destinations[allowed] : staff ? (portalNext ? `/portal?${portalNext}` : "/portal") : "/app";
           }
         }
       }

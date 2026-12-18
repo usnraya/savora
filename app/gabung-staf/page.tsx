@@ -22,7 +22,7 @@ async function redeem(form: FormData) {
   const code = typeof raw === 'string' ? normalizeCode(raw) : '';
   if (!/^[A-Z0-9]{8,16}$/.test(code)) redirect('/gabung-staf?galat=invalid_code');
   const client = await createSupabaseClient();
-  if (!client || !(await client.auth.getUser()).data.user) redirect('/portal');
+  if (!client || !(await client.auth.getUser()).data.user) redirect('/portal?lanjut=gabung-staf');
   const { data, error } = await client.rpc('staff_redeem_invite', { p_code_hash: sha256Hex(code) });
   const result = (data ?? {}) as { ok?: boolean; reason?: string };
   if (error || !result.ok) redirect(`/gabung-staf?galat=${result.reason && result.reason in errors ? result.reason : 'gagal'}`);
@@ -31,7 +31,7 @@ async function redeem(form: FormData) {
 
 export default async function JoinStaffPage({ searchParams }: { searchParams: Promise<{ galat?: string }> }) {
   const client = await createSupabaseClient(false);
-  if (!client || !(await client.auth.getUser()).data.user) redirect('/portal');
+  if (!client || !(await client.auth.getUser()).data.user) redirect('/portal?lanjut=gabung-staf');
   const { galat } = await searchParams;
   return (
     <AuthLayout pose="support" aside="Terima kasih sudah ikut menjaga siswa.">

@@ -14,7 +14,7 @@ const audiences = [
 
 // SAVORA Portal entry: desktop-first sign-in for schools, government and independent reviewers.
 // Showing this page grants nothing; roles come only from trusted assignments checked on the server.
-export function PortalEntry({ message, notice, studentSignedIn = false }: { message: string | null; notice: string | null; studentSignedIn?: boolean }) {
+export function PortalEntry({ message, notice, next = null, studentSignedIn = false }: { message: string | null; notice: string | null; next?: 'gabung-staf' | 'daftar-sekolah' | null; studentSignedIn?: boolean }) {
   return (
     <div className={styles.page}>
       <aside className={styles.brandPanel}>
@@ -52,6 +52,7 @@ export function PortalEntry({ message, notice, studentSignedIn = false }: { mess
           ) : (
           <form action={login} className={auth.form}>
             <input type="hidden" name="untuk" value="staf" />
+            {next && <input type="hidden" name="lanjut" value={next} />}
             <div className={auth.field}>
               <label htmlFor="identifier">Email</label>
               <input className={auth.input} id="identifier" name="identifier" type="email" autoComplete="username" required
