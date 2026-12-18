@@ -1,94 +1,142 @@
 # SAVORA
 
 **Safe to Learn. Brave to Speak. Ready to Rise.**
-Membangun Generasi Indonesia yang Cerdas, Berdaya, dan Terlindungi.
 
-SAVORA adalah *Integrated Student Digital Wellbeing Ecosystem*: satu platform yang menyatukan belajar, pengembangan diri, kesejahteraan digital, komunitas yang dimoderasi, dan perlindungan anak untuk pelajar SD, SMP, dan SMA. Sekolah dan lembaga perlindungan anak ikut terhubung di platform yang sama.
+> Seorang anak dirundung di grup kelas. Ia ingin cerita, tapi takut ketahuan dan tidak tahu harus ke siapa. Gurunya baru tahu berminggu-minggu kemudian, dan dinas pendidikan tidak pernah tahu sekolah mana yang paling butuh pendampingan.
+>
+> **SAVORA menutup celah itu dalam satu platform:** anak belajar dan bercerita dengan aman, sekolah menindaklanjuti laporan dengan rapi, dan pemerintah tahu tepat ke sekolah mana sosialisasi harus didahulukan, tanpa pernah melihat identitas pelapor.
 
 | | |
 |---|---|
-| Aplikasi | https://savora-id.vercel.app |
-| Lomba | Web Application Techcomfest 2027 |
-| Sub-tema | Sub-Tema 3: Smart Lifestyle & Digital Wellbeing |
-| SDG utama | SDG 3: Good Health and Well-being |
-| SDG pendukung | SDG 4: Quality Education, SDG 16: Peace, Justice and Strong Institutions |
+| Aplikasi (hosting) | **https://savora-id.vercel.app** |
+| Repository | https://github.com/usnraya/savora (monorepo: frontend, backend, database) |
+| Video demo | _tautan Google Drive diisi saat pengumpulan_ |
+| Lomba | Web Application, Techcomfest 2027 |
+| Sub-tema | **Sub-Tema 3: Smart Lifestyle & Digital Wellbeing** |
+| SDG | SDG 3 (utama), SDG 16 (pendukung) |
 | Konsep | One App, One Account, Multiple Experiences |
-| Maskot | Asha |
 
-> Ini prototipe. Seluruh akun, sekolah, lembaga, dan kasus di dalamnya fiktif. Jangan masukkan data pribadi atau laporan sungguhan. SAVORA bukan layanan darurat dan tidak berafiliasi dengan lembaga resmi mana pun.
+> Prototipe dengan data fiktif. Semua akun, sekolah, laporan, dan kasus di dalamnya contoh. Jangan masukkan data pribadi atau laporan sungguhan. SAVORA bukan layanan darurat dan tidak berafiliasi dengan lembaga resmi mana pun.
 
-## Cara mengakses
+---
 
-SAVORA dibuka lewat satu alamat web, dengan pintu masuk berbeda untuk tiap jenis pengguna:
+## Masalah yang diselesaikan
 
-| Bagian | Untuk siapa | Alamat |
+1. **Anak tidak punya tempat aman untuk bercerita.** Tekanan belajar, perundungan, dan perundungan siber sering dipendam karena takut identitasnya terbuka.
+2. **Belajar, dukungan, dan perlindungan berjalan terpisah.** Anak harus pindah-pindah aplikasi, dan saat butuh bantuan tidak tahu harus ke mana.
+3. **Laporan di sekolah tidak tertata.** Laporan dicatat di kertas atau chat pribadi, sehingga status dan tindak lanjutnya tidak jelas.
+4. **Sosialisasi pencegahan tidak tepat sasaran.** Pemerintah tidak punya data sekolah mana yang paling banyak menerima laporan.
+
+## Kenapa Sub-Tema 3 (Digital Wellbeing)
+
+| Fokus sub-tema | Jawaban SAVORA |
+|---|---|
+| Keseimbangan hidup digital | Keberhasilan diukur dari seberapa banyak anak terbantu, bukan lamanya di aplikasi. |
+| Mengelola stres dan kesehatan mental | Safe Space yang dimoderasi manusia, panduan bantuan, orang tepercaya, dan jalur lapor rahasia. |
+| Produktivitas dan kualitas hidup | Materi dan latihan per kelas, XP dan peringkat, rencana kampus dan karier untuk SMA. |
+| Lingkungan yang aman (SDG 16) | Laporan ditangani sekolah; pemerintah memakai jumlah laporan untuk sosialisasi pencegahan. |
+
+---
+
+## Satu platform, tiga web
+
+SAVORA dibuka dari satu alamat dengan tiga pintu masuk. Hak akses ditentukan oleh penugasan di database, bukan oleh pilihan di layar.
+
+| Web | Untuk | Pintu masuk |
 |---|---|---|
-| Website umum | Siapa saja: kenal SAVORA, panduan bantuan, contoh latihan | https://savora-id.vercel.app/beranda |
-| Aplikasi pelajar (Play, Connect, Rise) | Pelajar SD, SMP, SMA | https://savora-id.vercel.app/masuk |
-| Portal sekolah (SAVORA School) | Guru BK, admin sekolah | https://savora-id.vercel.app/portal → `/sekolah/dashboard` |
-| Portal pemerintah (SAVORA Protect) | Petugas dan supervisor Pusat Perlindungan | https://savora-id.vercel.app/portal → `/pemerintah/dashboard` |
+| Aplikasi pelajar | Pelajar SD, SMP, SMA | [`/masuk`](https://savora-id.vercel.app/masuk) atau daftar dengan Google di [`/daftar`](https://savora-id.vercel.app/daftar) |
+| Web sekolah (SAVORA School) | Guru BK, wali kelas, admin sekolah | [`/portal`](https://savora-id.vercel.app/portal) lalu `/sekolah/dashboard` |
+| Web pemerintah (SAVORA Protect) | Petugas pemerintah daerah | [`/portal`](https://savora-id.vercel.app/portal) lalu `/pemerintah/dashboard` |
 
-Pelajar bisa mendaftar sendiri dengan akun Google di `/daftar`, atau memakai akun dari sekolah lewat kode aktivasi. Sekolah dan pemerintah masuk lewat pintu yang sama (`/portal`). Setelah masuk, sistem membuka portal sesuai penugasan akun tersebut di database. Akun staf wajib memakai MFA, jadi alur kedua portal ini diperlihatkan lengkap di video demo.
+Website umum ada di [`/beranda`](https://savora-id.vercel.app/beranda): kenal SAVORA, panduan bantuan, dan contoh latihan tanpa login.
 
-## Latar belakang
+### 1. Aplikasi pelajar: tampilan menyesuaikan jenjang
 
-Teknologi mengubah cara anak belajar dan bergaul, tetapi juga membawa tantangan baru: tekanan akademik, perundungan dan perundungan siber, interaksi digital yang tidak sehat, sulit menemukan tempat bercerita, dan bingung menentukan masa depan.
-
-Selama ini platform belajar, dukungan emosional, dan sistem perlindungan anak berjalan sendiri-sendiri. Anak harus berpindah-pindah tempat, dan sering tidak tahu harus ke mana ketika butuh bantuan. Di sisi lain, laporan yang sampai ke sekolah sering dicatat di kertas atau chat pribadi. Ketika lembaga pemerintah perlu dilibatkan, tidak ada yang tahu kasusnya sudah sampai di mana.
-
-## Filosofi: Safe, Voice, Rise
-
-- **Safe: aman untuk bertumbuh.** Edukasi keamanan diri dan digital, komunitas yang dimoderasi, dan privasi sejak rancangan.
-- **Voice: berani bersuara.** Safe Space untuk bercerita dan jalur pelaporan rahasia yang menjaga identitas pelapor.
-- **Rise: bangkit dan meraih masa depan.** Belajar interaktif, latihan soal, XP dan peringkat, eksplorasi minat, dan rencana kampus serta karier.
-
-Keberhasilan SAVORA tidak diukur dari lamanya anak berada di aplikasi, tetapi dari seberapa banyak ia terbantu untuk belajar, berkembang, dan menemukan dukungan.
-
-## Satu ekosistem, lima pengalaman
-
-| Pengalaman | Untuk | Yang sudah tersedia di prototipe |
+| Pengalaman | Jenjang | Fitur utama |
 |---|---|---|
-| **SAVORA Play**: *Learn, Play, and Explore* | SD kelas 1–6 | Materi dan kuis per kelas, permainan edukatif (Aman atau Tidak, Kuis Kilat), XP dan prestasi, edukasi keamanan diri dan anti-perundungan, bantuan dengan bahasa sederhana, lapor, ditemani Asha |
-| **SAVORA Connect**: *Connect, Discover, and Grow* | SMP kelas 7–9 | Materi dan latihan per mapel, XP dan peringkat, progres belajar, komunitas belajar yang dimoderasi, Safe Space, lapor, orang tepercaya |
-| **SAVORA Rise**: *Achieve, Lead, and Shape Your Future* | SMA kelas 10–12 | Materi dan latihan SMA, refleksi minat, jelajah jurusan dan karier, rencana masa depan (kampus dan beasiswa), komunitas, Safe Space, lapor |
-| **SAVORA School**: *Educate, Support, and Protect* | Guru BK dan admin sekolah | Laporan kasus (status, risiko, catatan), riwayat penanganan, akun siswa (impor `.xlsx`, kode aktivasi, kartu QR SD), program, tugas, dan layanan BK, tim dan pengaturan |
-| **SAVORA Protect**: *Monitor, Prioritize, and Prevent* | Pemerintah daerah | Pilihan jenjang SD, SMP, SMA; urutan sekolah dari laporan siswa terbanyak; saran sekolah yang perlu sosialisasi segera. Hanya jumlah, tanpa isi laporan atau identitas |
+| **SAVORA Play** | SD kelas 1–6 | Materi bergambar dan kuis per kelas, permainan edukatif (Aman atau Tidak, Kuis Kilat), XP dan prestasi, edukasi keamanan diri, bantuan berbahasa sederhana, lapor, ditemani maskot Asha |
+| **SAVORA Connect** | SMP kelas 7–9 | Materi dan latihan per mapel, XP dan peringkat, komunitas belajar yang dimoderasi, Safe Space, orang tepercaya, lapor |
+| **SAVORA Rise** | SMA kelas 10–12 | Materi dan latihan, XP dan peringkat, refleksi minat, jelajah jurusan dan karier, rencana kampus dan beasiswa, Safe Space, lapor |
 
-Selain itu ada moderator yang meninjau cerita Safe Space tanpa melihat identitas penulis.
+Semua jenjang punya **Kabar**: notifikasi status laporan, tugas kelas, dan program sekolah, termasuk notifikasi push. Aplikasi bisa dipasang di HP (PWA).
 
-**Masih dalam rencana:** SAVORA League dan Academic League (kompetisi akademik opsional), serta analisis tren agregat untuk lembaga perlindungan anak.
+### 2. Web sekolah (SAVORA School)
+
+Untuk staf sekolah. Login wajib memakai **verifikasi dua langkah (MFA)**.
+
+| Menu | Isi |
+|---|---|
+| **Beranda** | Ringkasan kasus yang ditugaskan: aktif, butuh bantuan segera, perlu tindakan, risiko tinggi. Daftar yang perlu perhatian lebih dulu. |
+| **Laporan kasus** | Tab Semua, Aktif, Perlu tindakan, Ditutup. Tiap kasus: ubah status, penilaian risiko oleh petugas, catatan internal, pesan untuk pelajar, dan riwayat kasus. Identitas pelapor tidak ditampilkan. |
+| **Siswa & akun** | Daftar siswa, impor kelas dari `.xlsx`, kode aktivasi, kartu QR untuk SD, dan Komputer kelas (izin dan sesi login SD di lab sekolah). |
+| **Program, tugas & BK** | Program sekolah, tugas kelas, dan permintaan sesi BK dari siswa. Tugas dan program otomatis muncul di Kabar siswa. |
+| **Tim & pengaturan** | Undang staf per peran (wali kelas, Guru BK, petugas pemulihan akun) dan kebijakan cara masuk siswa per jenjang. Khusus admin. |
+
+Sekolah baru mendaftar lewat `/portal` (pilih **Daftarkan sekolah**), lalu diverifikasi sebelum bisa membuat akun siswa. Staf yang punya kode undangan bergabung lewat **Punya kode staf?**.
+
+### 3. Web pemerintah (SAVORA Protect)
+
+Untuk pemerintah daerah. Tujuannya satu: **menentukan sekolah mana yang perlu sosialisasi lebih dulu**. Pemerintah tidak menerima laporan, tidak membuka kasus, dan tidak melihat isi laporan atau identitas siapa pun. Yang tampil hanya jumlah.
+
+| Menu | Isi |
+|---|---|
+| **Beranda** | Tiga kartu (SD, SMP, SMA): total laporan per jenjang dan tiga sekolah dengan laporan terbanyak. |
+| **Sosialisasi** | Pilih jenjang, lalu lihat urutan sekolah dari laporan terbanyak. Per sekolah: jumlah laporan, laporan 30 hari terakhir, yang masih ditangani, yang butuh bantuan segera, jenis laporan terbanyak, dan saran (**Sosialisasi segera**, **Jadwalkan**, **Belum perlu**). |
+| **Verifikasi sekolah** | Hanya untuk akun verifikator: menyetujui pendaftaran sekolah baru. |
+
+Setiap halaman menegaskan bahwa jumlah laporan bukan bukti kesalahan sekolah, supaya data dipakai untuk pencegahan, bukan untuk menghakimi.
+
+---
 
 ## Alur perlindungan anak
 
-1. **Pelajar** membuat laporan dari aplikasinya. Pelapor tidak tampil ke publik dan bisa memantau status laporannya sendiri.
-2. **Sekolah** menerima kasus, menilai risiko, dan mencatat tindak lanjut. Jika sekolah sendiri terlibat, laporan bisa diarahkan ke peninjau independen.
-3. Petugas yang menangani melihat **riwayat kasus**: siapa mengubah apa dan kapan. Pelapor hanya melihat status dan pesan yang ditujukan kepadanya.
-4. **Pemerintah** tidak menerima laporan atau rujukan. Pemerintah hanya melihat jumlah laporan per sekolah untuk SD, SMP, dan SMA, diurutkan dari yang terbanyak, supaya sosialisasi pencegahan tepat sasaran.
+```
+Pelajar melapor ──▶ Sekolah menindaklanjuti ──▶ Pelajar melihat status
+       │                     │
+       │                     └─ (jika staf sekolah terlibat: peninjau independen)
+       ▼
+Jumlah laporan per sekolah ──▶ Pemerintah memilih sekolah untuk sosialisasi
+```
+
+1. **Pelajar** mengirim laporan dan mendapat nomor referensi. Identitasnya tidak tampil ke publik.
+2. **Tim penerimaan** memilih jalur: sekolah, atau peninjau independen bila staf sekolah terlibat.
+3. **Sekolah** menilai risiko, mencatat tindak lanjut, dan mengirim pesan ke pelajar. Catatan internal tidak pernah terlihat pelajar.
+4. **Pemerintah** hanya membaca jumlah laporan per sekolah untuk merencanakan sosialisasi.
+
+Cerita di Safe Space ditinjau moderator manusia sebelum tampil, dan moderator tidak melihat identitas penulis.
 
 ## Keunggulan
 
-- **One App, One Account, Multiple Experiences.** Satu akun dari SD sampai SMA. Tampilan, bahasa, materi, dan fitur menyesuaikan jenjang, dan akun tetap sama saat naik kelas atau pindah jenjang.
-- **Age-adaptive.** SD, SMP, dan SMA punya tampilan dan bahasa masing-masing. Safe Space hanya untuk SMP dan SMA.
-- **Pencegahan sekaligus penanganan.** Edukasi untuk mencegah masalah, jalur lapor ketika masalah terjadi, dan sosialisasi tepat sasaran dari jumlah laporan.
-- **Akses inklusif.** Kode sekolah tidak wajib. Pelajar tetap bisa belajar dan mencari bantuan meskipun sekolahnya belum terhubung.
-- **Privacy by design.** Hak akses ditentukan oleh penugasan di database, bukan oleh pilihan peran di layar. Tabel sensitif tidak bisa diakses langsung dari browser. Moderator tidak melihat identitas penulis, dan pelapor tidak melihat catatan internal.
+- **Satu akun dari SD sampai SMA.** Tampilan, bahasa, materi, dan fitur menyesuaikan jenjang; akun tetap sama saat naik jenjang.
+- **Pencegahan dan penanganan dalam satu tempat.** Edukasi, jalur lapor, tindak lanjut sekolah, dan sosialisasi berbasis data.
+- **Privacy by design.** Tabel sensitif tidak bisa dibaca langsung dari browser. Setiap aksi dicek di server dan oleh Row Level Security. Pemerintah hanya menerima angka.
+- **Akses inklusif.** Kode sekolah tidak wajib; pelajar tetap bisa belajar dan mencari bantuan meski sekolahnya belum terhubung.
+- **Ramah semua pengguna.** HTML semantik, navigasi keyboard, kontras cukup, dan menghormati pengaturan kurangi gerakan.
+
+---
 
 ## Teknologi
 
-- **Next.js 16** (App Router, Server Components, Server Actions), **React 19**, **TypeScript** strict
-- **Tailwind CSS 4** dan CSS Modules
-- **Supabase**: PostgreSQL, Auth, Row Level Security, fungsi RPC `SECURITY DEFINER` di schema `private`
-- **Vitest** dan **Playwright** untuk pengujian
-- Hosting di **Vercel**
+| Lapisan | Teknologi |
+|---|---|
+| Frontend dan backend | Next.js 16 (App Router, Server Components, Server Actions), React 19, TypeScript strict |
+| Tampilan | Tailwind CSS 4 dan CSS Modules, ikon Lucide, font Fontsource |
+| Database dan auth | Supabase: PostgreSQL, Auth (email dan Google), Row Level Security, fungsi `SECURITY DEFINER` di schema `private` |
+| Notifikasi | Web Push (VAPID) dan service worker |
+| Pengujian | Vitest (unit), Playwright (end-to-end), tes SQL yang selalu di-rollback |
+| Hosting | Vercel, deploy otomatis dari GitHub |
 
-## Struktur folder
+Dibuat dari nol tanpa template dan tanpa website builder. Ikon dan font berasal dari pustaka open source.
+
+## Struktur repository
 
 ```
-app/                 halaman (App Router); /pemerintah, /sekolah lewat (workspace)/[role], /sd, /smp, /sma
-components/          komponen per area: government, school, protection, student-app, ...
+app/                 halaman (App Router): /sd, /smp, /sma, /sekolah, /pemerintah, /portal
+components/          komponen per area: student-app, school, government, protection, landing
 lib/                 logika bersama: auth, protection, learning, supabase
-supabase/migrations/ skema database berurutan (RLS, fungsi, data materi)
-supabase/tests/      tes SQL yang selalu di-rollback
+supabase/migrations/ skema database berurutan (tabel, RLS, fungsi, materi belajar)
+supabase/tests/      tes SQL untuk hak akses dan alur kasus
+scripts/             skrip data demo fiktif dan pemeriksaan
 tests/               tes unit (Vitest) dan tests/e2e (Playwright)
 docs/                dokumentasi teknis
 ```
@@ -104,7 +152,7 @@ npx supabase db push         # terapkan migrasi ke proyek Supabase kamu
 npm run dev                  # http://localhost:3000
 ```
 
-Variabel lingkungan ada di [.env.example](.env.example): URL dan kunci Supabase, `SAVORA_AUTH_SECRET`, OAuth Google, dan kunci VAPID untuk notifikasi.
+Variabel lingkungan ada di [.env.example](.env.example): URL dan kunci Supabase, `SAVORA_AUTH_SECRET`, OAuth Google, dan kunci VAPID.
 
 ## Pengujian
 
@@ -116,10 +164,11 @@ npm run test:e2e      # Playwright, butuh akun demo di .env.demo.local
 npm run build
 ```
 
-Tes yang menulis ke database demo hanya jalan dengan `RUN_WRITE_TESTS=1`. Tes SQL di `supabase/tests/` dijalankan ke proyek demo dan selalu di-rollback.
+Tes yang menulis ke database demo hanya jalan dengan `RUN_WRITE_TESTS=1`. Tes SQL di `supabase/tests/` selalu diakhiri `rollback`, jadi tidak meninggalkan data.
 
 ## Dokumentasi
 
+- [Panduan demo](docs/demo-guide.md)
 - [Arsitektur](docs/architecture.md)
 - [Alur perlindungan](docs/protection-workflow.md)
 - [Hak akses](docs/permissions.md)

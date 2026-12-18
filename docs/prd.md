@@ -7,7 +7,7 @@ Menyatukan pembelajaran, pencegahan perundungan, ruang dukungan termoderasi, lap
 - Pelajar SD membutuhkan materi sesuai kelas, latihan yang menyemangati, dan bantuan sederhana.
 - Pelajar SMP dan SMA membutuhkan pembelajaran, komunitas sesuai usia, ruang berbagi termoderasi, dan jalur laporan privat.
 - Petugas sekolah membutuhkan penugasan dan tindak lanjut kasus sesuai kewenangan.
-- Petugas lembaga membutuhkan rujukan dan analitik agregat sesuai kewenangan.
+- Pemerintah daerah membutuhkan urutan sekolah berdasarkan jumlah laporan (tanpa isi laporan atau identitas) untuk menentukan sosialisasi pencegahan.
 - Moderator membutuhkan antrean moderasi tanpa akses ke kasus yang tidak terkait.
 
 ## Alur dan kriteria penerimaan

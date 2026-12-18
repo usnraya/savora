@@ -25,7 +25,7 @@ Supabase
 - **Server dulu.** Halaman memakai Server Components. Komponen klien hanya untuk bagian yang memang interaktif (kuis, pemindai QR, menu).
 - **Database yang memutuskan hak akses.** Setiap fungsi RPC memeriksa `auth.uid()` dan penugasan di tabel privat, misalnya keanggotaan sekolah, keanggotaan pemerintah, atau petugas yang ditugaskan ke rujukan. Peran yang dipilih di layar dan metadata JWT tidak dipakai sebagai dasar izin.
 - **Tabel tidak dibuka ke klien.** Tabel sensitif berada di schema `private`. Klien hanya bisa memanggil fungsi `SECURITY DEFINER` dengan `search_path` kosong.
-- **Satu status kasus untuk semua pihak.** Sekolah dan Pusat Perlindungan memperbarui status kasus yang sama. Setiap perubahan tercatat di `private.case_status_history` (hanya-tambah) dan tampil sebagai riwayat koordinasi.
+- **Satu status kasus, satu riwayat.** Petugas yang ditugaskan memperbarui status kasus. Setiap perubahan tercatat di `private.case_status_history` (hanya-tambah) dan tampil sebagai riwayat kasus. Pemerintah tidak membuka kasus; ia hanya membaca jumlah per sekolah.
 
 ## Alur perlindungan
 
