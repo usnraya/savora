@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Award, BellOff, CheckCircle2, ChevronRight, FileText, HeartHandshake, MessageCircle, PencilLine, XCircle } from 'lucide-react';
+import { Award, BellOff, CheckCircle2, ChevronRight, ClipboardList, FileText, HeartHandshake, Megaphone, MessageCircle, PencilLine, XCircle } from 'lucide-react';
 import type { StudentType } from '@/components/student-app/student-shell';
 import { StudentTitle } from '@/components/student-app/student-ui';
 import styles from '@/components/student-app/teen.module.css';
@@ -16,6 +16,8 @@ const icons: Record<InboxItem['tone'], React.ReactNode> = {
   reply: <MessageCircle size={20} aria-hidden="true" />,
   best: <Award size={20} aria-hidden="true" />,
   report: <FileText size={20} aria-hidden="true" />,
+  task: <ClipboardList size={20} aria-hidden="true" />,
+  program: <Megaphone size={20} aria-hidden="true" />,
 };
 
 // The student's inbox. Loaded first (so new items are highlighted), then marked as seen.
@@ -34,11 +36,11 @@ export async function InboxView({ type }: { type: StudentType }) {
   const fresh = items ? freshCount(items) : 0;
   return (
     <>
-      <StudentTitle title="Kabar" subtitle={fresh > 0 ? `${fresh} kabar baru untukmu` : 'Kabar tentang cerita, pertanyaan, dan laporanmu.'} />
+      <StudentTitle title="Kabar" subtitle={fresh > 0 ? `${fresh} kabar baru untukmu` : 'Kabar tentang tugas sekolah, cerita, pertanyaan, dan laporanmu.'} />
       {items === null ? (
         <div className={styles.empty} style={{ marginTop: 14 }}>Kabar belum dapat dimuat. Coba lagi sebentar lagi.</div>
       ) : items.length === 0 ? (
-        <div className={styles.empty} style={{ marginTop: 14 }}><BellOff size={26} aria-hidden="true" />Belum ada kabar. Kalau ceritamu didukung, pertanyaanmu dijawab, atau laporanmu diperbarui, kabarnya muncul di sini.</div>
+        <div className={styles.empty} style={{ marginTop: 14 }}><BellOff size={26} aria-hidden="true" />Belum ada kabar. Kalau ada tugas dari sekolah, ceritamu didukung, pertanyaanmu dijawab, atau laporanmu diperbarui, kabarnya muncul di sini.</div>
       ) : days.map((day) => (
         <section key={day.label} className={styles.section} aria-label={day.label}>
           <h2 className={styles.dayHead}>{day.label}</h2>

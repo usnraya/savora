@@ -61,7 +61,7 @@ describe('notification target', () => {
   it('opens the own Kabar for SD, SMP and SMA students', () => {
     for (const level of ['sd', 'smp', 'sma']) expect(page).toContain(`redirect('/${level}/app/kabar')`);
   });
-  it('lets SD Kabar show only report news', () => {
-    expect(readFileSync('app/sd/app/kabar/page.tsx', 'utf8')).toMatch(/events\.filter\(\(e\) => e\.area === 'lapor'\)/);
+  it('lets SD Kabar show only report and school news', () => {
+    expect(readFileSync('app/sd/app/kabar/page.tsx', 'utf8')).toMatch(/events\.filter\(\(e\) => e\.area === 'lapor' \|\| e\.area === 'sekolah'\)/);
   });
 });

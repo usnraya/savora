@@ -224,6 +224,8 @@
 .n_reply { background: var(--accent-soft); color: var(--accent); }
 .n_best { background: #fff5d6; color: #8a5a00; }
 .n_report { background: #e7e9fb; color: #3f47b5; }
+.n_task { background: #e3f4ec; color: #17734a; }
+.n_program { background: #ffece3; color: #a2461b; }
 .inboxBody { display: grid; flex: 1; gap: 2px; min-width: 0; }
 .inboxBody strong { font-size: 14px; line-height: 1.35; }
 .inboxBody small { color: #3d5068; font-size: 13px; line-height: 1.45; }

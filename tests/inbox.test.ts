@@ -96,4 +96,26 @@ describe('migration 30', () => {
     expect(selected.length).toBe(7);
     for (const columns of selected) expect(columns).not.toMatch(/user_id|author_id|reporter_id|alias|body/);
   });
+  it('migration 39 adds school tasks and programs without exposing who wrote them', () => {
+    const school = readFileSync('supabase/migrations/20261218000039_school_task_notifications.sql', 'utf8');
+    const events = school.slice(school.indexOf('create or replace function private.student_events'), school.indexOf('-- 2. Push'));
+    const selected = [...events.matchAll(/select ([\s\S]*?)\n\s*from /g)].map((m) => m[1]);
+    expect(selected.length).toBe(9);
+    for (const columns of selected) expect(columns).not.toMatch(/user_id|author_id|reporter_id|created_by|alias|body/);
+    expect(school).toMatch(/revoke all on function private\.student_events\(uuid\)/);
+  });
+});
+
+describe('school news in Kabar', () => {
+  it('links tasks and programs to Sekolahku of the same level', () => {
+    const items = inboxItems([
+      ev('class_task', '2026-12-18T02:00:00Z', { area: 'sekolah', detail: 'Rangkum bab 3', unread: true }),
+      ev('school_program', '2026-12-18T01:00:00Z', { area: 'sekolah', detail: 'Pekan Literasi' }),
+    ], '/sma/app');
+    expect(items.map((i) => [i.tone, i.title, i.text, i.href])).toEqual([
+      ['task', 'Ada tugas baru dari sekolah', 'Rangkum bab 3', '/sma/app/sekolah'],
+      ['program', 'Ada program sekolah baru', 'Pekan Literasi', '/sma/app/sekolah'],
+    ]);
+    expect(freshCount(items)).toBe(1);
+  });
 });

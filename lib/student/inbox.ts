@@ -1,10 +1,10 @@
 import { caseStatuses, label, storyCategories, supports } from '@/lib/protection/labels';
 import { studyTopics } from '@/lib/learning/study-content';
 
-export type InboxArea = 'kabar' | 'safe_space' | 'komunitas' | 'lapor';
+export type InboxArea = 'kabar' | 'safe_space' | 'komunitas' | 'lapor' | 'sekolah';
 export type InboxEvent = { area: Exclude<InboxArea, 'kabar'>; kind: string; ref_id: string; detail: string | null; occurred_at: string; unread: boolean };
 export type Unread = { kabar: number; safe_space: number; komunitas: number; lapor: number };
-export type InboxItem = { key: string; tone: 'support' | 'ok' | 'fix' | 'no' | 'reply' | 'best' | 'report'; title: string; text: string; href: string; at: string; unread: boolean; count: number; fresh: number };
+export type InboxItem = { key: string; tone: 'support' | 'ok' | 'fix' | 'no' | 'reply' | 'best' | 'report' | 'task' | 'program'; title: string; text: string; href: string; at: string; unread: boolean; count: number; fresh: number };
 
 export const noUnread: Unread = { kabar: 0, safe_space: 0, komunitas: 0, lapor: 0 };
 
@@ -48,6 +48,9 @@ export function inboxItems(events: InboxEvent[], base: string): InboxItem[] {
         items.push(first);
         continue;
       }
+      // Written by the school's staff; the title is shown as given, the details stay in Sekolahku.
+      case 'class_task': item = { tone: 'task', title: 'Ada tugas baru dari sekolah', text: e.detail ?? 'Lihat tugasnya di Sekolahku.', href: `${base}/sekolah` }; break;
+      case 'school_program': item = { tone: 'program', title: 'Ada program sekolah baru', text: e.detail ?? 'Lihat programnya di Sekolahku.', href: `${base}/sekolah` }; break;
       default: item = null;
     }
     if (item) items.push({ ...item, key: `${e.kind}:${e.ref_id}:${e.occurred_at}`, at: e.occurred_at, unread: e.unread, count: 1, fresh: e.unread ? 1 : 0 });

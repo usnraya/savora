@@ -15,14 +15,14 @@ export const dynamic = 'force-dynamic';
 
 type Reminder = { key: string; href: string; icon: SdIconName; tone: string; title: string; text: string };
 
-// SD Kabar: news about the child's own reports (the only SD events), then friendly reminders
+// SD Kabar: news from the child's school (tasks, programs) and their own reports, then friendly reminders
 // worked out from their progress. Loaded first so new items are highlighted, then marked as seen.
 export default async function SdKabar() {
   const supabase = await authedClient(false);
   const [eventsResult, progress, plan] = await Promise.all([call<InboxEvent[]>(supabase, 'my_inbox'), loadProgress(supabase), loadPlan()]);
   const events = guard(eventsResult);
   if (events) await markSeen(supabase, 'kabar');
-  const items = events ? inboxItems(events.filter((e) => e.area === 'lapor'), '/sd/app') : null;
+  const items = events ? inboxItems(events.filter((e) => e.area === 'lapor' || e.area === 'sekolah'), '/sd/app') : null;
   const days: { label: string; items: InboxItem[] }[] = [];
   for (const item of items ?? []) {
     const label = dayLabel(item.at);
@@ -44,9 +44,9 @@ export default async function SdKabar() {
       <p className={styles.muted} style={{ margin: '4px 0 0' }}>{fresh > 0 ? `Ada ${fresh} kabar baru untukmu.` : 'Kabar untukmu ada di sini. Hanya kamu yang bisa melihatnya.'}</p>
 
       <section className={styles.section} aria-labelledby="kabar-laporan">
-        <h2 id="kabar-laporan">Kabar laporanmu</h2>
+        <h2 id="kabar-laporan">Kabar untukmu</h2>
         {items === null ? <Empty>Kabar belum dapat dimuat. Coba lagi sebentar lagi.</Empty>
-          : items.length === 0 ? <Empty>Belum ada kabar. Kalau laporanmu diperbarui, kabarnya muncul di sini.</Empty>
+          : items.length === 0 ? <Empty>Belum ada kabar. Kalau ada tugas dari sekolah atau laporanmu diperbarui, kabarnya muncul di sini.</Empty>
           : days.map((day) => (
             <div key={day.label}>
               <h3 className={styles.kabarDay}>{day.label}</h3>
@@ -54,7 +54,7 @@ export default async function SdKabar() {
                 {day.items.map((item) => (
                   <li key={item.key}>
                     <Link href={item.href} className={`${styles.row} ${item.unread ? styles.kabarNew : ''}`}>
-                      <span className={`${styles.bubble} ${styles.mint}`}><SdIcon name="bantuan" size={44} /></span>
+                      <span className={`${styles.bubble} ${item.tone === 'task' ? styles.sky : item.tone === 'program' ? styles.sun : styles.mint}`}><SdIcon name={item.tone === 'task' ? 'belajar' : item.tone === 'program' ? 'misi' : 'bantuan'} size={44} /></span>
                       <span className={styles.rowBody}>
                         <strong>{item.title}{item.unread && <span className={styles.newTag}>Baru</span>}</strong>
                         <small>{item.text}</small>
