@@ -1,0 +1,174 @@
+/* Picture examples in SD lessons: big, bright, rounded, and readable on a small phone. */
+
+.figure {
+  margin: 14px 0 4px;
+  padding: 14px;
+  border: 2px solid #e4ecfa;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fbfdff, #f3f8ff);
+}
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.head strong { color: #17305c; font-size: 15px; line-height: 1.3; }
+.badge { padding: 3px 9px; border-radius: 999px; background: #ffd84d; color: #4a3500; font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+.stage { display: grid; gap: 12px; }
+.figure figcaption { margin-top: 12px; color: #40536f; font-size: 13px; line-height: 1.55; }
+
+.emoji { display: inline-block; font-size: 26px; line-height: 1; }
+.equation { margin: 0; justify-self: center; padding: 8px 16px; border-radius: 14px; background: #fff; color: #17305c; font-size: 20px; font-weight: 700; box-shadow: 0 6px 16px -12px #1d4ed8; text-align: center; }
+.equation b { color: #1d4ed8; font-size: 24px; }
+
+/* Tones */
+.t_sun { background: #fff3c4; }
+.t_sky { background: #e2efff; }
+.t_mint { background: #dcf5e7; }
+.t_peach { background: #ffe5d6; }
+.t_lilac { background: #ece6ff; }
+.t_rose { background: #ffe1ea; }
+
+/* Adding and taking away */
+.mathRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.pile { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 220px; padding: 10px 12px; border-radius: 16px; }
+.op { color: #1d4ed8; font-size: 28px; font-weight: 800; }
+.gone { position: relative; opacity: .35; filter: grayscale(.6); }
+.gone::after { content: ''; position: absolute; left: -2px; right: -2px; top: 50%; height: 3px; border-radius: 2px; background: #e0473a; transform: rotate(-35deg); }
+
+/* Equal groups (multiplication and division) */
+.groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.group { display: grid; justify-items: center; gap: 6px; min-width: 84px; padding: 10px 10px 8px; border: 2px dashed #b9cdf3; border-radius: 50% / 38%; background: #fff; }
+.groupItems { display: grid; grid-template-columns: repeat(3, auto); gap: 2px 4px; justify-content: center; }
+.groupItems .emoji { font-size: 22px; }
+.group small { color: #52647a; font-size: 11px; font-weight: 700; }
+
+/* 100 grid */
+.grid100 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: min(100%, 220px); justify-self: center; }
+.grid100 i { aspect-ratio: 1; border-radius: 3px; background: #e3ebf8; }
+.grid100 .cellOn { background: #ff9f43; }
+
+/* Fractions */
+.pies { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 10px; }
+.pieItem { display: grid; justify-items: center; gap: 6px; padding: 10px 6px; border-radius: 16px; background: #fff; }
+.pieItem p { margin: 0; color: #17305c; font-size: 15px; font-weight: 700; }
+.pieItem b { color: #1d4ed8; }
+.pie { width: 72px; height: 72px; }
+.pie path { stroke: #fff; stroke-width: 2.5; }
+.pieOn { fill: #ff9f43; }
+.pieOff { fill: #e3ebf8; }
+.frac { font-size: 15px; }
+.frac sup, .frac sub { font-size: 12px; }
+
+/* Tens and ones */
+.placeRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.placeCell { display: flex; align-items: center; gap: 10px; }
+.compare { color: #1d4ed8; font-size: 30px; font-weight: 800; }
+.place { display: grid; justify-items: center; gap: 8px; padding: 10px 12px; border-radius: 16px; background: #fff; }
+.placeBlocks { display: flex; align-items: flex-end; gap: 8px; min-height: 104px; }
+.rods { display: flex; gap: 3px; }
+.rod { display: grid; grid-template-rows: repeat(10, 9px); gap: 1px; padding: 1px; border-radius: 3px; background: #2f6fe0; }
+.rod i { width: 9px; border-radius: 1px; background: #8fb6ff; }
+.ones { display: grid; grid-template-columns: repeat(2, 10px); gap: 2px; }
+.ones i { width: 10px; height: 10px; border-radius: 2px; background: #ff9f43; }
+.placeLabel { display: grid; justify-items: center; margin: 0; }
+.placeLabel strong { color: #17305c; font-size: 22px; line-height: 1.1; }
+.placeLabel span { color: #52647a; font-size: 12px; font-weight: 700; }
+
+/* Boxes */
+.box { width: min(100%, 270px); justify-self: center; overflow: visible; }
+.box text { fill: #17305c; font-size: 11px; font-weight: 700; }
+.boxFront { fill: #8fb6ff; stroke: #1d4ed8; stroke-width: 1.5; stroke-linejoin: round; }
+.boxTop { fill: #c9dcff; stroke: #1d4ed8; stroke-width: 1.5; stroke-linejoin: round; }
+.boxSide { fill: #5f93f0; stroke: #1d4ed8; stroke-width: 1.5; stroke-linejoin: round; }
+.boxDepth { font-size: 10px; }
+
+/* Steps in a row */
+.chain { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chain li { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; width: 96px; text-align: center; }
+.chain li + li::before { content: '→'; position: absolute; left: -12px; top: 18px; color: #1d4ed8; font-size: 18px; font-weight: 800; }
+.chainIcon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #fff; box-shadow: 0 6px 14px -10px #1d4ed8; }
+.chainIcon .emoji { font-size: 30px; }
+.chain strong { color: #17305c; font-size: 13px; line-height: 1.3; }
+.chain small { padding: 1px 8px; border-radius: 999px; background: #e2efff; color: #1d4ed8; font-size: 11px; font-weight: 700; }
+
+/* Picture cards */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tiles li { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 12px 8px; border-radius: 18px; text-align: center; }
+.tileEmoji { font-size: 34px; line-height: 1.1; }
+.tiles strong { color: #17305c; font-size: 14px; line-height: 1.25; }
+.tiles span:not(.tileEmoji) { color: #40536f; font-size: 12px; line-height: 1.4; }
+.tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Two baskets */
+.sort { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bin { padding: 10px; border-radius: 18px; }
+.bin h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; color: #17305c; font-size: 14px; }
+.bin h4 .emoji { font-size: 20px; }
+.bin ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.bin li { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 12px; background: rgb(255 255 255 / .85); color: #24364f; font-size: 12.5px; line-height: 1.35; }
+.bin li .emoji { flex: none; font-size: 20px; }
+
+/* Syllables */
+.words { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.words li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 16px; background: #fff; }
+.wordEmoji { font-size: 32px; }
+.parts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.partWrap { display: inline-flex; align-items: center; gap: 6px; }
+.partA, .partB { padding: 4px 12px; border-radius: 10px; font-size: 20px; font-weight: 800; }
+.partA { background: #ffe5d6; color: #b4400f; }
+.partB { background: #e2efff; color: #1d4ed8; }
+.joiner { color: #52647a; font-size: 20px; font-weight: 800; }
+.whole { color: #17305c; font-size: 22px; }
+
+/* Sentences and punctuation */
+.sentences { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sentences li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 10px 12px; border-radius: 16px; background: #fff; }
+.sentence { color: #17305c; font-size: 17px; }
+.cap { padding: 0 3px; border-radius: 6px; background: #dcf5e7; color: #0f7a43; }
+.mark { margin-left: 2px; padding: 0 7px; border-radius: 8px; background: #ffd84d; color: #4a3500; }
+.sentences small { padding: 2px 10px; border-radius: 999px; background: #e2efff; color: #1d4ed8; font-size: 12px; font-weight: 700; }
+
+/* Paragraph with the main idea marked */
+.paragraph { margin: 0; padding: 12px 14px; border-radius: 16px; background: #fff; color: #17305c; font-size: 15px; line-height: 1.9; }
+.main { padding: 1px 4px; border-radius: 6px; background: #ffe27a; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.support { padding: 1px 4px; border-radius: 6px; background: #e2efff; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; font-size: 12px; font-weight: 700; color: #17305c; }
+
+/* Word pairs */
+.pairs { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pairs li { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.pairs span { padding: 8px 10px; border-radius: 14px; background: #fff; color: #17305c; font-size: 16px; font-weight: 700; text-align: center; }
+.pairs b { color: #1d4ed8; font-size: 22px; }
+
+/* Solar system */
+.solar { display: grid; gap: 10px; }
+.sun { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 12px; border-radius: 16px; background: linear-gradient(90deg, #ffd84d, #fff3c4); color: #4a3500; font-size: 15px; font-weight: 800; }
+.sun span { width: 34px; height: 34px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff7b0, #ffb400 70%); box-shadow: 0 0 16px 4px rgb(255 190 0 / .5); }
+.sun small { color: #6b5200; font-size: 11px; font-weight: 700; }
+.planets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 4px; margin: 0; padding: 12px 6px; border-radius: 16px; background: linear-gradient(180deg, #14244d, #1e3a7a); counter-reset: planet; list-style: none; }
+.planets li { display: grid; justify-items: center; align-content: end; gap: 4px; min-height: 62px; counter-increment: planet; }
+.planets small { color: #fff; font-size: 10.5px; font-weight: 700; }
+.planets small::before { content: counter(planet) '. '; color: #ffd84d; }
+.planet { width: var(--size); height: var(--size); border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / .55), var(--color) 60%); }
+.ring { position: relative; }
+.ring::after { content: ''; position: absolute; left: -30%; right: -30%; top: 42%; height: 18%; border: 2px solid #f3dfae; border-radius: 50%; transform: rotate(-14deg); }
+
+/* Breathing */
+.breath { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+.breathCircle { position: relative; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: radial-gradient(circle, #bfe3ff, #6fb3ff); color: #0d2a5c; font-size: 14px; font-weight: 800; animation: breathe 8s ease-in-out infinite; }
+.breathCircle span { position: absolute; }
+.exhale { opacity: 0; }
+.inhale { animation: say-in 8s steps(1) infinite; }
+.exhale { animation: say-out 8s steps(1) infinite; }
+.breathSteps { margin: 0; padding-left: 20px; color: #17305c; font-size: 13px; line-height: 1.8; }
+@keyframes breathe { 0%, 100% { transform: scale(.78); } 50% { transform: scale(1); } }
+@keyframes say-in { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes say-out { 0% { opacity: 0; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .breathCircle, .inhale, .exhale { animation: none; }
+  .inhale { opacity: 1; }
+  .exhale { opacity: 0; }
+}
+
+@media (max-width: 380px) {
+  .sort { grid-template-columns: 1fr; }
+  .chain li { width: 84px; }
+}

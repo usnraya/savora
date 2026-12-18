@@ -10,6 +10,8 @@ import { OtherGrade } from '@/components/student-app/other-grade';
 import styles from '@/components/student-app/teen.module.css';
 import type { QuizId } from '@/lib/learning/content';
 import { sdLessons } from '@/lib/learning/sd-lessons';
+import { sdVisuals } from '@/lib/learning/sd-visuals';
+import { SdVisualFigure } from '@/components/student-app/sd-visual';
 import { loadPlan, loadProgress } from '@/lib/learning/server';
 import { authedClient } from '@/lib/protection/rpc';
 
@@ -23,6 +25,7 @@ export default async function Lesson({ params }: { params: Promise<{ id: string 
   const done = progress?.completed_quizzes.includes(lesson.id) ?? false;
   const count = lesson.questions.length;
   const last = lesson.cards.length - 1;
+  const visuals = sdVisuals[lesson.id];
 
   return (
     <>
@@ -53,7 +56,9 @@ export default async function Lesson({ params }: { params: Promise<{ id: string 
               <div className={styles.stepBody}>
                 <h3>{card.title}</h3>
                 <p>{card.text}</p>
+                {i !== last && visuals.filter((v) => v.after === i).map((v) => <SdVisualFigure key={v.title} item={v} />)}
                 {i === last && lesson.example && <LessonBlock block={{ kind: 'examples', label: lesson.example.title, items: [{ tag: 'Contoh', text: lesson.example.text }] }} />}
+                {i === last && visuals.filter((v) => v.after === i).map((v) => <SdVisualFigure key={v.title} item={v} />)}
                 {i === last && <LessonBlock block={{ kind: 'tip', text: `**Ingat ya!** ${lesson.remember}` }} />}
               </div>
             </li>
