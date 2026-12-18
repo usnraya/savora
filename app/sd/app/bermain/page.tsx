@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Play } from 'lucide-react';
-import { PlayScene, Sticker, type StickerName } from '@/components/student-app/kids';
+import { Sticker, type StickerName } from '@/components/student-app/kids';
+import { HeroKid } from '@/components/student-app/hero-kid';
 import { LessonIcon } from '@/components/student-app/lesson-icon';
 import { SdIcon } from '@/components/student-app/sd-icon';
 import { claimChallenge } from '@/app/sd/progres/actions';
@@ -90,7 +91,7 @@ export default async function Play_({ searchParams }: { searchParams: Promise<{ 
       <AppHeader title="Bermain" />
       <section className={styles.banner} aria-labelledby="lq">
         <div><h2 id="lq">Learning Quest</h2><p>Belajar sambil bermain dan kumpulkan XP!</p></div>
-        <div className={styles.bannerArt}><PlayScene /></div>
+        <div className={styles.bannerArt}><HeroKid level="sd" who="putra" /></div>
       </section>
       <Flash code={sp.pesan} />
       <Tabs base="/sd/app/bermain" current={tab} items={tabs} />

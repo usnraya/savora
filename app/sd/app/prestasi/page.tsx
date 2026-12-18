@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AchieveScene } from '@/components/student-app/kids';
+import { HeroKid } from '@/components/student-app/hero-kid';
 import { SdIcon } from '@/components/student-app/sd-icon';
 import { AppHeader, Flash, Tabs, XpCard, pick } from '@/components/student-app/ui';
 import { RankList, scopeIds, type RankData } from '@/components/student-app/rank-list';
@@ -33,7 +33,7 @@ export default async function Achievements({ searchParams }: { searchParams: Pro
           <h2 id="keren">{progress && progress.total_xp > 0 ? 'Keren!' : 'Ayo mulai!'}</h2>
           <p>{progress ? `Kamu sudah mengumpulkan ${progress.total_xp} XP.` : 'Progresmu belum bisa dibuka sekarang.'}</p>
         </div>
-        <div className={styles.bannerArt}><AchieveScene /></div>
+        <div className={styles.bannerArt}><HeroKid level="sd" who="putri" /></div>
       </section>
       <Tabs base="/sd/app/prestasi" current={tab} items={tabs} />
       <Flash code={sp.pesan} />

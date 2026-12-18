@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { PushToggle } from '@/components/student-app/push-toggle';
 import { SchoolLinkCard } from '@/components/student-app/school-link-card';
 import { pushCookie } from '@/lib/push/subscription';
-import { FaceAvatar } from '@/components/student-app/kids';
+import { HeroKidFace } from '@/components/student-app/hero-kid';
 import { logout } from '@/app/login/actions';
 import { AppHeader, Flash, XpCard } from '@/components/student-app/ui';
 import { RankNameForm } from '@/components/student-app/rank-name-form';
@@ -56,7 +56,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
     <>
       <AppHeader title="Profil" />
       <section className={`${styles.hero} ${styles.profileHero}`} aria-labelledby="nama">
-        <span className={styles.avatar}><FaceAvatar hair="curly" skin="#E2A97E" /></span>
+        <span className={styles.avatar}><HeroKidFace level="sd" who="putri" /></span>
         <div>
           <h2 id="nama">{name.ok ? name.data.pseudonym : 'Sahabat Savora'}</h2>
           <p>SD · {progress ? `Level ${progress.level} · ${levelTitle(progress.level)}` : 'Level belum dimuat'}</p>

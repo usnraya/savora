@@ -50,16 +50,9 @@ describe('XpCard', () => {
 });
 
 describe('kids artwork', () => {
-  it('renders every scene and sticker with accessible labels and no external images', async () => {
+  it('renders every sticker as decorative', async () => {
     const k = await import('../components/student-app/kids');
-    for (const Scene of [k.HomeScene, k.LearnScene, k.PlayScene, k.AchieveScene, k.HelpScene]) {
-      const html = renderToStaticMarkup(createElement(Scene));
-      expect(html).toContain('role="img"');
-      expect(html).toMatch(/aria-label="[^"]{15,}"/);
-      expect(html).not.toMatch(/<img|https?:/);
-    }
     const names = ['book', 'game', 'trophy', 'hearts', 'ring', 'target', 'calc', 'abc', 'leaf', 'globe', 'flag', 'shield', 'gift', 'medal', 'lock', 'star', 'alert', 'users'] as const;
     for (const name of names) expect(renderToStaticMarkup(createElement(k.Sticker, { name })), name).toContain('aria-hidden="true"');
-    expect(renderToStaticMarkup(createElement(k.FaceAvatar))).toContain('role="img"');
   });
 });

@@ -1,5 +1,5 @@
 import { BookOpen, FileText, HeartHandshake, LifeBuoy } from 'lucide-react';
-import { TeenScene } from '@/components/student-app/teen-art';
+import { HeroKid } from '@/components/student-app/hero-kid';
 import { Row, StudentNotice, StudentTitle } from '@/components/student-app/student-ui';
 import styles from '@/components/student-app/app.module.css';
 
@@ -7,7 +7,7 @@ export default function Help() {
   return (
     <>
       <StudentTitle title="Savora Shield" back="/sma/app" subtitle="Kamu berhak merasa aman dan didengar." />
-      <section className={styles.studentHero} aria-label="Panduan bantuan"><div><h2>Butuh bantuan?</h2><p>Cerita, lapor, atau cari langkah yang bisa kamu lakukan.</p></div><div className={styles.studentHeroArt}><TeenScene grade="sma" kind="help" /></div></section>
+      <section className={styles.studentHero} aria-label="Panduan bantuan"><div><h2>Butuh bantuan?</h2><p>Cerita, lapor, atau cari langkah yang bisa kamu lakukan.</p></div><div className={styles.studentHeroArt}><HeroKid level="sma" who="putri" /></div></section>
       <StudentNotice safety>Jika ada bahaya sekarang, pergi ke tempat aman dan segera hubungi orang dewasa tepercaya atau layanan darurat setempat. SAVORA bukan layanan darurat. Prototipe ini tidak menerima laporan nyata.</StudentNotice>
       <section className={styles.studentSection} aria-labelledby="pilihan"><h2 id="pilihan">Pilihan bantuan</h2><ul className={styles.studentList}>
         <li><Row href="/sma/app/lapor" icon={<FileText size={22} aria-hidden="true" />} title="Lapor kejadian" text="Buat laporan fiktif dan lihat perkembangannya." /></li>

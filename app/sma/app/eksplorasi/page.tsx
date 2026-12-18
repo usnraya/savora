@@ -1,6 +1,6 @@
 import { BookHeart, Compass, GraduationCap, Target } from 'lucide-react';
 import { Row, StudentNotice, StudentTitle } from '@/components/student-app/student-ui';
-import { TeenScene } from '@/components/student-app/teen-art';
+import { HeroKid } from '@/components/student-app/hero-kid';
 import { authedClient, call, guard } from '@/lib/protection/rpc';
 import styles from '@/components/student-app/app.module.css';
 
@@ -13,7 +13,7 @@ export default async function Explore() {
   return (
     <>
       <StudentTitle title="Eksplorasi" subtitle="Kenali dirimu, lalu rencanakan langkahmu." />
-      <section className={styles.studentHero} aria-label="Eksplorasi masa depan"><div><h2>Bukan perlombaan.</h2><p>Semua di sini pribadi dan tidak dibandingkan dengan siapa pun.</p></div><div className={styles.studentHeroArt}><TeenScene grade="sma" kind="explore" /></div></section>
+      <section className={styles.studentHero} aria-label="Eksplorasi masa depan"><div><h2>Bukan perlombaan.</h2><p>Semua di sini pribadi dan tidak dibandingkan dengan siapa pun.</p></div><div className={styles.studentHeroArt}><HeroKid level="sma" who="putra" /></div></section>
       <ol className={styles.studentList}>
         <li><Row href="/sma/app/eksplorasi/minat" icon={<Compass size={22} aria-hidden="true" />} title="1. Minat dan kekuatan" text="18 pernyataan singkat, sekitar 3 menit." badge={summary ? (summary.has_profile ? 'Sudah diisi' : 'Mulai di sini') : undefined} /></li>
         <li><Row href="/sma/app/eksplorasi/jelajah" icon={<GraduationCap size={22} aria-hidden="true" />} title="2. Jelajah jurusan dan karier" text="Bidang studi, contoh profesi, dan kemampuan yang berguna." badge={summary?.has_profile ? 'Ada yang cocok untukmu' : undefined} /></li>

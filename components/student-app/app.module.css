@@ -1074,3 +1074,13 @@ button.studentRow { width: 100%; font: inherit; text-align: left; cursor: pointe
 .duelTable tr[aria-current] { background: #f2f7fe; font-weight: 700; }
 .rankCta { display: flex; justify-content: center; margin-top: 14px; }
 .rankTier { display: block; font-size: 12px; font-weight: 600; opacity: .85; }
+
+/* Hero students as the only characters in banners (cut from the home hero art). */
+.heroKid { position: relative; display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; }
+.heroKid::before { content: ''; position: absolute; left: 50%; bottom: 6%; width: 78%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgb(255 255 255 / .34), rgb(255 255 255 / .08) 62%, transparent 70%); }
+.heroKid img { position: relative; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 10px 14px rgb(8 30 90 / .28)); animation: bob 4.5s ease-in-out infinite; transform-origin: 50% 100%; }
+.heroKidFace { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.55); transform-origin: 46% 34%; }
+@media (prefers-reduced-motion: reduce) { .heroKid img { animation: none; } }
+/* Banner students stand on the banner's bottom edge and fit inside it at every width. */
+.banner .bannerArt:has(> .heroKid), .studentStage .banner .bannerArt:has(> .heroKid) { display: block; align-self: end; height: 150px; }
+@media (min-width: 700px) { .banner .bannerArt:has(> .heroKid), .studentStage .banner .bannerArt:has(> .heroKid) { height: 164px; } }

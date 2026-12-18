@@ -38,7 +38,7 @@ export default async function Home() {
 
   return (
     <>
-      <LevelHero level="sd" title={info.greeting} lead={young ? info.lead : 'Belajar, bermain, dan kumpulkan prestasimu bersama Asha.'} />
+      <LevelHero level="sd" title={info.greeting} lead={young ? info.lead : 'Belajar, bermain, dan kumpulkan prestasimu.'} />
 
       {progress ? (
         <section className={styles.levelCard} aria-label="Level dan XP">

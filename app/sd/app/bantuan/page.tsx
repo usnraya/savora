@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { UnreadTag } from '@/components/student-app/unread';
 import { ArrowRight, ChevronRight, FileText, GraduationCap, HeartHandshake, House, MapPin, MessageCircle, Siren } from 'lucide-react';
-import { HelpScene } from '@/components/student-app/kids';
+import { HeroKid } from '@/components/student-app/hero-kid';
 import { LessonIcon } from '@/components/student-app/lesson-icon';
 import { SdIcon } from '@/components/student-app/sd-icon';
 import { AppHeader } from '@/components/student-app/ui';
@@ -37,7 +37,7 @@ export default async function Help() {
           <h1 id="sendiri" className={styles.bannerLead}>Kamu tidak sendirian.</h1>
           <p>Cerita, tanya, atau minta bantuan di sini.</p>
         </div>
-        <div className={styles.bannerArt}><HelpScene /></div>
+        <div className={styles.bannerArt}><HeroKid level="sd" who="putri" /></div>
       </section>
 
       <p className={styles.repDanger} role="note"><Siren size={22} aria-hidden="true" /><span><strong>Dalam bahaya sekarang?</strong> Pergi ke tempat aman dan segera cari orang dewasa terdekat atau layanan darurat setempat. Aplikasi ini bukan layanan darurat.</span></p>
