@@ -1,6 +1,6 @@
-# Alur perlindungan (demo fiktif) — BELUM DIVERIFIKASI
+# Alur perlindungan (data fiktif)
 
-Migrasi `supabase/migrations/20261214000005_protection_workflow.sql` dan tes `supabase/tests/protection_workflow.sql` **belum pernah dijalankan**. Keduanya hanya ditulis dan ditinjau secara statis. Ini prototipe demonstrasi dengan data fiktif; bukan layanan perlindungan, bukan respons darurat, dan bukan bukti kesiapan produksi.
+Dasar skemanya ada di migrasi `20261214000005_protection_workflow.sql`. Rujukan ke pemerintah dan riwayat koordinasi ditambahkan di migrasi berikutnya, sampai `20261218000037_case_coordination.sql`. Tes `supabase/tests/protection_workflow.sql` sudah dijalankan pada proyek demo dan lulus. Alur dari sisi pengguna diuji dengan Playwright (`tests/e2e/protect.spec.ts`, `school-actions.spec.ts`, `gov-actions.spec.ts`). Semua data di dalamnya fiktif.
 
 ## Prinsip
 - Semua akses klien melalui fungsi `SECURITY DEFINER` dengan `set search_path = ''`, memeriksa `auth.uid()` dan peran tepercaya (`private.memberships`, `private.government_memberships`, `private.government_roles`, afiliasi, clearance). Metadata JWT tidak dipakai.

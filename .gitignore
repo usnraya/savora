@@ -26,3 +26,18 @@ supabase/.seed-grade.local.sql
 
 .vercel
 .env*
+
+# Catatan kerja lokal (tidak ikut repo)
+CLAUDE.md
+AGENTS.md
+PROMPT-SAVORA.md
+TASKS.md
+SAVORA-v2.md
+archive/
+archive.zip
+supabase/.temp/
+/sd/
+/New folder/
+/*.html
+tsconfig.tsbuildinfo
+test-results/

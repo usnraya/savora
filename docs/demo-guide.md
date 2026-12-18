@@ -1,16 +1,31 @@
-# Panduan demonstrasi — prototipe lokal
+# Panduan demo
 
-Gunakan hanya contoh fiktif. Jangan masukkan data pribadi atau laporan nyata. Ini bukan layanan bantuan atau respons darurat; tidak ada dukungan institusi nyata yang tersirat.
+Aplikasi: https://savora-id.vercel.app. Semua akun dan kasus di proyek demo fiktif.
 
-## Alur publik
+## Tanpa akun
 
-1. Jalankan aplikasi sesuai [panduan lokal](deployment.md), lalu buka http://localhost:3000.
-2. Buka `/sd`, lalu `/sd/belajar` untuk materi dan latihan keamanan informasi kelas 6. Coba pilihan jawaban tanpa memasukkan informasi pribadi.
-3. Buka `/sd/belajar/matematika` untuk matematika, `/sd/belajar/bahasa-indonesia` untuk ide pokok, dan `/sd/belajar/pertemanan` untuk edukasi anti-perundungan kelas 6. Jawaban dan hasil latihan hanya ada di halaman dan hilang saat dimuat ulang; tidak ada penyimpanan atau XP.
-4. Buka `/bantuan` atau `/sd/bantuan` untuk panduan mencari bantuan. Halaman ini bukan formulir laporan dan tidak menghubungi petugas.
+- `/tentang`: penjelasan singkat SAVORA.
+- `/sd/belajar`: contoh latihan SD yang bisa dicoba tanpa masuk.
+- `/bantuan` dan `/sd/bantuan`: panduan mencari bantuan.
 
-## Autentikasi opsional
+## Pelajar
 
-Akun demo fiktif dibuat operator dengan `node scripts/seed-demo.mjs` lalu SQL hasilnya dijalankan pada proyek Supabase demo; kata sandi acak tersimpan hanya di `.env.demo.local` (tidak di-commit). Jangan tampilkan kata sandi saat demo. Setelah itu operator menyalakan `demo_mode` (`private.application_settings`). Penugasan petugas ke kasus dilakukan operator dengan `private.assign_case(case_id, user_id)` lewat SQL; `node scripts/verify-workflow.mjs a|b|c` menjalankan alur lengkap (a, tugaskan, b, c).
+1. Masuk dari `/masuk`. Pelajar SMP dan SMA bisa mendaftar sendiri dengan Google di `/daftar`.
+2. Coba belajar dan latihan sampai XP bertambah, lalu lihat progres atau prestasi.
+3. Buat laporan fiktif dari menu Lapor, lalu buka laporan itu untuk melihat statusnya.
 
-Alur laporan, moderasi, penanganan kasus, rujukan, dan linimasa pelajar telah diuji dengan akun fiktif (lihat [testing.md](testing.md)). Itu bukan bukti kesiapan produksi: tidak ada proses safeguarding, moderator, atau lembaga nyata, dan XP serta dashboard institusi belum berfungsi.
+## Sekolah
+
+1. Masuk dari `/portal` dengan akun staf sekolah (wajib MFA).
+2. **Laporan kasus**: buka kasus, ubah status, isi penilaian risiko, tulis catatan, lalu rujuk ke Pusat Perlindungan.
+3. Setelah dirujuk, tab Dirujuk menampilkan apakah sudah ada petugas pemerintah yang menangani.
+
+## Pemerintah
+
+1. Masuk dari `/portal` dengan akun petugas atau supervisor Pusat Perlindungan.
+2. **Beranda** (`/pemerintah/dashboard`): ringkasan rujukan dan yang perlu perhatian.
+3. **Rujukan** (`/pemerintah/kasus`): buka satu rujukan, lalu perbarui status, nilai risiko, minta informasi dari pelapor, atau tulis catatan.
+4. **Triase** (`/pemerintah/triase`, hanya supervisor): tugaskan petugas untuk rujukan baru.
+5. Buka kasus yang sama dari akun sekolah. Perubahan dari pemerintah muncul di bagian **Riwayat koordinasi**.
+
+Kata sandi akun demo tidak disimpan di repositori.

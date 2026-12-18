@@ -1,5 +1,14 @@
-# Batasan keselamatan prototipe
+# Batasan keselamatan
 
-Proyek belum menyediakan layanan pelaporan atau respons nyata. Jangan memasukkan nama, kontak, identitas, bukti, atau rincian kasus nyata. Semua materi demonstrasi harus fiktif dan tidak grafis.
+SAVORA adalah prototipe. Tidak ada layanan pelaporan, petugas, atau lembaga sungguhan di baliknya, dan aplikasi ini bukan layanan darurat. Semua akun, sekolah, cerita, laporan, dan kasus di dalamnya fiktif.
 
-Akses klien ke cerita dan fungsi kasus dinonaktifkan di migrasi karena rancangan isolasi dan safeguarding belum diverifikasi. Lihat security-review.md. Sebelum fitur sensitif diaktifkan: tetapkan petugas dan prosedur safeguarding, penanganan risiko langsung, rute independen ketika sekolah memiliki konflik kepentingan, aturan retensi dan penghapusan, moderasi manusia, serta penilaian hukum dan risiko usia. Lakukan pengujian otorisasi, isolasi institusi, penyimpanan privat, dan penilaian keamanan independen. Jangan menyatakan anonimitas absolut atau menjanjikan intervensi tanpa layanan yang benar-benar tersedia.
+Yang sudah diterapkan di aplikasi:
+
+- Cerita dan tanggapan di Safe Space baru tampil setelah ditinjau moderator. Moderator tidak melihat identitas penulis.
+- Tidak ada pesan langsung antarpengguna, tuduhan publik, atau hadiah untuk melapor.
+- Laporan bisa diarahkan ke peninjau independen bila sekolah punya konflik kepentingan.
+- Staf sekolah dan pemerintah wajib memakai MFA. Akses ke kasus hanya lewat penugasan.
+- Catatan internal tidak pernah terlihat oleh pelapor. Pelapor hanya menerima pesan yang memang ditujukan kepadanya.
+- Formulir laporan mengingatkan agar tidak memasukkan data pribadi sungguhan.
+
+Sebelum dipakai untuk kasus nyata, masih dibutuhkan prosedur safeguarding dan petugas terlatih, kerja sama resmi dengan lembaga perlindungan, aturan retensi dan penghapusan data, penilaian hukum, serta audit keamanan independen.

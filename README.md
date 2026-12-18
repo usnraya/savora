@@ -1,35 +1,89 @@
-# A Safer Generation
+# SAVORA
 
-Prototipe pendidikan dan keselamatan anak berbahasa Indonesia. **Belum siap untuk penggunaan nyata atau deployment publik.** Jangan masukkan data pribadi, cerita, atau laporan nyata. Ini bukan layanan darurat dan tidak menjanjikan bantuan atau dukungan institusi nyata.
+Aplikasi web untuk belajar dan perlindungan anak di sekolah. Pelajar SD, SMP, dan SMA belajar dan bisa melapor dengan aman. Sekolah menangani laporan itu, lalu merujuknya ke Pusat Perlindungan milik pemerintah daerah bila perlu. Semua pihak melihat status dan riwayat kasus yang sama.
 
-## Yang tersedia dan batasnya
+**Aplikasi:** https://savora-id.vercel.app
+**Lomba:** Web Application Techcomfest 2027, Sub-Tema 1: Smart Governance & Public Service (SDG 16: Peace, Justice, and Strong Institutions)
 
-- Halaman publik `/sd` menyediakan empat latihan kelas 6: keamanan digital, matematika, Bahasa Indonesia, dan anti-perundungan. Jawaban dan hasil hilang saat dimuat ulang, tanpa database atau XP. Panduan bantuan tersedia di `/bantuan` dan `/sd/bantuan`.
-- `/login` menyediakan masuk dengan email dan kata sandi Supabase; `/akun` memeriksa pengguna di server dan menyediakan keluar. Penyegaran sesi menggunakan cookie. Implementasi ini diuji dengan mock, **belum diverifikasi terhadap Supabase nyata**. Tidak ada pendaftaran atau akun demo bawaan.
-- Otorisasi peran, penyimpanan aplikasi, cerita dan moderasi, laporan, penanganan kasus, dashboard institusi, dan XP belum terintegrasi sebagai alur aplikasi. Fungsi database sensitif dikunci; migrasi dan RLS belum diverifikasi. PRD adalah sasaran, bukan daftar fitur aktif. Lihat [tinjauan keamanan](docs/security-review.md).
+> Ini prototipe. Seluruh akun, sekolah, lembaga, dan kasus di dalamnya fiktif. Jangan masukkan data pribadi atau laporan sungguhan. SAVORA bukan layanan darurat.
+
+## Masalah
+
+Kasus perundungan dan kekerasan pada anak sering tidak sampai ke pihak yang bisa menanganinya. Anak takut melapor. Laporan ke sekolah dicatat di kertas atau di chat pribadi guru BK. Ketika sekolah perlu melibatkan lembaga pemerintah, prosesnya lewat surat atau telepon, sehingga tidak ada yang tahu kasus itu sudah sampai di mana dan siapa yang sedang menanganinya.
+
+## Solusi
+
+SAVORA menyatukan alur itu di satu tempat:
+
+1. **Pelajar** membuat laporan dari aplikasinya. Pelapor tidak tampil ke publik, dan pelapor bisa memantau status laporannya sendiri.
+2. **Sekolah** (guru BK atau admin) menerima kasus, menilai risiko, mencatat tindak lanjut, dan bila perlu merujuk kasus ke Pusat Perlindungan.
+3. **Pemerintah** (Pusat Perlindungan) menerima rujukan. Supervisor menugaskan petugas. Petugas memperbarui status, menilai risiko, meminta informasi dari pelapor, dan menulis catatan.
+4. Sekolah dan pemerintah melihat **riwayat koordinasi** yang sama, berisi siapa yang mengubah apa dan kapan. Ini yang membuat penanganan transparan dan bisa dipertanggungjawabkan.
+
+Hak akses ditentukan oleh penugasan di database, bukan oleh pilihan peran di layar. Petugas hanya melihat rujukan yang ditugaskan kepadanya.
+
+## Fitur
+
+| Pengguna | Fitur |
+|---|---|
+| Pelajar SD | Materi per kelas (1–6), kuis, permainan "aman atau tidak", XP dan prestasi, bantuan dengan bahasa sederhana, lapor |
+| Pelajar SMP | Belajar per mapel, latihan, progres dan peringkat, komunitas belajar, Safe Space (cerita dimoderasi), lapor, orang tepercaya |
+| Pelajar SMA | Belajar, eksplorasi minat dan rencana karier, komunitas, Safe Space, lapor |
+| Sekolah | Beranda, laporan kasus (status, risiko, catatan, rujukan), siswa & akun (impor `.xlsx`, kode aktivasi, kartu QR SD), program dan tugas BK, tim & pengaturan |
+| Pemerintah | Beranda, rujukan dari sekolah, detail rujukan dengan riwayat koordinasi, triase dan penugasan petugas (supervisor) |
+| Moderator | Antrean cerita Safe Space tanpa identitas penulis |
+
+Fitur lain: masuk dengan Google atau nama pengguna, PIN untuk SD di perangkat terdaftar, MFA (TOTP) wajib untuk staf, notifikasi Kabar, dan aplikasi yang bisa dipasang (PWA).
+
+## Teknologi
+
+- **Next.js 16** (App Router, Server Components, Server Actions), **React 19**, **TypeScript** strict
+- **Tailwind CSS 4** dan CSS Modules
+- **Supabase**: PostgreSQL, Auth, Row Level Security, fungsi RPC `SECURITY DEFINER` di schema `private`
+- **Vitest** dan **Playwright** untuk pengujian
+- Hosting di **Vercel**
+
+## Struktur folder
+
+```
+app/                 halaman (App Router); /pemerintah, /sekolah lewat (workspace)/[role], /sd, /smp, /sma
+components/          komponen per area: government, school, protection, student-app, ...
+lib/                 logika bersama: auth, protection, learning, supabase
+supabase/migrations/ skema database berurutan (RLS, fungsi, data materi)
+supabase/tests/      tes SQL yang selalu di-rollback
+tests/               tes unit (Vitest) dan tests/e2e (Playwright)
+docs/                dokumentasi teknis
+```
 
 ## Menjalankan secara lokal
 
-Prasyarat: Node.js 20.9.0 atau lebih baru dan npm; versi Next.js dalam lockfile mensyaratkan Node tersebut. Dari direktori proyek:
+Butuh Node.js 24 dan proyek Supabase sendiri (jangan memakai database produksi).
 
 ```sh
 npm ci
-npm run dev
+cp .env.example .env.local   # isi nilainya; file ini tidak di-commit
+npx supabase db push         # terapkan migrasi ke proyek Supabase kamu
+npm run dev                  # http://localhost:3000
 ```
 
-Buka http://localhost:3000. Halaman publik dan latihan tidak memerlukan konfigurasi Supabase. Untuk mencoba autentikasi dengan akun fiktif pada proyek nonproduksi terisolasi, ikuti [konfigurasi lokal](docs/deployment.md). Jangan simpan rahasia di repositori atau gunakan database produksi.
+Variabel lingkungan ada di [.env.example](.env.example): URL dan kunci Supabase, `SAVORA_AUTH_SECRET`, OAuth Google, dan kunci VAPID untuk notifikasi.
 
-## Pemeriksaan
+## Pengujian
 
 ```sh
 npm run lint
 npm run typecheck
-npm run test
-npx playwright install chromium
-npm run test:e2e
+npm run test          # Vitest
+npm run test:e2e      # Playwright, butuh akun demo di .env.demo.local
 npm run build
 ```
 
-E2E memulai server development sendiri pada port 3000; kosongkan port tersebut terlebih dahulu. Unit auth menggunakan mock, bukan Supabase nyata. Tes SQL/RLS belum dijalankan; tes SQL lama tidak sesuai lockdown. Perintah di atas bukan bukti kesiapan produksi. Hasil dan cakupan terakhir yang dicatat ada di [pengujian](docs/testing.md); status pekerjaan ada di [TASKS.md](TASKS.md).
+Tes yang menulis ke database demo hanya jalan dengan `RUN_WRITE_TESTS=1`. Tes SQL di `supabase/tests/` dijalankan ke proyek demo dan selalu di-rollback.
 
-Lihat juga [panduan demo](docs/demo-guide.md) dan [konfigurasi serta batas deployment](docs/deployment.md).
+## Dokumentasi
+
+- [Arsitektur](docs/architecture.md)
+- [Alur perlindungan](docs/protection-workflow.md)
+- [Hak akses](docs/permissions.md)
+- [Safeguarding](docs/safeguarding.md)
+- [Kebutuhan produk](docs/prd.md)
